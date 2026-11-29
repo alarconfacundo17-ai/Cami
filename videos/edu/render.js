@@ -19,11 +19,13 @@ const fs = require('fs'), path = require('path');
   page.on('pageerror', e => errors.push(e.message));
   await page.goto('file://' + path.join(dir, 'index.html'));
   await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => window.READY);
   await page.evaluate(() => Promise.all([...document.images].map(i => i.complete ? 1 : new Promise(r => { i.onload = i.onerror = r; }))));
   if (errors.length) { console.error('Error en la página:', errors); process.exit(1); }
   const dur = await page.evaluate(() => window.DURATION);
   const pops = await page.evaluate(() => window.POPS);
   const whoosh = await page.evaluate(() => window.WHOOSH || []);
+  const sfx = await page.evaluate(() => window.SFX || []);
   const N = Math.round(dur * FPS);
 
   const tmp = path.join(dir, '_frames.mp4');
@@ -41,7 +43,13 @@ const fs = require('fs'), path = require('path');
   const uniq = [...new Set(pops.map(p => +p.toFixed(2)))];
   const popExpr = uniq.map(p => `0.3*sin(2*PI*(900-500*(t-${p}))*(t-${p}))*exp(-max(0,t-${p})*30)*gt(t,${p})`).join('+') || '0';
   const whExpr = whoosh.map(w => `0.22*(random(3)*2-1)*exp(-pow((t-${w}+0.05)/0.09,2))`).join('+');
-  const fullExpr = whExpr ? popExpr + '+' + whExpr : popExpr;
+  const K = { cash: p => `(0.22*(sin(2*PI*2093*(t-${p}))+sin(2*PI*2637*(t-${p})))*exp(-max(0,t-${p})*8)+0.12*(random(5)*2-1)*exp(-max(0,t-${p})*40))*gt(t,${p})`,
+    boom: p => `0.55*sin(2*PI*(55*(t-${p})+4*(1-exp(-max(0,t-${p})*20))))*exp(-max(0,t-${p})*4)*gt(t,${p})`,
+    riser: p => `(0.10*(random(6)*2-1)*pow(t-${p}+1,2)+0.08*sin(2*PI*(200*(t-${p}+1)+400*pow(t-${p}+1,2)))*(t-${p}+1))*between(t,${p}-1,${p})`,
+    tick: p => `0.3*sin(2*PI*1200*(t-${p}))*exp(-max(0,t-${p})*60)*gt(t,${p})` };
+  const sfxExpr = sfx.map(([p, k]) => K[k](p.toFixed(2))).join('+');
+  let fullExpr = whExpr ? popExpr + '+' + whExpr : popExpr;
+  if (sfxExpr) fullExpr += '+' + sfxExpr;
   const out = path.join(dir, path.basename(dir) + '.mp4');
   const mix = spawn('ffmpeg', ['-v', 'error', '-y', '-i', tmp, '-i', path.join(dir, 'voz.mp3'),
     '-f', 'lavfi', '-i', `aevalsrc='${fullExpr}':s=44100:d=${dur}`,

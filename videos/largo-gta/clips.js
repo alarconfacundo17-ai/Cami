@@ -1,0 +1,1 @@
+window.CLIPS={"fila": 151, "persiana": 151, "lluvia": 151, "ciudad": 151};
