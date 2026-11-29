@@ -76,7 +76,7 @@ anim.push(t=>{ let b=B[0]; for(const x of B) if(t>=x.t-0.03) b=x;
 
 // --- Nego presentador ---
 const NEGO=document.getElementById('nego');
-const POS={ corner:{l:1460,t:500,h:560}, big:{l:1120,t:240,h:840}, left:{l:60,t:500,h:560} };
+const POS={ corner:{l:1460,t:500,h:560}, big:{l:1360,t:320,h:760}, left:{l:60,t:500,h:560} };
 anim.push(t=>{ let b=B[0]; for(const x of B) if(t>=x.t-0.03) b=x; const pose=b.nego||'senala', pos=POS[b.negoPos||'corner'];
   const src=`../../marca/mascota/${pose}.png`; if(!NEGO.src.endsWith(pose+'.png')) NEGO.src=src;
   NEGO.style.display = b.nego===null ? 'none' : 'block';
