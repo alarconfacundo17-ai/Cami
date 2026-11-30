@@ -1,0 +1,5 @@
+[curious] Te preguntaron el precio… y te dejaron en visto.
+[serious] No escribas "¿hola? ¿sigues ahí?".
+[confident] Espera un día, y manda esto: "Te guardo el turno del viernes hasta las seis. ¿Te lo dejo a tu nombre?".
+Le das un motivo para contestar ahora. Y una pregunta fácil: sí o no.
+[curious] ¿Cuántos clientes te dejaron en visto este mes? Comenta el número.
