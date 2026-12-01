@@ -61,14 +61,14 @@ window.FMT = (function () {
     // 1 · el problema (cuadro 0)
     const A = layer(0, cuts[1]);
     head(A, s.hook, 110, -1, s.hookSize || 84);
-    const p = phone(A, s.name || 'Cliente'); p.root.style.left = '80px'; p.root.style.top = '330px';
+    const p = phone(A, s.name || 'Cliente'); p.root.style.left = '80px'; p.root.style.top = '310px';
     (s.pre || []).forEach(([who, tx]) => { bubble(p, who, tx, -1, false).style.opacity = 1; });
     if (s.bad) { bubble(p, 'out', s.bad[0], T(s.bad[1])); const st = s.bad[2] || 'No'; stamp(A, st, CORAL, st.length > 8 ? 130 : 200, 1110, -8, st.length > 8 ? 60 : 96, T(s.bad[3] ?? s.bad[1]) + 0.3); }
     nego(A, 'sorpresa', 690, 820, 520, -1);
     // 2 · la respuesta que vende
     const B = layer(cuts[1], cuts[2]);
-    head(B, s.good.head, 150, T(s.good.at), 88, INK);
-    const q = phone(B, s.name || 'Cliente'); q.root.style.left = '80px'; q.root.style.top = '330px';
+    head(B, s.good.head, 120, T(s.good.at), s.good.head.replace(/<[^>]+>/g, '').length > 18 ? 70 : 88, INK);
+    const q = phone(B, s.name || 'Cliente'); q.root.style.left = '80px'; q.root.style.top = '310px';
     (s.good.pre || []).forEach(([who, tx]) => { bubble(q, who, tx, T(s.good.at) - 0.05, false).style.opacity = 1; });
     s.good.msgs.forEach(([who, tx, i]) => bubble(q, who, tx, T(i)));
     if (s.good.stamp) stamp(B, s.good.stamp[0], GD, 200, 1150, -6, 80, T(s.good.stamp[1]));
@@ -123,9 +123,9 @@ window.FMT = (function () {
     nego(A, s.hookNego || 'sorpresa', 290, 800, 560, -1);
     const L = layer(tL, tC ?? tQ);
     head(L, s.title, 150, tL + 0.05, 76, INK);
-    const step = s.items.length > 3 ? 170 : 240;
-    s.items.forEach(([ic, tx, i], k) => row(L, ic, tx, 330 + k * step, T(i)));
-    nego(L, 'senala', 720, 1180, 260, tL + 0.3);
+    const many = s.items.length > 3, step = many ? 175 : 250;
+    s.items.forEach(([ic, tx, i], k) => row(L, ic, tx, 300 + k * step, T(i)));
+    if (many) nego(L, 'senala', 760, 1110, 300, tL + 0.3); else nego(L, 'senala', 340, 1010, 400, tL + 0.3);
     if (s.cta) { const D = layer(tC, tQ); cta(api, D, s.cta); }
     const E = layer(tQ, 999);
     ask(E, s.ask.q, s.ask.opts, T(s.ask.at));

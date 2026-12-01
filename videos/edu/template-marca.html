@@ -39,6 +39,11 @@
   #cap .act { color:#3DDC84; }
   #cap.onlight { -webkit-text-stroke:0; text-shadow:none; }
   #cap.onlight .act { color:#1E7B55; }
+  #blobs i { position:absolute; width:900px; height:900px; border-radius:50%; filter:blur(120px); opacity:.55; }
+  #b1 { background:#1E7B55; } #b2 { background:#3DDC84; opacity:.25 !important; } #b3 { background:#0b3d2a; }
+  #dots { position:absolute; inset:0; background-image:radial-gradient(rgba(242,240,233,.10) 2.5px, transparent 2.5px); background-size:44px 44px; }
+  #prog { position:absolute; left:0; right:0; top:0; height:12px; background:rgba(0,0,0,.25); z-index:5; }
+  #prog i { display:block; height:100%; width:0; background:linear-gradient(90deg,#1E7B55,#3DDC84); }
   #glow { position:absolute; inset:0; pointer-events:none; background:radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,.07), rgba(255,255,255,0) 60%), radial-gradient(90% 50% at 50% 100%, rgba(0,0,0,.18), rgba(0,0,0,0) 70%); }
   #cap .k { background:var(--yellow); color:var(--ink); padding:0 14px; border-radius:8px; text-shadow:none; display:inline-block; }
   #cap .w { display:inline-block; margin:0 .14em; }
@@ -47,7 +52,7 @@
   #cap.onlight .pill { background:none; padding:0; }
 </style></head>
 <body>
-<div id="bg"></div><div id="glow"></div>
+<div id="bg"></div><div id="blobs"><i id="b1"></i><i id="b2"></i><i id="b3"></i></div><div id="dots"></div><div id="glow"></div><div id="prog"><i></i></div>
 <div id="stage"></div>
 <div id="sales"><div class="lab"><span>VENTAS CERRADAS</span><b id="pct">0%</b></div><div class="track"><div class="fill" id="fill"></div></div></div>
 <div id="cap"></div>
@@ -60,16 +65,17 @@ const clamp=x=>Math.max(0,Math.min(1,x));
 const eo=(t,a,d=0.35)=>{const x=clamp((t-a)/d); return 1-Math.pow(1-x,3);};
 const back=(t,a,d=0.45)=>{const x=clamp((t-a)/d); const c=1.4; return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
 const w = i => W[i][1];
-const anim=[]; window.POPS=[]; window.WHOOSH=[];
+const anim=[]; window.POPS=[]; window.WHOOSH=[]; const PUNCH=[];
 function el(html,parent){ const d=document.createElement('div'); d.innerHTML=html.trim(); const e=d.firstChild; (parent||document.getElementById('stage')).appendChild(e); return e; }
 function pop(e,a,sound=true){ anim.push(t=>{ e.style.opacity=clamp((t-a)/0.12); const s=back(t,a); e.style.transform=(e.dataset.base||'')+` scale(${Math.max(0,s)})`; }); if(sound) POPS.push(a); }
 function fadeIn(e,a,d=0.3){ anim.push(t=>{ e.style.opacity=eo(t,a,d); }); }
-function layer(a,b){ const L=el('<div class="layer"></div>'); anim.push(t=>{ const on=(t>=a-0.001 && t<b); const k = a<=0 ? 1 : eo(t,a,0.18); L.style.opacity = on ? k : 0; L.style.translate = on ? `0 ${(1-k)*24}px` : '0 0'; }); if(a>0) WHOOSH.push(a); return L; }
+function layer(a,b){ const L=el('<div class="layer"></div>'); anim.push(t=>{ const on=(t>=a-0.001 && t<b); const k = a<=0 ? 1 : eo(t,a,0.18); L.style.opacity = on ? k : 0; L.style.translate = on ? `0 ${(1-k)*24}px` : '0 0'; L.style.scale = on ? 1 + 0.02*Math.min(1,(t-Math.max(0,a))/7) : 1; }); if(a>0) WHOOSH.push(a); return L; }
 function bgAt(list){ anim.push(t=>{ let c=list[0][1]; for(const [a,col] of list) if(t>=a) c=col; document.getElementById('bg').style.background=c;
-  const light = ['#F2F0E9','#FFFFFF'].includes(c.toUpperCase()); const C=document.getElementById('cap'); C.style.color = light ? '#1A120C' : '#fff'; C.style.textShadow = light ? 'none' : '0 6px 0 rgba(0,0,0,.35)'; C.classList.toggle('onlight', light); document.getElementById('wmt').style.color = light ? '#0E1A15' : '#F2F0E9'; }); }
+  const light = ['#F2F0E9','#FFFFFF'].includes(c.toUpperCase()); const C=document.getElementById('cap'); C.style.color = light ? '#1A120C' : '#fff'; C.style.textShadow = light ? 'none' : '0 6px 0 rgba(0,0,0,.35)'; C.classList.toggle('onlight', light); document.getElementById('wmt').style.color = light ? '#0E1A15' : '#F2F0E9';
+  document.getElementById('blobs').style.opacity = light ? 0.35 : 1; document.getElementById('dots').style.filter = light ? 'invert(1)' : 'none'; }); }
 function phone(parent, name){ const p=el(`<div class="phone"><div class="screen"><div class="wahead"><div class="ava">${name[0]}</div><div><div class="wname">${name}</div><div class="wstat">en línea</div></div></div><div class="chat"></div></div></div>`, parent); return { root:p, chat:p.querySelector('.chat'), stat:p.querySelector('.wstat'), ava:p.querySelector('.ava') }; }
 function bubble(ph, who, html, a, sound=true){ const b=el(`<div class="b ${who}">${html}</div>`, ph.chat); pop(b,a,sound); return b; }
-function stamp(parent, text, color, x, y, rot, size, a){ const s=el(`<div class="stamp" style="left:${x}px; top:${y}px; color:${color}; font-size:${size}px"></div>`, parent); s.textContent=text; s.dataset.base=`rotate(${rot}deg)`; anim.push(t=>{ const k=clamp((t-a)/0.18); s.style.opacity=k; s.style.transform=`rotate(${rot}deg) scale(${2-k})`; }); POPS.push(a); return s; }
+function stamp(parent, text, color, x, y, rot, size, a){ const s=el(`<div class="stamp" style="left:${x}px; top:${y}px; color:${color}; font-size:${size}px"></div>`, parent); s.textContent=text; s.dataset.base=`rotate(${rot}deg)`; anim.push(t=>{ const k=clamp((t-a)/0.18); s.style.opacity=k; s.style.transform=`rotate(${rot}deg) scale(${2-k})`; }); POPS.push(a); PUNCH.push(a+0.12); return s; }
 function sales(points){ const S=document.getElementById('sales'); anim.push(t=>{ let v=null, vis=false; for(let i=0;i<points.length;i++){ const [a,val]=points[i]; if(t>=a){ vis=val!==null; const nx=points[i+1]; v = (nx && nx[1]!==null && val!==null) ? val+(nx[1]-val)*eo(t,a,nx[0]-a) : val; } } S.style.opacity=vis?1:0; if(v!==null){ document.getElementById('fill').style.width=v+'%'; document.getElementById('pct').textContent=Math.round(v)+'%'; } }); }
 function captions(keys){ const ks=keys.map(k=>k.toLowerCase()); const groups=[]; let g=[];
   W.forEach((x,i)=>{ g.push(i); if(/[.,:;?!…"]$/.test(x[0]) || g.length>=3){ groups.push(g); g=[]; } }); if(g.length) groups.push(g);
@@ -98,7 +104,7 @@ function nego(parent,pose,x,y,h,a,sound=false){
   const e=el(`<div class="abs" style="left:${x}px; top:${y}px; height:${h}px; filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))"><img class="o" src="${src(pair?pair[0]:pose)}" style="height:${h}px; display:block">${pair?`<img class="c" src="${src(pair[1])}" style="height:${h}px; display:block; position:absolute; left:0; top:0">`:''}</div>`,parent);
   const op=e.querySelector('.o'), cl=e.querySelector('.c');
   // que nunca se salga por la derecha: si la pose es ancha, se corre a la izquierda
-  const fit=()=>{ if(op.naturalWidth){ const wd=h*op.naturalWidth/op.naturalHeight; e.style.left=Math.max(30, Math.min(x, 1050-wd))+'px'; } };
+  const fit=()=>{ if(op.naturalWidth){ const wd=h*op.naturalWidth/op.naturalHeight; e.style.left=Math.max(40, Math.min(x, 1015-wd))+'px'; } };
   if(op.complete) fit(); else op.addEventListener('load', fit);
   anim.push(t=>{ const k = a<=0.05 ? 1 : eo(t,a,0.35); e.style.opacity=k; e.style.translate=`0 ${(1-k)*40}px`;
     if(cl){ const sp = t>=a && talking(t); cl.style.opacity = sp ? 0 : 1; op.style.opacity = sp ? 1 : 0; } });
@@ -111,6 +117,14 @@ function ask(parent, q, opts, a, dark=true){ const c = dark ? BONE : INK;
   opts.forEach((o,i)=> big(parent, `<div style="background:${i? CORAL : G}; color:${i? '#fff' : INK}; font-weight:900; font-size:50px; border-radius:24px; padding:22px 26px; text-align:center">${o}</div>`, `left:70px; width:${opts.length>2? 560 : 540}px; top:${660+i*150}px`, a+0.35+i*0.2));
   nego(parent,'pulgar',620,720,560,a+0.2); }
 window.API = { nego, head, tag, row, ask, G, GD, BONE, INK, CORAL, W, w, el, pop, fadeIn, layer, bgAt, phone, bubble, stamp, sales, captions, anim, eo, back, clamp, counter, card, big, salesLabel, fmtMoney, fmtTimer };
+
+// fondo vivo, barra de progreso y golpe de cámara
+anim.push(t=>{ const B=[[document.getElementById('b1'),-200,-150,0.21,0.17],[document.getElementById('b2'),500,700,0.13,0.19],[document.getElementById('b3'),-100,1200,0.17,0.11]];
+  B.forEach(([e,x,y,fx,fy],i)=>{ e.style.left=(x+180*Math.sin(t*fx+i))+'px'; e.style.top=(y+160*Math.cos(t*fy+i*2))+'px'; });
+  document.getElementById('dots').style.backgroundPosition=`${t*6}px ${t*10}px`;
+  document.querySelector('#prog i').style.width = (100*Math.min(1,t/(window.DURATION||1)))+'%';
+  let k=0; for(const p of PUNCH){ const d=t-p; if(d>=0&&d<0.35) k=Math.max(k,Math.exp(-d*9)); }
+  const st=document.getElementById('stage'); st.style.scale = 1+0.03*k; st.style.translate = `${Math.sin(t*95)*8*k}px ${Math.cos(t*83)*6*k}px`; });
 window.render = t => anim.forEach(f=>f(t));
 </script>
 <script src="../formats.js"></script>
