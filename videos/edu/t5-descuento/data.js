@@ -1,0 +1,4 @@
+// Tanda 5 · B · Chat · Descuento
+const TG=s=>`<span style="background:#1E7B55;color:#fff;padding:0 .18em;border-radius:.12em">${s}</span>`;
+window.SPEC = { fmt:'chat', last:55, hook:'"¿Me hacés descuento?" 😏', pre:[['in','¿Cuánto sale corte y barba?'],['out','Son $18.000 ✂️'],['in','¿Me hacés descuento? 🙏']], bad:['Dale, te lo dejo en $15.000 😅',3,'Perdiste',7], good:{at:15, head:'Mejor '+TG('así'), pre:[['in','¿Me hacés descuento? 🙏']], msgs:[['out','El precio es ese, pero si reservás hoy te sumo el lavado sin cargo 🎁',16],['in','¡Dale, reservo hoy! 🙌',27]], stamp:['Vende',28]}, tip:{at:30, rows:[['💲','No bajás el precio',30],['⏰','Le das un motivo para decidir ya',34]]}, cta:{type:'sub', at:41, text:'Mañana 👉 <span style="color:#3DDC84">el mensaje de bienvenida que vende solo</span>'}, ask:{at:50, q:'¿Vos hacés descuento?', opts:['A · Sí','B · No']}, keys:['descuento','reales','precio','lavado','motivo','decidir','suscríbete'] };
+window.SCENE = FMT.run;

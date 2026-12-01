@@ -1,0 +1,4 @@
+// Tanda 5 · B · Chat · "Lo pienso"
+const TG=s=>`<span style="background:#1E7B55;color:#fff;padding:0 .18em;border-radius:.12em">${s}</span>`;
+window.SPEC = { fmt:'chat', last:51, hook:'"Lo pienso"… y no vuelve 😶', pre:[['out','Son $18.000 ✂️'],['in','Dale, lo pienso 🤔']], bad:['Dale, cualquier cosa avisame 👍',9,'No',9], good:{at:13, head:'Preguntá '+TG('esto'), pre:[['in','Dale, lo pienso 🤔']], msgs:[['out','¡Claro! ¿Qué te hace dudar: el precio o el horario? 🙂',15],['in','El horario, salgo a las 19 😕',22],['out','Tengo el jueves 19:30, ¿te lo guardo? 📅',26]]}, tip:{at:29, rows:[['🎯','Sabés qué resolver',29],['💬','La charla sigue',31]]}, cta:{type:'sub', at:33, text:'Mañana: parte 6 👉 <span style="color:#3DDC84">"¿me hacés descuento?"</span>'}, ask:{at:46, q:'¿Cuántos "lo pienso" esta semana?', opts:['A · 1 a 3','B · Más de 3']}, keys:['pienso','avisame','dudar','precio','horario','resolver','sigue','suscríbete'] };
+window.SCENE = FMT.run;

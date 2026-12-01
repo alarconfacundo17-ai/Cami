@@ -1,0 +1,4 @@
+// Tanda 5 · B · Chat · Reseña
+const TG=s=>`<span style="background:#1E7B55;color:#fff;padding:0 .18em;border-radius:.12em">${s}</span>`;
+window.SPEC = { fmt:'chat', last:59, hook:'¿Te da cosa pedir una reseña? 😬', pre:[['out','¡Listo, quedó genial! ✂️'],['in','¡Me encantó! 😍']], good:{at:6, head:'Copiá '+TG('este mensaje'), pre:[['in','¡Me encantó! 😍']], msgs:[['out','¡Gracias por venir! Si te gustó, ¿me ayudás con una reseña? ⭐',9],['out','Son 10 segundos, te dejo el link 👉 g.page/tunegocio',20],['in','¡Obvio! ⭐⭐⭐⭐⭐',25]]}, tip:{at:27, rows:[['📅','El mismo día, cuando está contento',27],['⭐','5 reseñas por semana: te ven distinto',35]]}, cta:{type:'sub', at:46, text:'Mañana 👉 <span style="color:#3DDC84">el recordatorio para que no falten</span>'}, ask:{at:57, q:'¿Cuántas reseñas tenés?', opts:['A · Menos de 10','B · Más de 10']}, keys:['reseña','gracias','link','mismo','contento','google','suscríbete'] };
+window.SCENE = FMT.run;

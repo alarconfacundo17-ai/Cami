@@ -1,0 +1,4 @@
+[serious] En diciembre, este error te hace perder ventas: subir historias sin precio.
+[curious] La gente ve el producto, le gusta… y no pregunta. Pasa a la siguiente historia.
+[confident] Pon el precio, cuándo lo entregas, y cómo pedirlo. Tres datos, y te escriben decididos.
+[curious] ¿Tus historias tienen precio? Sí o no.

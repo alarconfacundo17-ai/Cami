@@ -1,0 +1,4 @@
+[mischievously] Si elegiste la B, caíste: es el mismo precio. El número tachado te hace comparar, y diez mil parece una oferta.
+[confident] En tu negocio: muestra el precio anterior, solo si es real.
+[excited] Suscríbete: mañana sale la parte tres.
+[curious] ¿Caíste? Sí o no.

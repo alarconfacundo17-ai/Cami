@@ -1,0 +1,4 @@
+// Tanda 5 · B · Reto · Cerebro parte 3 (fecha límite)
+const TG=s=>`<span style="background:#1E7B55;color:#fff;padding:0 .18em;border-radius:.12em">${s}</span>`;
+window.SPEC = { fmt:'reto', last:59, q:'<span style="color:#3DDC84">PARTE 3</span> · ¿Cuál te da más ganas? 🧠', A:{k:'A', html:'Promo corte + barba', at:-1, size:56}, B:{k:'B', html:'Promo corte + barba<br><span style="color:#FF5A3C">⏰ solo hasta el domingo</span>', at:-1, size:52}, timer:24, win:'B', reveal:['CAÍSTE',26], explain:{at:28, rows:[['📅','Una fecha de fin',28],['⏳','Dejás de pensarlo "para después"',33],['✅','Ponele fecha a cada promo, y cumplila',42]]}, cta:{type:'sub', at:49, text:'Se viene 👉 <span style="color:#3DDC84">la parte 4</span>'}, ask:{at:55, q:'¿Cuántas partes sin caer?', opts:['A · Todas 😎','B · Caí 😅']}, keys:['ganas','domingo','fecha','después','promo','suscríbete'] };
+window.SCENE = FMT.run;

@@ -1,0 +1,2 @@
+[excited] ¡La B! Dice qué incluye, y termina con una pregunta. La A deja la conversación muerta.
+[curious] ¿Cuál mandas tú? Comenta A o B.

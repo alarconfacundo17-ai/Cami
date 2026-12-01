@@ -1,0 +1,5 @@
+[curious] Este mensaje de bienvenida vende mientras duermes.
+[confident] Cópialo: "¡Hola! Gracias por escribir. Te dejo precios y turnos acá. ¿Para qué día lo quieres?".
+Precio, link, y una pregunta. El cliente no tiene que preguntar nada.
+[excited] Las veinte respuestas para WhatsApp están gratis, en el link de mi perfil.
+[curious] ¿Ya tienes mensaje de bienvenida?
