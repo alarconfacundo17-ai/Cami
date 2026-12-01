@@ -6,7 +6,7 @@ window.FMT = (function () {
   const at = (api, i) => (i === -1 ? -1 : api.w(i));
 
   // --- llamada a la acción: suscribirse (botón que se toca) ---
-  function sub(api, L, a, text) {
+  function sub(api, L, a, text, noNego) {
     const { el, pop, anim, eo, clamp, head, nego, INK } = api;
     head(L, text, 250, a, 76);
     const btn = el(`<div class="abs" style="left:190px; top:700px; width:700px; height:150px; border-radius:75px; background:#FF0033; color:#fff; font-weight:900; font-size:66px; display:flex; align-items:center; justify-content:center; gap:22px; box-shadow:0 18px 40px rgba(0,0,0,.45)"><span class="lb">SUSCRIBIRSE</span><span class="bell" style="font-size:60px; display:none">🔔</span></div>`, L);
@@ -22,7 +22,7 @@ window.FMT = (function () {
       bell.style.rotate = on ? `${Math.sin((t - tc) * 18) * 25 * Math.exp(-(t - tc) * 2)}deg` : '0deg';
       btn.style.scale = on && t < tc + 0.12 ? 0.94 : 1;
     });
-    nego(L, 'senala', 60, 930, 440, a + 0.2);
+    if (!noNego) nego(L, 'senala', 60, 930, 440, a + 0.2);
   }
   // --- llamada a la acción: recurso gratis (lleva al perfil) ---
   function lead(api, L, a) {
@@ -132,5 +132,70 @@ window.FMT = (function () {
     captions(s.keys);
   }
 
-  return { run: api => ({ chat, reto, lista })[window.SPEC.fmt](api, window.SPEC) };
+  // --- HISTORIA DE CHAT (formato viral "texting story"): chat grande arriba, animación satisfactoria abajo ---
+  function historia(api, s) {
+    const { w, el, pop, layer, anim, eo, clamp, nego, head, stamp, captions, G, GD, BONE, INK, CORAL } = api;
+    const T = i => at(api, i);
+    window.DURATION = w(s.last) + 1.8;
+    document.getElementById('bg').style.background = '#0B141A';
+    ['blobs', 'dots', 'glow'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
+    const cap = document.getElementById('cap'); cap.style.top = '985px'; cap.style.fontSize = '66px';
+    document.getElementById('wm').style.display = 'none';
+    // chat estilo WhatsApp (modo oscuro), ocupa la mitad de arriba
+    const C = el(`<div class="abs" style="left:0; top:0; width:1080px; height:960px; overflow:hidden; background:#0B141A">
+      <div style="height:150px; background:#202C33; display:flex; align-items:center; gap:26px; padding:34px 40px 0; color:#E9EDEF">
+        <div style="width:86px; height:86px; border-radius:50%; background:#6B7C85; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:42px">${(s.name || 'C')[0]}</div>
+        <div><div style="font-weight:700; font-size:42px">${s.name || 'Cliente'}</div><div class="st" style="font-size:28px; color:#8696A0">en línea</div></div></div>
+      <div class="msgs" style="position:absolute; left:0; right:0; top:170px; padding:0 40px; display:flex; flex-direction:column; gap:22px"></div></div>`);
+    const box = C.querySelector('.msgs');
+    const ms = s.msgs.map(([who, tx, i]) => {
+      const m = el(`<div style="max-width:78%; align-self:${who === 'out' ? 'flex-end' : 'flex-start'}; background:${who === 'out' ? '#005C4B' : '#202C33'}; color:#E9EDEF; padding:22px 28px; border-radius:${who === 'out' ? '26px 6px 26px 26px' : '6px 26px 26px 26px'}; font-size:46px; font-weight:500; line-height:1.25; opacity:0">${tx}<span style="display:block; text-align:right; font-size:24px; color:#8696A0; margin-top:4px">${who === 'out' ? '✓✓' : ''}</span></div>`, box);
+      const a = T(i); window.POPS.push(a); return { m, a };
+    });
+    // escribiendo…
+    const typing = el('<div style="align-self:flex-start; background:#202C33; color:#8696A0; padding:18px 28px; border-radius:6px 26px 26px 26px; font-size:40px; opacity:0">• • •</div>', box);
+    anim.push(t => {
+      ms.forEach(({ m, a }) => { m.style.display = t >= a ? 'block' : 'none'; const k = eo(t, a, 0.25); m.style.opacity = k; m.style.translate = `0 ${(1 - k) * 30}px`; });
+      const next = ms.find(x => x.a > t && x.a - t < 0.9);
+      typing.style.display = next ? 'block' : 'none'; typing.style.opacity = next ? 1 : 0;
+      const hgt = box.scrollHeight, room = 960 - 190; box.style.translate = `0 ${Math.min(0, room - hgt)}px`;
+      C.querySelector('.st').textContent = next ? 'escribiendo…' : 'en línea';
+    });
+    (s.stamps || []).forEach(([tx, col, i, x, y]) => { const L = layer(T(i), T(i) + 2.2); stamp(L, tx, col, x ?? 260, y ?? 520, -7, 64, T(i)); });
+    // animación satisfactoria abajo: pelotitas que rebotan dentro de un aro que gira y cambian de color
+    const cv = el('<canvas class="abs" width="1080" height="960" style="left:0; top:960px"></canvas>'); const cx = cv.getContext('2d');
+    const RING = { x: 540, y: 470, r: 360 }, cols = ['#3DDC84', '#1E7B55', '#F2F0E9', '#FF5A3C', '#FFB13D', '#00E5FF'];
+    let st = null, last = -1;
+    const reset = () => ({ t: 0, balls: [{ x: 540, y: 300, vx: 230, vy: 0, r: 34, c: 0, trail: [] }] });
+    const step = (S, dt) => {
+      S.balls.forEach(b => { b.vy += 1400 * dt; b.x += b.vx * dt; b.y += b.vy * dt;
+        const dx = b.x - RING.x, dy = b.y - RING.y, d = Math.hypot(dx, dy);
+        if (d + b.r > RING.r) { const nx = dx / d, ny = dy / d, dot = b.vx * nx + b.vy * ny; b.vx -= 2 * dot * nx; b.vy -= 2 * dot * ny;
+          b.vx *= 1.015; b.vy *= 1.015; const sp = Math.hypot(b.vx, b.vy); if (sp > 1900) { b.vx *= 1900 / sp; b.vy *= 1900 / sp; }
+          b.x = RING.x + nx * (RING.r - b.r - 1); b.y = RING.y + ny * (RING.r - b.r - 1); b.c = (b.c + 1) % cols.length; b.r = Math.min(70, b.r + 1.2);
+          if (S.balls.length < 6 && Math.round(S.t * 10) % 37 === 0) S.balls.push({ x: 540, y: 300, vx: -b.vx * 0.6, vy: -200, r: 26, c: (b.c + 2) % cols.length, trail: [] }); }
+        b.trail.push([b.x, b.y, b.c]); if (b.trail.length > 24) b.trail.shift(); });
+      S.t += dt; };
+    anim.push(t => {
+      if (!st || t < last) { st = reset(); }
+      while (st.t < t) step(st, 1 / 240); last = t;
+      cx.fillStyle = '#0E1A15'; cx.fillRect(0, 0, 1080, 960);
+      cx.save(); cx.translate(RING.x, RING.y); cx.rotate(t * 0.8); cx.lineWidth = 14;
+      for (let k = 0; k < 6; k++) { cx.strokeStyle = cols[k]; cx.beginPath(); cx.arc(0, 0, RING.r, k * Math.PI / 3 + 0.05, (k + 1) * Math.PI / 3 - 0.05); cx.stroke(); }
+      cx.restore();
+      st.balls.forEach(b => { b.trail.forEach(([x, y, c], i) => { cx.globalAlpha = (i / b.trail.length) * 0.35; cx.fillStyle = cols[c]; cx.beginPath(); cx.arc(x, y, b.r * (0.4 + 0.6 * i / b.trail.length), 0, 7); cx.fill(); });
+        cx.globalAlpha = 1; cx.fillStyle = cols[b.c]; cx.beginPath(); cx.arc(b.x, b.y, b.r, 0, 7); cx.fill(); cx.lineWidth = 6; cx.strokeStyle = '#0E1A15'; cx.stroke(); });
+    });
+    // gancho grande en el primer cuadro (sobre el chat) y cierre
+    const H = layer(0, T(s.hookUntil));
+    el('<div class="abs" style="left:0; top:0; width:1080px; height:960px; background:linear-gradient(180deg, rgba(11,20,26,.92), rgba(11,20,26,.6))"></div>', H);
+    head(H, s.hook, 330, -1, s.hookSize || 96);
+    nego(document.getElementById('stage'), 'senala', 700, 1400, 480, -1);
+    if (s.cta) { const D = layer(T(s.cta.at) - 0.05, 999);
+      el('<div class="abs" style="left:0; top:0; width:1080px; height:960px; background:rgba(11,20,26,.88)"></div>', D);
+      sub(api, D, T(s.cta.at), s.cta.text, true); }
+    captions(s.keys);
+  }
+
+  return { run: api => ({ chat, reto, lista, historia })[window.SPEC.fmt](api, window.SPEC) };
 })();
