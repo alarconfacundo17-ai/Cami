@@ -9,6 +9,10 @@ const fs = require('fs'), path = require('path');
   const dir = path.resolve(process.argv[2]);
   const SPEED = parseFloat(process.env.SPEED || '1');
   const words = JSON.parse(fs.readFileSync(path.join(dir, 'words.json'), 'utf8')).map(([w, t, ...r]) => [w, t / SPEED, ...r]);
+  { const { spawnSync } = require('child_process'); const r = spawnSync('ffmpeg', ['-v','error','-i', path.join(dir,'voz.mp3'), '-ac','1','-ar','12000','-f','s16le','-'], { maxBuffer: 1<<28 });
+    const b = r.stdout, n = b.length/2, per = 400, amp = []; let mx = 1e-9;
+    for (let f=0; f*per<n; f++){ let s2=0, c=0; for (let k=f*per; k<Math.min(n,(f+1)*per); k++){ const v=b.readInt16LE(k*2)/32768; s2+=v*v; c++; } const v=Math.sqrt(s2/Math.max(1,c)); amp.push(v); if(v>mx) mx=v; }
+    fs.writeFileSync(path.join(dir,'amp.js'), 'window.AMP=' + JSON.stringify(amp.map(v=>+(v/mx).toFixed(3))) + ';'); }
   fs.writeFileSync(path.join(dir, 'words.js'), 'window.WORDS=' + JSON.stringify(words) + ';');
   fs.copyFileSync(path.join(__dirname, process.env.TEMPLATE || 'template.html'), path.join(dir, 'index.html'));
 

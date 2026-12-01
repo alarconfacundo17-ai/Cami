@@ -11,7 +11,7 @@ window.FMT = (function () {
     head(L, text, 250, a, 76);
     const btn = el(`<div class="abs" style="left:190px; top:700px; width:700px; height:150px; border-radius:75px; background:#FF0033; color:#fff; font-weight:900; font-size:66px; display:flex; align-items:center; justify-content:center; gap:22px; box-shadow:0 18px 40px rgba(0,0,0,.45)"><span class="lb">SUSCRIBIRSE</span><span class="bell" style="font-size:60px; display:none">🔔</span></div>`, L);
     pop(btn, a + 0.3);
-    const hand = el('<div class="abs" style="font-size:150px; left:620px; top:1000px; opacity:0">👆</div>', L);
+    const hand = el('<div class="abs deco" style="font-size:150px; left:620px; top:1000px; opacity:0">👆</div>', L);
     const tc = a + 1.4; window.SFX.push([tc, 'tick']);
     anim.push(t => {
       const k = eo(t, a + 0.8, 0.5); hand.style.opacity = t >= a + 0.8 ? 1 : 0;
@@ -30,7 +30,7 @@ window.FMT = (function () {
     head(L, '🎁 <span style="color:#3DDC84">GRATIS</span>', 230, a, 110);
     const c = el(`<div class="abs" style="left:110px; top:420px; width:860px; background:#F2F0E9; border-radius:34px; padding:46px; text-align:center; box-shadow:0 24px 50px rgba(0,0,0,.4)"><div style="font-weight:900; font-size:76px; line-height:1.05; color:${INK}">Las 20 respuestas para WhatsApp</div><div style="font-family:JetBrains Mono,monospace; font-weight:700; font-size:34px; letter-spacing:3px; color:#1E7B55; margin-top:22px">LISTAS PARA COPIAR</div></div>`, L);
     pop(c, a + 0.3);
-    const ar = el(`<div class="abs" style="left:0; width:1080px; top:860px; text-align:center; font-weight:900; font-size:64px; color:#F2F0E9">👆 Link en mi perfil</div>`, L);
+    const ar = el(`<div class="abs" style="left:60px; width:960px; top:860px; text-align:center; font-weight:900; font-size:64px; color:#F2F0E9">👆 Link en mi perfil</div>`, L);
     pop(ar, a + 0.8); anim.push(t => { ar.style.translate = `0 ${Math.sin(t * 6) * 12}px`; });
     nego(L, 'senala', 640, 1000, 420, a + 0.5);
   }
@@ -63,7 +63,7 @@ window.FMT = (function () {
     head(A, s.hook, 110, -1, s.hookSize || 84);
     const p = phone(A, s.name || 'Cliente'); p.root.style.left = '80px'; p.root.style.top = '330px';
     (s.pre || []).forEach(([who, tx]) => { bubble(p, who, tx, -1, false).style.opacity = 1; });
-    if (s.bad) { bubble(p, 'out', s.bad[0], T(s.bad[1])); stamp(A, s.bad[2] || 'No', CORAL, 200, 1120, -8, 96, T(s.bad[3] ?? s.bad[1]) + 0.3); }
+    if (s.bad) { bubble(p, 'out', s.bad[0], T(s.bad[1])); const st = s.bad[2] || 'No'; stamp(A, st, CORAL, st.length > 8 ? 130 : 200, 1110, -8, st.length > 8 ? 60 : 96, T(s.bad[3] ?? s.bad[1]) + 0.3); }
     nego(A, 'sorpresa', 690, 820, 520, -1);
     // 2 · la respuesta que vende
     const B = layer(cuts[1], cuts[2]);
