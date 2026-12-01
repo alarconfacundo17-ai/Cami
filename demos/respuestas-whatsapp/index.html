@@ -1,0 +1,76 @@
+<title>20 respuestas para WhatsApp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@700&display=swap">
+<style>
+/* Layout: una columna de tarjetas copiables, agrupadas por situación */
+:root{ --ink:#0E1A15; --ink2:#15261E; --line:#24392F; --green:#3DDC84; --brand:#1E7B55; --bone:#F2F0E9; --mute:#9DB3A8; --coral:#FF5A3C;
+  --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace; color-scheme:dark; }
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--bone);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:680px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.lab{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+h1{font-family:var(--display);font-size:clamp(36px,9vw,54px);line-height:1;margin:10px 0 12px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--green)}
+.sub{color:var(--mute);margin:0 0 26px;max-width:46ch}
+h2{font-family:var(--display);font-size:24px;margin:34px 0 12px;display:flex;gap:10px;align-items:center}
+.list{display:grid;gap:12px}
+.msg{background:var(--ink2);border:1.5px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:10px}
+.when{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.txt{background:#DCF8C6;color:#102018;border-radius:14px 14px 4px 14px;padding:12px 14px;font-weight:600;white-space:pre-wrap;user-select:all}
+button{justify-self:start;font:inherit;font-weight:800;font-size:14px;color:var(--ink);background:var(--green);border:0;border-radius:10px;padding:8px 14px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--bone);outline-offset:2px}
+.cta{margin-top:40px;background:var(--brand);border-radius:22px;padding:26px}
+.cta h3{font-family:var(--display);font-size:28px;margin:0 0 8px}
+.cta p{margin:0 0 16px;color:#DDF3E6}
+.cta a{display:inline-block;background:var(--ink);color:var(--bone);text-decoration:none;font-weight:800;padding:13px 18px;border-radius:12px}
+.foot{margin-top:26px;font-family:var(--mono);font-size:12px;color:var(--mute)}
+</style>
+<div class="wrap">
+  <p class="lab">Gratis · Negocios + IA · @negociosmasia</p>
+  <h1>20 respuestas para <em>WhatsApp</em> que venden</h1>
+  <p class="sub">Tocá "Copiar", pegalo en WhatsApp Business y cambiá lo que está entre corchetes por tus datos.</p>
+  <div id="app"></div>
+  <div class="cta">
+    <h3>¿Querés que te lo arme a medida?</h3>
+    <p>Te configuro WhatsApp Business con estas respuestas, tu catálogo y los mensajes automáticos. Lo dejo funcionando en un día.</p>
+    <a href="https://ig.me/m/negociomasia" target="_blank" rel="noopener">Escribime por Instagram →</a>
+  </div>
+  <p class="foot">Más ideas cada día en YouTube, TikTok e Instagram: @negociosmasia</p>
+</div>
+<script>
+const G=[
+ ['👋','Primer contacto',[
+  ['Mensaje de bienvenida','¡Hola! Gracias por escribir a [negocio] 🙌 Te dejo precios y turnos acá 👉 [link]. ¿Para qué día lo querés?'],
+  ['Fuera de horario','¡Hola! Ahora estamos cerrados 🌙 Mañana desde las [hora] te respondo. Si querés, ya podés reservar acá 👉 [link]'],
+  ['Cuando preguntan "¿info?"','¡Hola! Claro 🙂 ¿Qué te interesa: [servicio 1], [servicio 2] o [servicio 3]? Así te paso precio y disponibilidad.']]],
+ ['💲','El precio',[
+  ['Pasar el precio','Son $[precio]. Incluye [qué incluye]. ¿Te lo reservo para hoy o para mañana?'],
+  ['Con 3 opciones','Tengo 3 opciones: [básica] $[p1], [completa] $[p2] (la más elegida) y [premium] $[p3]. ¿Cuál te sirve?'],
+  ['"Está caro"','¿Caro comparado con qué? 🙂 Te cuento: incluye [beneficio 1], [beneficio 2] y [beneficio 3]. ¿Te lo reservo?'],
+  ['"¿Me hacés descuento?"','El precio es ese, pero si reservás hoy te sumo [extra] sin cargo 🎁 ¿Te lo dejo agendado?'],
+  ['"Lo pienso"','¡Claro! ¿Qué te hace dudar: el precio o el horario? Así lo resolvemos 🙂']]],
+ ['📅','Turnos y señas',[
+  ['Pedir la seña','Para reservarte el lugar, se confirma con una seña de $[monto]. Te paso el alias: [alias] 🔒'],
+  ['No mandó la seña','Te guardo el lugar hasta las [hora] ⏰ Después lo libero para otra persona.'],
+  ['Recordatorio del día anterior','¡Hola! Te espero mañana a las [hora] 🙌 Si no podés venir, avisame y le doy el lugar a otra persona.'],
+  ['Confirmación','¡Listo! Quedaste para el [día] a las [hora] ✅ Te espero en [dirección].'],
+  ['Reprogramar','¡No pasa nada! ¿Te sirve el [día opción 1] o el [día opción 2]?']]],
+ ['🔁','Reactivar',[
+  ['Te dejaron en visto','Te guardo el turno del [día] hasta las [hora] 🗓️ ¿Te lo dejo a tu nombre?'],
+  ['Cliente que hace mucho no viene','¡Hola [nombre]! Hace rato no te vemos 😊 Esta semana tengo lugar el [día]. ¿Te reservo?'],
+  ['Lista de espera','¡Se liberó un lugar hoy a las [hora]! Sos el primero en la lista: ¿lo querés? ⏳']]],
+ ['⭐','Después de la venta',[
+  ['Pedir reseña','¡Gracias por venir! Si te gustó, ¿me ayudás con una reseña? Son 10 segundos 👉 [link de Google]'],
+  ['Agradecer la reseña','¡Mil gracias por la reseña, [nombre]! 🙌 Te espero la próxima.'],
+  ['Pedir que te recomienden','Si conocés a alguien que necesite [servicio], pasale mi número 🙏 La primera vez le hago [beneficio].'],
+  ['Promo con fecha límite','🔥 Esta semana: [promo]. Solo hasta el [día] a las [hora]. ¿Te anoto?']]]];
+const app=document.getElementById('app'); let n=0;
+G.forEach(([ic,title,items])=>{ const h=document.createElement('h2'); h.textContent=`${ic} ${title}`; app.appendChild(h);
+  const l=document.createElement('div'); l.className='list'; app.appendChild(l);
+  items.forEach(([when,txt])=>{ n++; const m=document.createElement('div'); m.className='msg';
+    m.innerHTML=`<div class="when">${String(n).padStart(2,'0')} · ${when}</div><div class="txt"></div><button type="button">Copiar</button>`;
+    m.querySelector('.txt').textContent=txt; const b=m.querySelector('button');
+    b.addEventListener('click',()=>{ const sel=()=>{ const r=document.createRange(); r.selectNodeContents(m.querySelector('.txt')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); };
+      try{ navigator.clipboard.writeText(txt).then(()=>{ b.textContent='Copiado ✓'; setTimeout(()=>b.textContent='Copiar',1500); }, sel); }catch(e){ sel(); } });
+    l.appendChild(m); }); });
+</script>
