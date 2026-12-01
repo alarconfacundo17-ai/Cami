@@ -1,0 +1,3 @@
+// Historia de chat · Bienvenida automática
+window.SPEC = { fmt:'historia', last:54, name:'Nuevo cliente', hookUntil:9, hook:'Te escribieron a las <span style="color:#3DDC84">23 h</span>…<br>y vendiste durmiendo 😴', msgs:[['in','Hola, ¿info? 👋',10],['out','¡Hola! Gracias por escribir 🙌',19],['out','Te dejo precios y turnos acá 👉 tunegocio.com/turnos',23],['out','¿Para qué día lo querés? 📅',29],['in','¡Listo, reservé para el sábado! 🙌',37]], stamps:[['RESPUESTA AUTOMÁTICA 🤖','#3DDC84',17,150,560],['TURNO RESERVADO ✅','#3DDC84',39,220,520]], cta:{type:'lead', at:42}, keys:['noche','durmiendo','solo','precios','turnos','reservado','gratis'] };
+window.SCENE = FMT.run;

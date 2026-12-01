@@ -1,0 +1,3 @@
+// Historia de chat · Pedir reseña
+window.SPEC = { fmt:'historia', last:52, name:'Clienta', hookUntil:8, hook:'Así conseguís <span style="color:#3DDC84">5 estrellas</span><br>en 5 minutos ⭐', msgs:[['in','¡Me encantó! 😍',8],['out','¡Gracias por venir! Si te gustó, ¿me ayudás con una reseña? ⭐',15],['out','Son 10 segundos, te dejo el link 👉 g.page/tunegocio',26],['in','¡Listo! ⭐⭐⭐⭐⭐',35]], stamps:[['EL MOMENTO JUSTO ⏰','#FFB13D',10,190,560],['⭐⭐⭐⭐⭐ EN GOOGLE','#3DDC84',37,170,520]], cta:{type:'sub', at:42, text:'Mañana 👉 <span style="color:#3DDC84">el recordatorio para que no falten</span>'}, keys:['encantó','momento','reseña','link','estrellas','google','suscríbete'] };
+window.SCENE = FMT.run;

@@ -1,0 +1,3 @@
+// Historia de chat · "¿Me hacés descuento?"
+window.SPEC = { fmt:'historia', last:68, name:'Cliente', hookUntil:9, hook:'Te pidió <span style="color:#3DDC84">descuento</span>…<br>y le vendiste igual 😏', msgs:[['in','¿Cuánto sale corte y barba? ✂️',3],['out','Son $18.000 🙂',7],['in','¿Me hacés descuento? 🙏',12],['out','El precio es ese, pero si reservás hoy te sumo el lavado sin cargo 🎁',33],['in','¡Dale, reservo hoy! 🙌',50]], stamps:[['"Te lo dejo en $15.000" = ❌','#FF5A3C',17,110,560],['MISMO PRECIO ✅','#3DDC84',53,260,520]], cta:{type:'sub', at:60, text:'Mañana 👉 <span style="color:#3DDC84">el mensaje de bienvenida que vende solo</span>'}, keys:['descuento','reales','precio','lavado','reservo','suscríbete'] };
+window.SCENE = FMT.run;

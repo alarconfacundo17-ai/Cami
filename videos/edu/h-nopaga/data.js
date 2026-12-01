@@ -1,0 +1,3 @@
+// Historia de chat · No manda la seña
+window.SPEC = { fmt:'historia', last:54, name:'Cliente', hookUntil:8, hook:'Reservó… y nunca<br>mandó la <span style="color:#3DDC84">seña</span> 🙄', msgs:[['in','¡Quiero el sábado 11 h!',0],['out','¡Listo! Se confirma con seña de $2.000 🔒',3],['out','Te guardo el lugar hasta las 18 h ⏰',21],['out','Después lo libero para otra persona 🙂',28],['in','¡Perdón! Ahí te transfiero 💸',39]], stamps:[['NO LO PERSIGAS 🛑','#FF5A3C',12,190,560],['PAGÓ ✅','#3DDC84',40,330,520]], cta:{type:'sub', at:43, text:'Cada día 👉 <span style="color:#3DDC84">una respuesta nueva para vender por WhatsApp</span>'}, keys:['seña','persigas','guardo','libero','transfiero','suscríbete'] };
+window.SCENE = FMT.run;

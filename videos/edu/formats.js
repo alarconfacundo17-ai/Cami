@@ -25,14 +25,14 @@ window.FMT = (function () {
     if (!noNego) nego(L, 'senala', 60, 930, 440, a + 0.2);
   }
   // --- llamada a la acción: recurso gratis (lleva al perfil) ---
-  function lead(api, L, a) {
+  function lead(api, L, a, noNego) {
     const { el, pop, anim, head, nego, G, INK } = api;
     head(L, '🎁 <span style="color:#3DDC84">GRATIS</span>', 230, a, 110);
     const c = el(`<div class="abs" style="left:110px; top:420px; width:860px; background:#F2F0E9; border-radius:34px; padding:46px; text-align:center; box-shadow:0 24px 50px rgba(0,0,0,.4)"><div style="font-weight:900; font-size:76px; line-height:1.05; color:${INK}">Las 20 respuestas para WhatsApp</div><div style="font-family:JetBrains Mono,monospace; font-weight:700; font-size:34px; letter-spacing:3px; color:#1E7B55; margin-top:22px">LISTAS PARA COPIAR</div></div>`, L);
     pop(c, a + 0.3);
     const ar = el(`<div class="abs" style="left:60px; width:960px; top:860px; text-align:center; font-weight:900; font-size:64px; color:#F2F0E9">👆 Link en mi perfil</div>`, L);
     pop(ar, a + 0.8); anim.push(t => { ar.style.translate = `0 ${Math.sin(t * 6) * 12}px`; });
-    nego(L, 'senala', 640, 1000, 420, a + 0.5);
+    if (!noNego) nego(L, 'senala', 640, 1000, 420, a + 0.5);
   }
   // --- llamada a la acción: video largo ---
   function long(api, L, a) {
@@ -117,14 +117,15 @@ window.FMT = (function () {
     const T = i => at(api, i);
     window.DURATION = w(s.last) + 1.6;
     const tL = T(s.items[0][2]) - 0.05, tC = s.cta ? T(s.cta.at) - 0.05 : null, tQ = T(s.ask.at) - 0.05;
-    bgAt([[0, INK], [tL, BONE], [tC ?? tQ, INK]]);
+    bgAt(s.red ? [[0, '#1A0E0E']] : [[0, INK], [tL, BONE], [tC ?? tQ, INK]]);
+    if (s.red) { document.getElementById('b1').style.background = '#7a1f1f'; document.getElementById('b3').style.background = '#3a0f0f'; document.getElementById('b2').style.background = '#FF5A5F'; }
     const A = layer(0, tL);
     head(A, s.hook, 260, -1, s.hookSize || 110);
     nego(A, s.hookNego || 'sorpresa', 290, 800, 560, -1);
     const L = layer(tL, tC ?? tQ);
-    head(L, s.title, 150, tL + 0.05, 76, INK);
+    head(L, s.title, 150, tL + 0.05, 76, s.red ? '#FF5A5F' : INK);
     const many = s.items.length > 3, step = many ? 175 : 250;
-    s.items.forEach(([ic, tx, i], k) => row(L, ic, tx, 300 + k * step, T(i)));
+    s.items.forEach(([ic, tx, i], k) => { row(L, ic, tx, 300 + k * step, T(i), s.red ? '#F2F0E9' : INK, s.red ? '#3A1A1A' : '#fff'); if (s.red) window.SFX.push([T(i) + 0.05, 'boom']); });
     if (many) nego(L, 'senala', 760, 1110, 300, tL + 0.3); else nego(L, 'senala', 340, 1010, 400, tL + 0.3);
     if (s.cta) { const D = layer(tC, tQ); cta(api, D, s.cta); }
     const E = layer(tQ, 999);
@@ -161,7 +162,7 @@ window.FMT = (function () {
       const hgt = box.scrollHeight, room = 960 - 190; box.style.translate = `0 ${Math.min(0, room - hgt)}px`;
       C.querySelector('.st').textContent = next ? 'escribiendo…' : 'en línea';
     });
-    (s.stamps || []).forEach(([tx, col, i, x, y]) => { const L = layer(T(i), T(i) + 2.2); stamp(L, tx, col, x ?? 260, y ?? 520, -7, 64, T(i)); });
+    (s.stamps || []).forEach(([tx, col, i, x, y]) => { const L = layer(T(i), T(i) + 2.2); stamp(L, tx, col, tx.length > 14 ? 80 : (x ?? 260), y ?? 520, -4, tx.length > 14 ? 50 : 64, T(i)); });
     // animación satisfactoria abajo: pelotitas que rebotan dentro de un aro que gira y cambian de color
     const cv = el('<canvas class="abs" width="1080" height="960" style="left:0; top:960px"></canvas>'); const cx = cv.getContext('2d');
     const RING = { x: 540, y: 470, r: 360 }, cols = ['#3DDC84', '#1E7B55', '#F2F0E9', '#FF5A3C', '#FFB13D', '#00E5FF'];
@@ -188,14 +189,38 @@ window.FMT = (function () {
     });
     // gancho grande en el primer cuadro (sobre el chat) y cierre
     const H = layer(0, T(s.hookUntil));
-    el('<div class="abs" style="left:0; top:0; width:1080px; height:960px; background:linear-gradient(180deg, rgba(11,20,26,.92), rgba(11,20,26,.6))"></div>', H);
+    el('<div class="abs deco" style="left:0; top:0; width:1080px; height:960px; background:linear-gradient(180deg, rgba(11,20,26,.92), rgba(11,20,26,.6))"></div>', H);
     head(H, s.hook, 330, -1, s.hookSize || 96);
     nego(document.getElementById('stage'), 'senala', 700, 1400, 480, -1);
     if (s.cta) { const D = layer(T(s.cta.at) - 0.05, 999);
-      el('<div class="abs" style="left:0; top:0; width:1080px; height:960px; background:rgba(11,20,26,.88)"></div>', D);
-      sub(api, D, T(s.cta.at), s.cta.text, true); }
+      el('<div class="abs deco" style="left:0; top:0; width:1080px; height:960px; background:rgba(11,20,26,.88)"></div>', D);
+      if (s.cta.type === 'lead') lead(api, D, T(s.cta.at), true); else sub(api, D, T(s.cta.at), s.cta.text, true); }
     captions(s.keys);
   }
 
-  return { run: api => ({ chat, reto, lista, historia })[window.SPEC.fmt](api, window.SPEC) };
+  // --- TIER LIST (S, A, B, C): cada opción entra volando a su fila ---
+  function tier(api, s) {
+    const { w, el, pop, layer, bgAt, anim, eo, back, clamp, nego, head, ask, captions, BONE, INK } = api;
+    const T = i => at(api, i);
+    window.DURATION = w(s.last) + 1.6;
+    bgAt([[0, INK]]);
+    const A = layer(0, T(s.ask.at) - 0.05);
+    head(A, s.title, 120, -1, s.titleSize || 76);
+    const TC = { S: '#FF5A5F', A: '#FFB13D', B: '#FFE14D', C: '#3DDC84' };
+    ['S', 'A', 'B', 'C'].forEach((k, r) => {
+      el(`<div class="abs deco" style="left:60px; top:${360 + r * 230}px; width:960px; height:210px; border-radius:26px; background:#16271F; display:flex; overflow:hidden"><div style="flex:none; width:180px; background:${TC[k]}; color:#0E1A15; font-weight:900; font-size:120px; display:flex; align-items:center; justify-content:center">${k}</div></div>`, A);
+    });
+    s.items.forEach(([k, ic, tx, i]) => {
+      const r = ['S', 'A', 'B', 'C'].indexOf(k), a = T(i);
+      const c = el(`<div class="abs" style="left:270px; top:${375 + r * 230}px; width:730px; height:180px; display:flex; align-items:center; gap:26px; color:#F2F0E9"><div style="font-size:96px">${ic}</div><div style="font-weight:800; font-size:52px; line-height:1.1">${tx}</div></div>`, A);
+      anim.push(t => { const q = eo(t, a, 0.45); c.style.opacity = t >= a ? 1 : 0; c.style.translate = `${(1 - q) * 700}px ${(1 - q) * -300}px`; c.style.rotate = `${(1 - q) * 18}deg`; });
+      window.POPS.push(a + 0.4); window.SFX.push([a + 0.42, 'tick']);
+    });
+    nego(A, 'senala', 70, 1555, 300, -1);
+    const E = layer(T(s.ask.at) - 0.05, 999);
+    ask(E, s.ask.q, s.ask.opts, T(s.ask.at));
+    captions(s.keys);
+  }
+
+  return { run: api => ({ chat, reto, lista, historia, tier })[window.SPEC.fmt](api, window.SPEC) };
 })();
