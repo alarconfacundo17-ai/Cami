@@ -1,0 +1,3 @@
+// Tanda 6 · Lista · Marca famosa: el siguiente capítulo empieza solo
+window.SPEC = { fmt:'lista', last:72, hook:'¿Por qué no puedes<br>dejar de ver <span style="color:#3DDC84">series</span>? 📺', hookSize:100, title:'El truco de los 5 segundos', items:[['⏭️','El siguiente capítulo empieza solo',18],['🛋️','No decides nada… y sigues mirando',22],['📅','Tú: "¿Te reservo el próximo turno?"',44]], cta:{type:'sub', at:54, text:'Cada semana 👉 <span style="color:#3DDC84">un truco de una marca famosa</span>'}, ask:{at:63, q:'¿Ofreces el próximo turno al cobrar?', opts:['A · Sí','B · No, todavía']}, keys:['series','truco','siguiente','solo','mirando','próximo','suscríbete'] };
+window.SCENE = FMT.run;

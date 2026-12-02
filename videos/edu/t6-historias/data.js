@@ -1,0 +1,3 @@
+// Tanda 6 · Lista · 5 ideas de historias para vender en diciembre
+window.SPEC = { fmt:'lista', last:58, hook:'5 historias para<br>vender en <span style="color:#3DDC84">diciembre</span> 🎄', hookSize:100, title:'Guárdalo 📌', items:[['🏷️','Producto + precio + cómo pedirlo',9],['😊','Un cliente feliz (con permiso)',17],['🎁','Cómo lo envuelves para regalo',24],['📅','Fecha límite antes de Navidad',30],['📊','Encuesta: "¿cuál te gusta más?"',40]], ask:{at:51, q:'¿Cuál subes primero?', opts:['A · 1 o 2','B · 3, 4 o 5']}, keys:['diciembre','precio','cliente','regalo','navidad','encuesta','guárdalo'] };
+window.SCENE = FMT.run;
