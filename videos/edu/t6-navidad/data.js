@@ -1,0 +1,3 @@
+// Tanda 6 · Lista · 3 mensajes de Navidad para copiar (lleva al regalo)
+window.SPEC = { fmt:'lista', last:60, hook:'3 mensajes de Navidad<br><span style="color:#3DDC84">para copiar</span> 🎄', hookSize:100, title:'Cópialos en tu WhatsApp', items:[['⏰','"Último día para pedir con entrega antes del 24"',11],['🎁','"Te lo envolvemos para regalo, sin cargo"',21],['🤔','"¿Para quién es el regalo? Te ayudo a elegir"',29]], cta:{type:'lead', at:38}, ask:{at:51, q:'¿Cuál usas primero?', opts:['A · El 1 o el 2','B · El 3']}, keys:['navidad','copiar','último','envolvemos','regalo','elegir','gratis'] };
+window.SCENE = FMT.run;

@@ -1,0 +1,6 @@
+[curious] Respuesta del día, número nueve. El cliente te manda un audio de tres minutos.
+[serious] Si le respondes con otro audio de tres minutos, la conversación se vuelve eterna.
+[excited] Suscríbete: una respuesta nueva cada día.
+[confident] Responde en texto, en tres líneas: lo que necesita, el precio, y una pregunta: "¿Te lo reservo para el sábado?"
+[excited] Y te dice: "¡Sí! Perfecto". Tres líneas… y venta cerrada.
+[curious] Mañana, respuesta número diez: qué decir cuando te dicen "en otro lado está más barato".
