@@ -24,6 +24,26 @@ window.FMT = (function () {
     });
     if (!noNego) nego(L, 'senala', 60, 930, 440, a + 0.2);
   }
+  // --- suscribirse temprano: botón chico abajo a la izquierda que se toca y queda fijo hasta el final ---
+  function miniSub(api, a, text) {
+    const { el, anim, eo } = api;
+    const S = document.getElementById('stage');
+    const box = el(`<div class="abs" style="left:40px; top:1660px; width:520px; opacity:0">
+      <div class="msb" style="height:112px; border-radius:56px; background:#FF0033; color:#fff; font-weight:900; font-size:48px; display:flex; align-items:center; justify-content:center; gap:14px; box-shadow:0 14px 30px rgba(0,0,0,.45)"><span class="lb">SUSCRIBIRSE</span><span class="bell" style="display:none">🔔</span></div>
+      <div style="text-align:center; color:#F2F0E9; font-weight:800; font-size:36px; margin-top:14px">${text}</div></div>`, S);
+    const hand = el('<div class="abs deco" style="font-size:110px; left:330px; top:1760px; opacity:0">👆</div>', S);
+    const tc = a + 1.1; window.SFX.push([tc, 'tick']); window.POPS.push(a);
+    anim.push(t => {
+      const k = eo(t, a, 0.35); box.style.opacity = t >= a ? 1 : 0; box.style.scale = 0.6 + 0.4 * k;
+      const hk = eo(t, a + 0.5, 0.45); hand.style.opacity = t >= a + 0.5 && t < tc + 0.9 ? 1 : 0;
+      hand.style.translate = `${-60 * hk}px ${-90 * hk + (t >= tc && t < tc + 0.15 ? 16 : 0)}px`;
+      const on = t >= tc, b = box.querySelector('.msb');
+      b.style.background = on ? '#3b3b3b' : '#FF0033'; box.querySelector('.lb').textContent = on ? 'SUSCRITO ✓' : 'SUSCRIBIRSE';
+      const bell = box.querySelector('.bell'); bell.style.display = on ? 'inline' : 'none';
+      bell.style.rotate = on ? `${Math.sin((t - tc) * 18) * 25 * Math.exp(-(t - tc) * 2)}deg` : '0deg';
+      b.style.scale = on && t < tc + 0.12 ? 0.94 : 1;
+    });
+  }
   // --- llamada a la acción: recurso gratis (lleva al perfil) ---
   function lead(api, L, a, noNego) {
     const { el, pop, anim, head, nego, G, INK } = api;
@@ -146,7 +166,8 @@ window.FMT = (function () {
     const C = el(`<div class="abs" style="left:0; top:0; width:1080px; height:960px; overflow:hidden; background:#0B141A">
       <div style="height:150px; background:#202C33; display:flex; align-items:center; gap:26px; padding:34px 40px 0; color:#E9EDEF">
         <div style="width:86px; height:86px; border-radius:50%; background:#6B7C85; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:42px">${(s.name || 'C')[0]}</div>
-        <div><div style="font-weight:700; font-size:42px">${s.name || 'Cliente'}</div><div class="st" style="font-size:28px; color:#8696A0">en línea</div></div></div>
+        <div><div style="font-weight:700; font-size:42px">${s.name || 'Cliente'}</div><div class="st" style="font-size:28px; color:#8696A0">en línea</div></div>
+        ${s.series ? `<div style="margin-left:auto; background:#3DDC84; color:#0B141A; font-weight:900; font-size:34px; letter-spacing:1px; padding:12px 24px; border-radius:40px; font-family:JetBrains Mono,monospace">RESPUESTA #${s.series}</div>` : ''}</div>
       <div class="msgs" style="position:absolute; left:0; right:0; top:170px; padding:0 40px; display:flex; flex-direction:column; gap:22px"></div></div>`);
     const box = C.querySelector('.msgs');
     const ms = s.msgs.map(([who, tx, i]) => {
@@ -188,13 +209,23 @@ window.FMT = (function () {
         cx.globalAlpha = 1; cx.fillStyle = cols[b.c]; cx.beginPath(); cx.arc(b.x, b.y, b.r, 0, 7); cx.fill(); cx.lineWidth = 6; cx.strokeStyle = '#0E1A15'; cx.stroke(); });
     });
     // gancho grande en el primer cuadro (sobre el chat) y cierre
-    const H = layer(0, T(s.hookUntil));
-    el('<div class="abs deco" style="left:0; top:0; width:1080px; height:960px; background:linear-gradient(180deg, rgba(11,20,26,.92), rgba(11,20,26,.6))"></div>', H);
-    head(H, s.hook, 330, -1, s.hookSize || 96);
+    if (s.series) {
+      // serie: el chat ya se mueve desde el cuadro 0; el gancho va en una franja chica abajo del chat
+      const H = layer(0, T(s.hookUntil));
+      el('<div class="abs deco" style="left:0; top:640px; width:1080px; height:320px; background:linear-gradient(180deg, rgba(11,20,26,0), rgba(11,20,26,.95) 35%)"></div>', H);
+      head(H, s.hook, 740, -1, s.hookSize || 74);
+    } else {
+      const H = layer(0, T(s.hookUntil));
+      el('<div class="abs deco" style="left:0; top:0; width:1080px; height:960px; background:linear-gradient(180deg, rgba(11,20,26,.92), rgba(11,20,26,.6))"></div>', H);
+      head(H, s.hook, 330, -1, s.hookSize || 96);
+    }
     nego(document.getElementById('stage'), 'senala', 700, 1400, 480, -1);
+    if (s.subAt != null) miniSub(api, T(s.subAt), s.subText || '1 respuesta por día');
     if (s.cta) { const D = layer(T(s.cta.at) - 0.05, 999);
       el('<div class="abs deco" style="left:0; top:0; width:1080px; height:960px; background:rgba(11,20,26,.88)"></div>', D);
-      if (s.cta.type === 'lead') lead(api, D, T(s.cta.at), true); else sub(api, D, T(s.cta.at), s.cta.text, true); }
+      if (s.cta.type === 'lead') lead(api, D, T(s.cta.at), true);
+      else if (s.cta.type === 'next') { head(D, s.cta.text, 300, T(s.cta.at), 92); const ar = el('<div class="abs" style="left:0; width:1080px; top:720px; text-align:center; font-size:110px">👉</div>', D); pop(ar, T(s.cta.at) + 0.5); anim.push(t => { ar.style.translate = `${Math.sin(t * 7) * 18}px 0`; }); }
+      else sub(api, D, T(s.cta.at), s.cta.text, true); }
     captions(s.keys);
   }
 
