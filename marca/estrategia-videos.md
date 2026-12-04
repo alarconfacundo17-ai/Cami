@@ -20,3 +20,9 @@ Decidido el 1/12: de cada tanda, **50% videos de ALCANCE** y **50% videos de ALC
 ## Cómo medimos
 - Tipo A: vistas y % de gente que se queda (no la pasa de largo).
 - Tipo B: suscriptores ganados por video en YouTube Studio (Estadísticas → Audiencia → Suscriptores por contenido).
+
+## Regla de pruebas (pedida el 4/12)
+- Todo formato nuevo se prueba con **3 a 5 videos en 2 o 3 días**, no con tandas largas.
+- A las 48 h de publicado el último, se miran los números (vistas, tiempo visto, suscriptores, comentarios).
+- Solo si gana, se produce la tanda grande. Si no gana, se cambia enseguida, sin esperar a que se publique lo viejo.
+- Nunca dejar más de 3 días programados de un formato que todavía no se probó.
