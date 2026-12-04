@@ -274,8 +274,8 @@ window.FMT = (function () {
     // 1 · gancho
     const A = layer(0, tItems[0] - 0.05);
     pop(el(`<div class="abs" style="left:60px; width:960px; top:300px; text-align:center">${pill(s.label || '3 SISTEMAS PARA GANAR MÁS')}</div>`, A), -1);
-    el(`<div class="abs ant" style="left:60px; width:960px; top:390px; text-align:center; font-size:120px; color:${BONE}">${s.pre || 'Si abriera una'}</div>`, A);
-    const big = el(`<div class="abs ant" style="left:60px; width:960px; top:510px; text-align:center; font-size:${s.nicheSize || 230}px; color:${G}; text-shadow:0 0 30px rgba(61,220,132,.75), 0 0 80px rgba(61,220,132,.45)">${s.niche}</div>`, A);
+    el(`<div class="abs ant" style="left:60px; width:960px; top:${(s.pre || '').length > 14 ? 410 : 390}px; text-align:center; font-size:${(s.pre || '').length > 14 ? 84 : 120}px; color:${BONE}">${s.pre || 'Si abriera una'}</div>`, A);
+    const big = el(`<div class="abs ant" style="left:60px; width:960px; top:${(s.pre || '').length > 14 ? 550 : 510}px; text-align:center; font-size:${s.nicheSize || 230}px; color:${G}; text-shadow:0 0 30px rgba(61,220,132,.75), 0 0 80px rgba(61,220,132,.45)">${s.niche}</div>`, A);
     anim.push(t => { big.style.scale = 1 + 0.04 * Math.exp(-t * 3) * Math.cos(t * 12); });
     window.SFX.push([0.05, 'boom']);
     nego(A, s.pose || 'pulgar-abierta', 380, 800, 520, -1);

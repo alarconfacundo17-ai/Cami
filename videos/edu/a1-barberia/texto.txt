@@ -1,5 +1,5 @@
 [confident] Si abriera una barbería hoy, haría estas tres cosas para ganar más… sin cortar más pelo.
-[excited] Uno: turnos por link. El cliente reserva solo, a cualquier hora, y deja la seña. Cero mensajes de "¿tienes lugar?".
+[excited] Uno: turnos por link. El cliente reserva solo, a cualquier hora, y le llega la confirmación. Cero mensajes de "¿tienes lugar?".
 [confident] Dos: recordatorio el día anterior. Faltan mucho menos, y la silla no queda vacía.
 [excited] Tres: el club de la barba. Corte y barba cada quince días, a precio fijo por mes. Plata segura antes de abrir.
 [curious] Sígueme: mañana, si abriera una pastelería.

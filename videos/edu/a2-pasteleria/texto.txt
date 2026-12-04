@@ -1,5 +1,5 @@
 [confident] Si abriera una pastelería hoy, haría estas tres cosas para vender el doble… sin hornear más.
 [excited] Uno: catálogo en WhatsApp, con fotos y precios. Nadie pregunta "¿cuánto sale?": eligen y piden.
-[confident] Dos: pedidos con fecha y seña. Así no te cancelan la torta el mismo día.
+[confident] Dos: pedidos por formulario, con fecha y hora. No se te mezcla ningún encargo, y no te olvidas de nada.
 [excited] Tres: agenda de cumpleaños. Anotas el cumple de cada cliente, y un mes antes le escribes: "¿te reservo la torta?".
 [curious] Sígueme: mañana, si abriera un lavadero de autos.
