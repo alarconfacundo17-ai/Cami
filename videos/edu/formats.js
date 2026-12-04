@@ -253,5 +253,48 @@ window.FMT = (function () {
     captions(s.keys);
   }
 
-  return { run: api => ({ chat, reto, lista, historia, tier })[window.SPEC.fmt](api, window.SPEC) };
+  // --- "SI ABRIERA UN…": escenario oscuro con reflectores, rubro gigante y 3 sistemas, uno por pantalla ---
+  function abriera(api, s) {
+    const { w, el, pop, layer, anim, eo, nego, captions, G, BONE } = api;
+    const T = i => at(api, i);
+    window.DURATION = w(s.last) + 1.6;
+    if (!document.getElementById('anton')) document.head.insertAdjacentHTML('beforeend', `<style id="anton">@font-face{font-family:Anton;src:url(../../fonts/Anton.woff2) format('woff2')} .ant{font-family:Anton,Impact,sans-serif; letter-spacing:1px; line-height:.95; text-transform:uppercase}</style>`);
+    document.getElementById('bg').style.background = '#07100C';
+    ['blobs', 'dots'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
+    const S = document.getElementById('stage');
+    // escenario: palabra fantasma, reflectores que se mueven y piso
+    const ghost = el(`<div class="abs deco ant" style="left:0; width:1080px; top:150px; text-align:center; font-size:250px; color:transparent; -webkit-text-stroke:3px rgba(61,220,132,.22)">${s.ghost || s.niche}</div>`, S);
+    const beams = [0, 1, 2].map(k => el(`<div class="abs deco" style="left:${150 + k * 300}px; top:-200px; width:260px; height:1700px; transform-origin:50% 0; background:linear-gradient(180deg, rgba(255,255,240,.28), rgba(255,255,240,.05) 70%, rgba(255,255,240,0)); clip-path:polygon(42% 0, 58% 0, 100% 100%, 0 100%); filter:blur(6px)"></div>`, S));
+    el('<div class="abs deco" style="left:0; top:1330px; width:1080px; height:590px; background:linear-gradient(180deg, #13201A, #07100C 70%)"></div>', S);
+    el('<div class="abs deco" style="left:190px; top:1300px; width:700px; height:70px; border-radius:50%; background:radial-gradient(rgba(61,220,132,.25), rgba(61,220,132,0) 70%)"></div>', S);
+    anim.push(t => { beams.forEach((b, k) => { b.style.rotate = `${Math.sin(t * 0.9 + k * 2) * 9}deg`; }); ghost.style.opacity = 0.7 + 0.3 * Math.sin(t * 1.3); });
+    const cap = document.getElementById('cap'); cap.style.top = '1470px'; cap.style.fontSize = '68px';
+    const pill = (txt, bg = G, fg = '#07100C') => `<span style="display:inline-block; background:${bg}; color:${fg}; font-family:JetBrains Mono,monospace; font-weight:700; font-size:34px; letter-spacing:2px; padding:8px 20px; border-radius:10px">${txt}</span>`;
+    const tItems = s.items.map(it => T(it.at)), tEnd = s.cta ? T(s.cta.at) : 999;
+    // 1 · gancho
+    const A = layer(0, tItems[0] - 0.05);
+    pop(el(`<div class="abs" style="left:60px; width:960px; top:300px; text-align:center">${pill(s.label || '3 SISTEMAS PARA GANAR MÁS')}</div>`, A), -1);
+    el(`<div class="abs ant" style="left:60px; width:960px; top:390px; text-align:center; font-size:120px; color:${BONE}">${s.pre || 'Si abriera una'}</div>`, A);
+    const big = el(`<div class="abs ant" style="left:60px; width:960px; top:510px; text-align:center; font-size:${s.nicheSize || 230}px; color:${G}; text-shadow:0 0 30px rgba(61,220,132,.75), 0 0 80px rgba(61,220,132,.45)">${s.niche}</div>`, A);
+    anim.push(t => { big.style.scale = 1 + 0.04 * Math.exp(-t * 3) * Math.cos(t * 12); });
+    window.SFX.push([0.05, 'boom']);
+    nego(A, s.pose || 'pulgar-abierta', 380, 800, 520, -1);
+    const tg = (x, y, rot, top, bottom, a) => { const e = el(`<div class="abs" style="left:${x}px; top:${y}px; width:280px; padding:16px 20px; border:3px solid ${G}; border-radius:18px; background:rgba(7,16,12,.85); rotate:${rot}deg"><div style="font-family:JetBrains Mono,monospace; font-weight:700; font-size:24px; color:#9FB5AA; letter-spacing:1px">${top}</div><div class="ant" style="font-size:72px; color:${G}">${bottom}</div></div>`, A); pop(e, a); return e; };
+    tg(50, 960, -6, s.tagL[0], s.tagL[1], 0.9); tg(750, 960, 6, s.tagR[0], s.tagR[1], 1.3);
+    // 2 · un sistema por pantalla
+    s.items.forEach((it, k) => {
+      const a = tItems[k], b = k + 1 < s.items.length ? tItems[k + 1] - 0.05 : tEnd - 0.05;
+      const L = layer(a - 0.05, b); (window.WHOOSH = window.WHOOSH || []).push(a - 0.05);
+      el(`<div class="abs" style="left:60px; width:960px; top:250px; text-align:center">${pill(`SISTEMA ${k + 1} DE ${s.items.length}`, 'rgba(61,220,132,.15)', G)}</div>`, L);
+      el(`<div class="abs ant" style="left:60px; width:960px; top:330px; text-align:center; font-size:${it.size || 130}px; color:${BONE}">${it.title}</div>`, L);
+      pop(el(`<div class="abs" style="left:120px; width:840px; top:${it.top || 640}px">${it.html}</div>`, L), a + 0.35);
+      nego(L, ['senala', 'pulgar-abierta', 'sorpresa'][k % 3], 400, 1150, 290, a + 0.5);
+      if (it.stamp) { const st = el(`<div class="abs ant" style="left:60px; width:960px; top:${it.stampTop || 1040}px; text-align:center; font-size:76px; color:${G}; text-shadow:0 0 24px rgba(61,220,132,.6)">${it.stamp}</div>`, L); pop(st, T(it.stampAt ?? it.at) + 0.2); window.SFX.push([T(it.stampAt ?? it.at) + 0.2, 'cash']); }
+    });
+    // 3 · cierre
+    if (s.cta) { const D = layer(tEnd - 0.05, 999); cta(api, D, s.cta); }
+    captions(s.keys);
+  }
+
+  return { run: api => ({ chat, reto, lista, historia, tier, abriera })[window.SPEC.fmt](api, window.SPEC) };
 })();
