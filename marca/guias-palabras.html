@@ -1,0 +1,191 @@
+<title>Guías Negocios + IA</title>
+<meta name="claude:search" content="Página con cuatro guías prácticas para dueños de pequeños negocios: cómo mejorar el WhatsApp paso a paso, cómo armar el perfil de Instagram, la respuesta lista para copiar cuando preguntan el precio y la respuesta para pedidos de regalo. Tiene escalones numerados, mensajes listos con botón de copiar y un índice arriba. Parecido a una guía o checklist de atención al cliente.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, práctica y directa
+   IDEA la escalera de los videos: cada guía es una subida, escalón por escalón
+   PICTURE la pirámide de 5 escalones en la cabecera, igual que en el video
+   COLOUR verde noche #0E1A15, verde marca #3DDC84, hueso #F2F0E9, ámbar para alertas
+   TYPE Anton para títulos y números + Inter para el texto
+   LAYOUT cabecera oscura con título a la izquierda y pirámide a la derecha; en celular, título y pirámide apilados, luego índice fijo y guías */
+:root{color-scheme:light dark;--bg:light-dark(#F2F0E9,#0B1511);--ink:light-dark(#0E1A15,#EAF1EC);--soft:light-dark(#4A5E54,#A9BBB1);--card:light-dark(#FFFFFF,#13221B);--line:light-dark(#D9D5C8,#22362C);--g:#3DDC84;--gd:light-dark(#1E7B55,#3DDC84);--night:#0E1A15;--amber:#FFB13D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.hero{background:var(--night);color:#F2F0E9;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.brand{font-weight:800;color:var(--g);font-size:15px;margin:0 0 14px}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(40px,6vw,64px);line-height:1.02;letter-spacing:.01em;margin:0 0 14px;text-transform:uppercase}
+.hero p{color:#C9D6CF;font-size:17px;margin:0;max-width:34em}
+.pyr{display:flex;flex-direction:column-reverse;gap:8px;align-items:center}
+.pyr div{height:48px;border-radius:12px;background:#16352A;border:2px solid #2c5a46;display:flex;align-items:center;gap:12px;padding:0 14px;font-weight:600;font-size:15px;color:#EAF1EC}
+.pyr div b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;color:var(--g);width:20px;text-align:center}
+.pyr div:last-child{background:#1E7B55;border-color:var(--g);box-shadow:0 0 28px rgba(61,220,132,.45)}
+.pyr div:last-child b{color:var(--night)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:8px;padding-block:10px}
+nav a{text-decoration:none;color:var(--ink);font-weight:800;font-size:14px;padding:9px 14px;border-radius:999px;border:2px solid var(--line);white-space:nowrap}
+nav a.on,nav a:hover{background:var(--g);border-color:var(--g);color:var(--night)}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+section{scroll-margin-top:70px}
+.kw{display:inline-block;background:var(--g);color:var(--night);font-family:Anton,Impact,sans-serif;font-size:18px;padding:3px 12px;border-radius:8px;letter-spacing:.03em;margin-bottom:10px}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(30px,4vw,42px);line-height:1.05;margin:0 0 8px;text-transform:uppercase}
+.lead{color:var(--soft);font-size:17px;margin:0 0 24px;max-width:44em}
+.steps{display:grid;gap:14px}
+.step{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.step .n{font-family:Anton,Impact,sans-serif;font-size:44px;line-height:1;color:var(--gd);text-align:center}
+.step h3{margin:2px 0 6px;font-size:19px;line-height:1.25}
+.step p,.step li{margin:0 0 6px;color:var(--soft)}
+.step ol,.step ul{margin:6px 0 6px;padding-left:20px}
+.path{font-weight:600;color:var(--ink)}
+.msg{position:relative;background:light-dark(#D9FDD3,#0F3B2C);color:var(--ink);border-radius:16px 4px 16px 16px;padding:14px 16px 14px;margin:10px 0 4px;white-space:pre-line;font-size:16px;line-height:1.45}
+.copy{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:800 14px Inter,sans-serif;background:var(--night);color:#F2F0E9;border:0;border-radius:10px;padding:10px 14px;min-height:40px;cursor:pointer}
+:root[data-theme=dark] .copy{background:#F2F0E9;color:var(--night)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .copy{background:#F2F0E9;color:var(--night)}}
+.copy.ok{background:var(--g);color:var(--night)}
+.alt{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px;margin-top:14px}
+.alt .step{grid-template-columns:1fr}
+.tip{border-left:4px solid var(--amber);padding:6px 0 6px 14px;margin:18px 0 0;color:var(--soft)}
+hr{border:0;border-top:1px solid var(--line);margin:0}
+.end{background:var(--night);color:#F2F0E9}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.end h2{color:var(--g)}
+.end p{color:#C9D6CF;margin:0 0 6px}
+.btn{display:inline-block;background:var(--g);color:var(--night);text-decoration:none;font-weight:800;padding:14px 20px;border-radius:12px;margin:6px 8px 0 0}
+.btn.ghost{background:transparent;color:#F2F0E9;border:2px solid #3a5a4a}
+small{display:block;color:#8FA59A;margin-top:12px;font-size:13px}
+@media(max-width:700px){.hero .wrap,.end .wrap{grid-template-columns:1fr}.step{grid-template-columns:44px minmax(0,1fr);padding:16px}.step .n{font-size:34px}}
+</style>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <p class="brand">Negocios + IA</p>
+    <h1>Las guías de los videos</h1>
+    <p>Comentaste una palabra y llegaste acá. Elige tu guía: cada una se hace en una tarde, desde el celular y gratis.</p>
+  </div>
+  <div class="pyr" aria-hidden="true">
+    <div style="width:100%"><b>1</b>Respondo a mano</div>
+    <div style="width:88%"><b>2</b>Horario + ausencia</div>
+    <div style="width:76%"><b>3</b>Catálogo con precios</div>
+    <div style="width:64%"><b>4</b>Respuestas rápidas</div>
+    <div style="width:52%"><b>5</b>Turnos por link</div>
+  </div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#escalera">ESCALERA · WhatsApp</a><a href="#perfil">PERFIL · Instagram</a><a href="#carrera">CARRERA · Precio</a><a href="#regalo">REGALO · Navidad</a>
+</div></nav>
+
+<section id="escalera" class="band"><div class="wrap">
+  <span class="kw">ESCALERA</span>
+  <h2>Sube tu WhatsApp, escalón por escalón</h2>
+  <p class="lead">Todo esto se hace en la app gratis WhatsApp Business. Si usas el WhatsApp común, primero pasa tu número a Business: se conservan tus chats.</p>
+  <div class="steps">
+    <div class="step"><div class="n">2</div><div><h3>Horario y mensaje de ausencia</h3>
+      <p class="path">WhatsApp Business → Herramientas para la empresa → Perfil de empresa → Horario. Después: Mensaje de ausencia → activar → "Fuera del horario comercial".</p>
+      <div class="msg">¡Hola! 👋 Gracias por escribir. Ahora estamos cerrados: atendemos de lunes a sábado de 9 a 19 h. Te respondemos apenas abrimos. Si quieres, déjanos tu consulta y la tenemos lista.</div>
+      <button class="copy">Copiar mensaje</button></div></div>
+    <div class="step"><div class="n">3</div><div><h3>Catálogo con precios</h3>
+      <p class="path">Herramientas para la empresa → Catálogo → Agregar artículo.</p>
+      <ul><li>Una foto clara por producto o servicio, con luz de ventana.</li><li>Nombre corto y <b>precio siempre visible</b>: es lo que más preguntan.</li><li>En la descripción: qué incluye y cuánto tarda.</li></ul>
+      <p>Cuando te pregunten "¿precio?", mandas el catálogo con el botón 🛍️ del chat.</p></div></div>
+    <div class="step"><div class="n">4</div><div><h3>Respuestas rápidas para lo de siempre</h3>
+      <p class="path">Herramientas para la empresa → Respuestas rápidas → ➕. En el chat escribes "/" y eliges.</p>
+      <div class="msg">/horario → Atendemos de lunes a sábado de 9 a 19 h 🕘
+/ubicacion → Estamos en [tu dirección]. Aquí el mapa: [link de Google Maps] 📍
+/pago → Aceptamos efectivo, transferencia y QR 💳
+/precio → Te paso el catálogo con todos los precios 👇
+/turno → Puedes reservar tu turno aquí: [tu link] 📅</div>
+      <button class="copy">Copiar las 5</button></div></div>
+    <div class="step"><div class="n">5</div><div><h3>Turnos o pedidos por link</h3>
+      <p>El cliente elige día y hora solo, aunque estés durmiendo. Opciones gratis para empezar: la página de reservas de Google Calendar o Calendly. Pones el link en tu respuesta rápida /turno y en tu perfil.</p>
+      <p>¿Prefieres que te lo dejemos armado con tu marca y avisos por WhatsApp? Lo hacemos desde US$100.</p></div></div>
+  </div>
+  <p class="tip">Escalón 1 es responder a mano cuando puedes. Si estás ahí, empieza por el 2 hoy mismo: son 5 minutos.</p>
+</div></section>
+<hr>
+
+<section id="perfil" class="band"><div class="wrap">
+  <span class="kw">PERFIL</span>
+  <h2>El Instagram de tu negocio, en 5 escalones</h2>
+  <p class="lead">Quien entra a tu perfil decide en segundos si te escribe. Esto es lo que tiene que ver.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>Foto que se entienda</h3><p>Logo grande y simple, o una foto de tu trabajo o tu local. Que se reconozca en un círculo chiquito.</p></div></div>
+    <div class="step"><div class="n">2</div><div><h3>Rubro y ciudad en el nombre</h3>
+      <p class="path">Editar perfil → Nombre (no el usuario). Este campo aparece en las búsquedas.</p>
+      <div class="msg">Barbería Tito | La Paz
+Uñas Caro · Córdoba
+Pastelería Sol | Santa Cruz</div><button class="copy">Copiar ejemplos</button></div></div>
+    <div class="step"><div class="n">3</div><div><h3>Bio que vende + link a WhatsApp</h3>
+      <p>Qué haces, para quién, dónde y cómo pedir. El link a tu WhatsApp es wa.me/ seguido de tu número con código de país, sin + ni espacios.</p>
+      <div class="msg">✂️ Cortes y barba en Sopocachi
+🕘 Lun a sáb · 10 a 20 h
+⭐ +300 clientes felices
+👇 Reserva tu turno por WhatsApp
+wa.me/591XXXXXXXX</div><button class="copy">Copiar bio de ejemplo</button>
+      <p>Para Argentina el número va así: wa.me/549 + característica + número.</p></div></div>
+    <div class="step"><div class="n">4</div><div><h3>Destacadas que responden dudas</h3><ol><li>Precios</li><li>Trabajos (antes y después)</li><li>Opiniones de clientes</li><li>Cómo llegar y horarios</li></ol><p>Portadas del mismo color, con una palabra cada una.</p></div></div>
+    <div class="step"><div class="n">5</div><div><h3>Link para reservar o pedir</h3><p>En "Enlaces" pones tu página de reservas o pedidos. Así te compran sin escribirte, a cualquier hora. Una web con botón de WhatsApp y turnos te la armamos desde US$120.</p></div></div>
+  </div>
+</div></section>
+<hr>
+
+<section id="carrera" class="band"><div class="wrap">
+  <span class="kw">CARRERA</span>
+  <h2>La respuesta del negocio A</h2>
+  <p class="lead">Cuando te preguntan "¿cuánto sale?": precio, qué incluye, dos horarios y el link. En un solo mensaje y en menos de 5 minutos.</p>
+  <div class="steps"><div class="step"><div class="n">A</div><div><h3>Barbería o peluquería</h3>
+    <div class="msg">¡Hola! 💈 El corte sale $[precio] e incluye lavado y perfilado. Tengo lugar hoy a las 18:00 o mañana a las 10:00. Reserva en un clic aquí: [tu link] ¿Te guardo alguno?</div><button class="copy">Copiar respuesta</button></div></div></div>
+  <div class="alt">
+    <div class="step"><div><h3>Uñas o estética</h3><div class="msg">¡Hola! 💅 Esmaltado semipermanente: $[precio], dura unas 3 semanas. Tengo el jueves a las 15:00 o el sábado a las 11:00. ¿Cuál te queda mejor?</div><button class="copy">Copiar</button></div></div>
+    <div class="step"><div><h3>Lavadero o taller</h3><div class="msg">¡Hola! 🚗 Lavado completo: $[precio], por dentro y por fuera, en 1 hora. Mañana tengo a las 9:00 y a las 14:00. ¿Te anoto?</div><button class="copy">Copiar</button></div></div>
+    <div class="step"><div><h3>Comida o pedidos</h3><div class="msg">¡Hola! 🍔 El combo sale $[precio] con papas y bebida. Te llega en 30 minutos o lo retiras en 15. ¿Te lo preparo?</div><button class="copy">Copiar</button></div></div>
+  </div>
+  <p class="tip">El truco es terminar con una pregunta fácil de contestar: "¿Te guardo alguno?". Así la conversación sigue y no te dejan en visto.</p>
+</div></section>
+<hr>
+
+<section id="regalo" class="band"><div class="wrap">
+  <span class="kw">REGALO</span>
+  <h2>Cuando te piden algo para regalar</h2>
+  <p class="lead">No respondas "tenemos muchas cosas". Da 3 opciones con precio, resuelve la entrega y pregunta para quién es.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>La respuesta que vende</h3>
+      <div class="msg">¡Hola! 🎁 Te paso 3 opciones según presupuesto:
+1) [producto] — $[precio]
+2) [producto] — $[precio] ⭐ el más elegido
+3) [producto] — $[precio]
+Te lo envolvemos para regalo sin costo y te llega mañana. ¿Para quién es? Así te recomiendo el ideal.</div><button class="copy">Copiar respuesta</button></div></div>
+    <div class="step"><div class="n">2</div><div><h3>Si no contesta en 2 horas</h3>
+      <div class="msg">¡Hola de nuevo! 🎄 Te cuento que el envío para mañana lo tomamos hasta las 18:00. ¿Te reservo alguna de las 3?</div><button class="copy">Copiar seguimiento</button></div></div>
+    <div class="step"><div class="n">3</div><div><h3>Cuando ya compró</h3>
+      <div class="msg">¡Listo! ✅ Tu regalo sale mañana. Te aviso cuando esté en camino. ¡Gracias por elegirnos! 🙌</div><button class="copy">Copiar confirmación</button></div></div>
+  </div>
+  <p class="tip">Pon tus 3 opciones de regalo como respuesta rápida (/regalo) y respondes en 2 segundos todo diciembre.</p>
+</div></section>
+
+<footer class="end band"><div class="wrap">
+  <div><h2>¿Te lo dejamos armado?</h2>
+    <p>WhatsApp Business configurado: US$40 · Sistema de turnos: desde US$100 · Web con WhatsApp y reservas: desde US$120 · Reels: desde US$80.</p>
+    <small>Los precios y nombres de los mensajes son ejemplos: reemplaza lo que está entre corchetes por lo tuyo.</small></div>
+  <div><a class="btn" href="https://claude.ai/artifact/VZwUYx4dkVRt7a2EXdXYrW">Ver servicios</a><a class="btn ghost" href="https://claude.ai/artifact/AZEuKuFV6dqxoixgATYEbY">Las 20 respuestas</a></div>
+</div></footer>
+
+<script>
+{
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+    const box = b.previousElementSibling && b.previousElementSibling.classList.contains('msg') ? b.previousElementSibling : b.parentElement.querySelector('.msg');
+    const old = b.textContent;
+    try { await navigator.clipboard.writeText(box.textContent.trim()); b.textContent = '✓ Copiado'; b.classList.add('ok'); }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Seleccionado: mantén apretado para copiar'; }
+    setTimeout(() => { b.textContent = old; b.classList.remove('ok'); }, 2200);
+  }));
+  const ids = ['escalera', 'perfil', 'carrera', 'regalo'];
+  const mark = () => { const h = location.hash.slice(1); document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + h)); const el = ids.includes(h) && document.getElementById(h); if (el) el.scrollIntoView(); };
+  addEventListener('hashchange', mark); mark();
+}
+</script>
