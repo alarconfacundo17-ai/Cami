@@ -296,5 +296,118 @@ window.FMT = (function () {
     captions(s.keys);
   }
 
-  return { run: api => ({ chat, reto, lista, historia, tier, abriera })[window.SPEC.fmt](api, window.SPEC) };
+  // --- llamada a la acción con palabra clave propia del video (estilo "Comentá PALABRA") ---
+  function antonCss() { if (!document.getElementById('anton')) document.head.insertAdjacentHTML('beforeend', `<style id="anton">@font-face{font-family:Anton;src:url(../../fonts/Anton.woff2) format('woff2')} .ant{font-family:Anton,Impact,sans-serif; letter-spacing:1px; line-height:.95; text-transform:uppercase}</style>`); }
+  function kwCta(api, L, a, c) {
+    const { el, pop, anim, head, nego, G, BONE, INK } = api;
+    el('<div class="abs deco" style="left:0; top:0; width:1080px; height:1920px; background:rgba(7,16,12,.94)"></div>', L);
+    head(L, c.q, 230, a, c.qSize || 92);
+    const box = el(`<div class="abs" style="left:90px; width:900px; top:560px; background:${G}; border-radius:36px; padding:34px 30px 40px; text-align:center; box-shadow:0 0 60px rgba(61,220,132,.45)">
+      <div style="font-family:JetBrains Mono,monospace; font-weight:700; font-size:40px; letter-spacing:3px; color:${INK}">COMENTA</div>
+      <div class="ant" style="font-size:${c.kw.length > 8 ? 150 : 180}px; color:${INK}; margin-top:10px">${c.kw}</div>
+      ${c.plus ? `<div style="font-weight:900; font-size:50px; color:${INK}; margin-top:14px">${c.plus}</div>` : ''}</div>`, L);
+    pop(box, a + 0.3); window.SFX.push([a + 0.3, 'boom']);
+    anim.push(t => { box.style.rotate = t > a + 0.6 ? `${Math.sin((t - a) * 5) * 1.2}deg` : '0deg'; });
+    const g = el(`<div class="abs" style="left:60px; width:960px; top:${c.plus ? 1020 : 960}px; text-align:center; font-weight:900; font-size:58px; line-height:1.15; color:${BONE}">${c.gift} 📩</div>`, L);
+    pop(g, T2(api, c.giftAt, a + 0.9));
+    nego(L, 'senala', 640, 1200, 420, a + 0.4);
+    const cap = document.getElementById('cap'); anim.push(t => { cap.style.visibility = t >= a ? 'hidden' : 'visible'; });
+  }
+  const T2 = (api, i, def) => (i == null ? def : api.w(i));
+
+  // --- ESCALERA: "¿en qué escalón está tu…?" pirámide de 5 escalones que se van prendiendo ---
+  function escalera(api, s) {
+    const { w, el, pop, layer, anim, eo, nego, head, captions, G, BONE } = api;
+    const T = i => at(api, i);
+    window.DURATION = w(s.last) + 1.6;
+    antonCss();
+    document.getElementById('bg').style.background = '#07100C';
+    ['blobs'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
+    const cap = document.getElementById('cap'); cap.style.top = '1500px'; cap.style.fontSize = '68px';
+    const S = document.getElementById('stage');
+    const tS = s.steps.map(x => T(x.at)), tEnd = T(s.cta.at) - 0.05;
+    const P = layer(0, tEnd);
+    // pirámide: escalón 1 abajo (el más ancho), 5 arriba
+    const tiers = s.steps.map((st, k) => {
+      const wd = 980 - k * 120, top = 1290 - k * 156, left = (1080 - wd) / 2;
+      const e = el(`<div class="abs" style="left:${left}px; top:${top}px; width:${wd}px; height:136px; border-radius:22px; background:#13241C; border:4px solid #24392f; display:flex; align-items:center; gap:22px; padding:0 26px; overflow:hidden">
+        <div class="ant n" style="flex:none; font-size:84px; color:#3a5a4a; width:56px; text-align:center">${k + 1}</div>
+        <div class="lb" style="font-weight:900; font-size:${st.label.length > 18 ? 40 : 46}px; line-height:1.05; color:${BONE}; opacity:0">${st.label}</div></div>`, P);
+      const a = tS[k];
+      anim.push(t => {
+        const on = t >= a, cur = on && (k + 1 >= s.steps.length || t < tS[k + 1]);
+        e.style.background = cur ? '#1E7B55' : on ? '#16352A' : '#13241C';
+        e.style.borderColor = cur ? G : on ? '#2c5a46' : '#24392f';
+        e.style.boxShadow = cur ? `0 0 40px rgba(61,220,132,.55)` : 'none';
+        e.querySelector('.n').style.color = cur ? '#07100C' : on ? G : '#3a5a4a';
+        e.querySelector('.lb').style.opacity = eo(t, a, 0.3);
+        e.style.scale = cur ? 1 + 0.04 * Math.exp(-(t - a) * 6) : 1;
+      });
+      window.SFX.push([a + 0.02, k === s.steps.length - 1 ? 'cash' : 'tick']); window.POPS.push(a);
+      return e;
+    });
+    // título de arriba: primero el gancho, después la frase de cada escalón
+    const H0 = layer(0, tS[0] - 0.05);
+    head(H0, s.hook, 190, -1, s.hookSize || 92);
+    el(`<div class="abs" style="left:60px; width:960px; top:${s.hookTop2 || 560}px; text-align:center; font-family:JetBrains Mono,monospace; font-weight:700; font-size:36px; letter-spacing:3px; color:${G}">${s.sub || '5 ESCALONES · ¿CUÁL ES EL TUYO?'}</div>`, H0);
+    s.steps.forEach((st, k) => {
+      const L = layer(tS[k] - 0.05, k + 1 < s.steps.length ? tS[k + 1] - 0.05 : tEnd);
+      el(`<div class="abs" style="left:60px; width:960px; top:170px; text-align:center"><span style="display:inline-block; background:rgba(61,220,132,.15); color:${G}; font-family:JetBrains Mono,monospace; font-weight:700; font-size:34px; letter-spacing:2px; padding:8px 20px; border-radius:10px">ESCALÓN ${k + 1} DE ${s.steps.length}</span></div>`, L);
+      head(L, st.line, 250, tS[k] + 0.15, st.line.replace(/<[^>]+>/g, '').length > 26 ? 76 : 88);
+      if (st.stamp) { const sx = el(`<div class="abs ant" style="left:60px; width:960px; top:${st.stampTop || 520}px; text-align:center; font-size:70px; color:${st.stampColor || '#FFB13D'}">${st.stamp}</div>`, L); pop(sx, T(st.stampAt ?? st.at) + 0.2); }
+    });
+    nego(P, 'pulgar-abierta', 40, 600, 250, -1);
+    kwCta(api, layer(tEnd, 999), T(s.cta.at), s.cta);
+    captions(s.keys);
+  }
+
+  // --- CARRERA: el mismo mensaje a 3 negocios; cada uno corre en su carril según cómo responde ---
+  function carrera(api, s) {
+    const { w, el, pop, layer, anim, eo, nego, head, stamp, captions, G, BONE, CORAL } = api;
+    const T = i => at(api, i);
+    window.DURATION = w(s.last) + 1.6;
+    antonCss();
+    document.getElementById('bg').style.background = '#07100C';
+    ['blobs'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
+    const cap = document.getElementById('cap'); cap.style.top = '1480px'; cap.style.fontSize = '66px';
+    const tEnd = T(s.cta.at) - 0.05, tR = T(s.reveal.at);
+    const P = layer(0, tEnd);
+    // arriba: el mensaje del cliente y el reloj
+    head(P, s.hook, 130, -1, s.hookSize || 76);
+    const msg = el(`<div class="abs" style="left:60px; top:${s.msgTop || 300}px; max-width:700px; background:#202C33; color:#E9EDEF; padding:22px 30px; border-radius:6px 28px 28px 28px; font-size:46px; font-weight:600; line-height:1.2">💬 ${s.msg}</div>`, P);
+    const clk = el(`<div class="abs" style="left:800px; top:${(s.msgTop || 300) + 6}px; width:220px; text-align:center; background:#13241C; border:3px solid ${G}; border-radius:20px; padding:12px 0"><div style="font-size:26px; color:#9FB5AA; font-family:JetBrains Mono,monospace; font-weight:700">🕘 HORA</div><div class="v ant" style="font-size:${s.clockSize || 60}px; color:${G}; margin-top:6px"></div></div>`, P);
+    anim.push(t => { let v = s.clock[0][1]; for (const [i, tx] of s.clock) if (i === -1 || t >= T(i)) v = tx; clk.querySelector('.v').textContent = v; });
+    // carriles
+    const COL = [G, '#FFB13D', CORAL], X0 = 240, X1 = 880;
+    s.lanes.forEach((ln, k) => {
+      const y = 520 + k * 300, c = COL[k];
+      el(`<div class="abs deco" style="left:40px; top:${y}px; width:1000px; height:270px; border-radius:28px; background:#0F1D17; border:3px solid #1d3329"></div>`, P);
+      el(`<div class="abs deco" style="left:${X0}px; top:${y + 92}px; width:${X1 - X0 + 60}px; height:14px; border-radius:7px; background:repeating-linear-gradient(90deg,#24392f 0 30px,transparent 30px 50px)"></div>`, P);
+      el(`<div class="abs deco" style="left:${X1 + 70}px; top:${y + 50}px; font-size:64px">🏁</div>`, P);
+      el(`<div class="abs ant" style="left:70px; top:${y + 50}px; font-size:96px; color:${c}">${ln.k}</div>`, P);
+      const fill = el(`<div class="abs deco" style="left:${X0}px; top:${y + 92}px; height:14px; width:0; border-radius:7px; background:${c}; box-shadow:0 0 16px ${c}"></div>`, P);
+      const run = el(`<div class="abs" style="left:${X0}px; top:${y + 40}px; width:120px; height:120px; margin-left:-60px; border-radius:50%; background:${c}; display:flex; align-items:center; justify-content:center; font-size:64px; box-shadow:0 10px 24px rgba(0,0,0,.5)">${ln.icon || '🏪'}</div>`, P);
+      const zz = el(`<div class="abs" style="left:${X0 + 75}px; top:${y + 30}px; font-size:52px; opacity:0">💤</div>`, P);
+      const rep = el(`<div class="abs" style="left:${X0 - 20}px; top:${y + 172}px; width:${X1 - X0 + 100}px; font-weight:700; font-size:${ln.reply.length > 40 ? 34 : 38}px; line-height:1.15; color:#C9D6CF; opacity:0">${ln.reply}</div>`, P);
+      const r = s.reveal.results[k];
+      const st = el(`<div class="abs ant" style="left:${X0 - 20}px; top:${y + 168}px; width:${X1 - X0 + 100}px; text-align:left; font-size:64px; color:${k === 0 ? G : CORAL}; text-shadow:0 0 20px rgba(0,0,0,.8)">${r}</div>`, P);
+      const ra = T(s.reveal.ats ? s.reveal.ats[k] : s.reveal.at) + 0.15;
+      const a = T(ln.at) + 0.3, b = Math.max(a + 0.6, T(ln.done ?? ln.at) + (ln.done != null ? 0 : 1.6));
+      anim.push(t => {
+        const p = (ln.to ?? 1) * eo(t, a, b - a);
+        run.style.left = (X0 + p * (X1 - X0)) + 'px'; fill.style.width = (p * (X1 - X0)) + 'px';
+        run.style.translate = `0 ${t > a && t < b ? -Math.abs(Math.sin(t * 14)) * 14 : 0}px`;
+        zz.style.opacity = t < a ? 0.6 + 0.4 * Math.sin(t * 4) : 0;
+        rep.style.opacity = t >= ra ? 0 : eo(t, T(ln.at), 0.3);
+      });
+      window.POPS.push(T(ln.at));
+      pop(st, ra); if (k === 0) window.SFX.push([ra, 'cash']);
+      if (k === 0) anim.push(t => { run.style.boxShadow = t >= ra ? `0 0 0 10px rgba(61,220,132,.35), 0 0 50px ${G}` : '0 10px 24px rgba(0,0,0,.5)'; });
+    });
+    nego(P, 'senala', 40, 1560, 260, -1);
+    kwCta(api, layer(tEnd, 999), T(s.cta.at), s.cta);
+    captions(s.keys);
+  }
+
+  return { run: api => ({ chat, reto, lista, historia, tier, abriera, escalera, carrera })[window.SPEC.fmt](api, window.SPEC) };
 })();
