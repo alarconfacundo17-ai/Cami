@@ -1,0 +1,40 @@
+# Arma la carpeta "publicar/" lista para subir a Netlify (o cualquier hosting gratis).
+# Uso: python3 sitio/armar.py   (desde la raíz del repo)
+import os, re, shutil
+R = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(R)
+OUT = os.path.join(R, 'publicar')
+PAGES = {  # destino : origen
+  'index.html': 'demos/negocios-ia/index.html',
+  'guias/index.html': 'marca/guias-palabras.html',
+  'respuestas/index.html': 'demos/respuestas-whatsapp/index.html',
+  'ejemplos/barberia/index.html': 'demos/barberia/publicada.html',
+  'ejemplos/unas/index.html': 'demos/unas/index.html',
+  'ejemplos/burger/index.html': 'demos/burger/index.html',
+}
+LINKS = {
+  'https://claude.ai/artifact/VZwUYx4dkVRt7a2EXdXYrW': '/',
+  'https://claude.ai/artifact/RKfYsYXUMEKiW6qrA3oDjT': '/guias/',
+  'https://claude.ai/artifact/AZEuKuFV6dqxoixgATYEbY': '/respuestas/',
+  'https://claude.ai/artifact/Cp8huG887zKUWcbmS3VvbP': '/ejemplos/barberia/',
+  'https://claude.ai/artifact/DkbRCjo1movKpCpgn9UEHx': '/ejemplos/unas/',
+  'https://claude.ai/artifact/9JDuR9bbcTdAXtq8WzQZPu': '/ejemplos/burger/',
+}
+HEAD = ('<!doctype html>\n<html lang="es-AR">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n{extra}'
+        '<style>body{{margin:0}}img{{max-width:100%}}[hidden]{{display:none!important}}</style>\n')
+OG = ('<meta name="description" content="Ideas gratis y webs para negocios: respuestas para WhatsApp, guías, servicios con precio y ejemplos.">\n'
+      '<meta property="og:title" content="Negocios + IA">\n'
+      '<meta property="og:description" content="Lo gratis y lo que te armamos para tu negocio, en un solo lugar.">\n')
+shutil.rmtree(OUT, ignore_errors=True)
+for dst, src in PAGES.items():
+    h = open(os.path.join(ROOT, src), encoding='utf-8').read()
+    for a, b in LINKS.items():
+        h = h.replace(a + '#', b + '#').replace(a, b)
+    left = re.findall(r'https://claude\.ai/artifact/\w+', h)
+    assert not left, (dst, left)
+    if not h.lstrip().lower().startswith('<!doctype'):
+        h = HEAD.format(extra=OG if dst == 'index.html' else '') + h + '\n</html>\n'
+    p = os.path.join(OUT, dst); os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, 'w', encoding='utf-8').write(h)
+    print('ok', dst)

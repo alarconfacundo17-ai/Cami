@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Caro Nails Studio</title>
+<meta name="claude:search" content="Sitio de demostración de un estudio de uñas: servicios con precios, colores de esmalte para elegir, galería de diseños y pedido de turno que arma el mensaje de WhatsApp. Parecido a la web de un salón de belleza o manicuría.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday, cálido y prolijo
+   IDEA el mostrador de esmaltes del estudio: elegís color y turno como en el local
+   PICTURE una mano con cinco uñas pintadas que cambian al color que tocás
+   COLOUR rosa empolvado, bordó, tinta; el color elegido como acento
+   TYPE DM Serif Display + Inter
+   LAYOUT nav, hero con mano y paleta, precios, galería, turno, info */
+:root{--bg:#FBF1EF;--bg2:#F4E0DC;--ink:#2A1418;--soft:#76585C;--berry:#8E2346;--line:#E6CBC6;--ok:#25D366;--pol:#C2185B;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(32px,6vw,44px);margin-bottom:18px}
+section .wrap{padding-block:56px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(251,241,239,.95);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:11;background:var(--bg)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
+.logo{font-family:"DM Serif Display",serif;font-size:24px;text-decoration:none}
+.logo i{font-style:normal;color:var(--berry)}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}nav ul a{text-decoration:none;color:var(--soft);font-size:15px}
+.navcta{background:var(--berry);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px}
+@media(max-width:700px){nav ul{display:none}}
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;padding-block:40px 48px}
+.hero h1{font-size:clamp(42px,8vw,68px)}
+.hero p{color:var(--soft);font-size:17px;margin:14px 0 22px;max-width:36ch}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--berry);color:#fff;font-weight:700;padding:14px 22px;border-radius:999px;text-decoration:none;border:2px solid var(--berry);font-size:16px}
+.btn.ghost{background:transparent;color:var(--berry)}
+.hand{background:var(--bg2);border-radius:28px;padding:18px;display:grid;gap:14px}
+.hand svg{width:100%;height:auto;display:block}
+.sw{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.swname{text-align:center;font-size:14px;color:var(--soft);margin:0}
+.swname b{color:var(--ink)}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;border-top:1px solid var(--line)}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:16px 2px;border-bottom:1px solid var(--line)}
+.price h3{margin:0;font-size:17px}.price p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.price b{color:var(--berry);font-size:20px;white-space:nowrap}
+@media(max-width:640px){.prices{grid-template-columns:1fr}}
+.alt{background:var(--bg2)}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gal figure{margin:0;background:#fff;border-radius:18px;padding:12px 10px 10px;display:grid;gap:8px}
+.gal svg{width:100%;height:auto}
+.gal figcaption{font-size:14px;text-align:center;color:var(--soft)}
+@media(max-width:560px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+form{display:grid;gap:14px;max-width:520px}
+label{font-size:14px;color:var(--soft);display:grid;gap:6px}
+input,select{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.preview{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;color:var(--soft);font-size:15px}
+.preview strong{color:var(--ink)}
+.wa-btn{background:var(--ok);border-color:var(--ok);color:#0b2a17;text-align:center}
+.wa-btn[aria-disabled=true]{opacity:.45;pointer-events:none}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.info h3{margin:0 0 6px;font-size:17px;color:var(--berry)}
+.info p,.info ul{color:var(--soft);margin:0;padding:0;list-style:none}
+.hours li{display:flex;justify-content:space-between;gap:12px}
+@media(max-width:700px){.info{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{padding-block:24px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.sw button:focus-visible{outline:2px solid var(--berry);outline-offset:2px}
+</style>
+
+<nav><div class="wrap"><a class="logo" href="#top">Caro <i>Nails</i></a><ul><li><a href="#precios">Precios</a></li><li><a href="#trabajos">Trabajos</a></li><li><a href="#contacto">Dónde estamos</a></li></ul><a class="navcta" href="#turno">Sacar turno</a></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Uñas que duran tres semanas</h1>
+    <p>Semipermanente, kapping y esculpidas en Pichincha, Rosario. Elegí tu color y pedí turno en un minuto.</p>
+    <div class="btns"><a class="btn" href="#turno">Pedir turno</a><a class="btn ghost" href="#precios">Ver precios</a></div>
+  </div>
+  <div class="hand">
+    <svg viewBox="0 0 300 220" aria-label="Mano con uñas pintadas del color elegido">
+      <path d="M40 220 C40 170 50 140 70 120 L230 120 C250 140 262 175 262 220 Z" fill="#E9B9A6"/>
+      <g id="dedos"></g>
+    </svg>
+    <div class="sw" id="sw"></div>
+    <p class="swname">Color elegido: <b id="cname"></b></p>
+  </div>
+</div></header>
+
+<section id="precios"><div class="wrap">
+  <h2>Servicios y precios</h2>
+  <div class="prices">
+    <div class="price"><div><h3>Semipermanente</h3><p>Manos, limado y cutícula. Dura 2 a 3 semanas</p></div><b>$14.000</b></div>
+    <div class="price"><div><h3>Kapping</h3><p>Refuerzo en gel sobre tu uña natural</p></div><b>$18.000</b></div>
+    <div class="price"><div><h3>Esculpidas</h3><p>Largo y forma a elección</p></div><b>$24.000</b></div>
+    <div class="price"><div><h3>Pedicura semi</h3><p>Pies completos con esmaltado</p></div><b>$15.000</b></div>
+    <div class="price"><div><h3>Nail art</h3><p>Diseño en 2 uñas o en todas</p></div><b>+$2.000</b></div>
+    <div class="price"><div><h3>Retiro</h3><p>Sin dañar la uña</p></div><b>$5.000</b></div>
+  </div>
+</div></section>
+
+<section id="trabajos" class="alt"><div class="wrap">
+  <h2>Últimos trabajos</h2>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="turno"><div class="wrap">
+  <h2>Pedí tu turno</h2>
+  <p style="color:var(--soft);margin:0 0 20px">Elegí servicio, color, día y hora. El pedido llega a nuestro WhatsApp y te confirmamos en el día.</p>
+  <form onsubmit="return false">
+    <label for="nombre">Tu nombre <input id="nombre" value="Sofi" autocomplete="given-name"></label>
+    <div class="row">
+      <label for="servicio">Servicio <select id="servicio"><option>Semipermanente</option><option>Kapping</option><option>Esculpidas</option><option>Pedicura semi</option></select></label>
+      <label for="color">Color <select id="color"></select></label>
+    </div>
+    <div class="row">
+      <label for="dia">Día <input id="dia" type="date"></label>
+      <label for="hora">Hora <select id="hora"><option>10:00</option><option>11:30</option><option>14:00</option><option selected>16:30</option><option>18:00</option></select></label>
+    </div>
+    <div class="preview" id="preview" aria-live="polite"></div>
+    <a class="btn wa-btn" id="wa" href="#" target="_blank" rel="noopener">Pedir turno por WhatsApp</a>
+  </form>
+</div></section>
+
+<section id="contacto" class="alt"><div class="wrap info">
+  <div><h3>Dónde estamos</h3><p>Pichincha, Rosario</p><p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=Pichincha+Rosario" target="_blank" rel="noopener">Ver en Google Maps →</a></p></div>
+  <div><h3>Horarios</h3><ul class="hours"><li><span>Lun a Vie</span><span>10 a 19 h</span></li><li><span>Sábados</span><span>9 a 14 h</span></li><li><span>Domingos</span><span>Cerrado</span></li></ul></div>
+  <div><h3>Seguinos</h3><p>@caronails.ros</p></div>
+</div></section>
+
+<footer><div class="wrap">© Caro Nails Studio · Sitio de demostración con datos de ejemplo</div></footer>
+
+<script>{
+const WHATSAPP="5493410000000";
+const $=id=>document.getElementById(id);
+const COLORS=[["Frambuesa","#C2185B"],["Nude","#D9A48F"],["Rojo clásico","#C62828"],["Lila","#9C7BD1"],["Verde oliva","#7A8450"],["Negro","#1E1A1C"]];
+let cur=0;
+const nails=[[78,62,24,64,-12],[118,40,26,82,-4],[160,34,26,88,2],[202,46,25,78,8],[238,78,21,58,18]];
+function drawHand(c){
+  $("dedos").innerHTML=nails.map(([x,y,w,h,r])=>`<g transform="rotate(${r} ${x} ${y+h})"><rect x="${x-w/2-6}" y="${y}" width="${w+12}" height="${h+70}" rx="${(w+12)/2}" fill="#EFC5B3"/><rect x="${x-w/2}" y="${y+6}" width="${w}" height="${h*0.62}" rx="${w/2}" fill="${c}"/><rect x="${x-w/2+5}" y="${y+12}" width="5" height="${h*0.3}" rx="2.5" fill="#fff" opacity=".45"/></g>`).join("");
+}
+function pick(i){cur=i;const [n,c]=COLORS[i];drawHand(c);$("cname").textContent=n;$("color").value=n;document.querySelectorAll("#sw button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));update();}
+$("sw").innerHTML=COLORS.map(([n,c],i)=>`<button type="button" style="background:${c}" aria-label="${n}" aria-pressed="false"></button>`).join("");
+$("color").innerHTML=COLORS.map(([n])=>`<option>${n}</option>`).join("");
+document.querySelectorAll("#sw button").forEach((b,i)=>b.addEventListener("click",()=>pick(i)));
+$("color").addEventListener("change",()=>pick($("color").selectedIndex));
+const G=[["French","#EBC3B8","#fff"],["Frambuesa","#C2185B","#C2185B"],["Baby boomer","#F3D3D0","#fff"],["Corazones","#F3D3D0","#C62828"],["Cromo","#C7C3D6","#E8E6F0"],["Oliva mate","#7A8450","#7A8450"]];
+$("gal").innerHTML=G.map(([n,a,b],k)=>`<figure><svg viewBox="0 0 120 90" aria-hidden="true">${[0,1,2,3].map(i=>{const x=18+i*28;return `<rect x="${x}" y="${10+Math.abs(1.5-i)*8}" width="20" height="58" rx="10" fill="${a}"/>`+(k===0?`<path d="M${x} ${44+Math.abs(1.5-i)*8} h20 v14 a10 10 0 0 1 -20 0z" fill="${b}"/>`:k===3&&i%2?`<path d="M${x+10} ${40} c-6 -6 -10 2 0 8 c10 -6 6 -14 0 -8z" fill="${b}"/>`:k===2?`<rect x="${x}" y="${46+Math.abs(1.5-i)*8}" width="20" height="22" rx="10" fill="${b}" opacity=".9"/>`:k===4?`<rect x="${x+4}" y="${16+Math.abs(1.5-i)*8}" width="4" height="30" rx="2" fill="#fff" opacity=".8"/>`:"")}).join("")}</svg><figcaption>${n}</figcaption></figure>`).join("");
+const pad=n=>String(n).padStart(2,"0"),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const t=new Date(),m=new Date(t);m.setDate(t.getDate()+1);$("dia").min=iso(t);$("dia").value=iso(m);
+function update(){
+  const nombre=$("nombre").value.trim(),dia=$("dia").value;
+  const fecha=dia?new Date(dia+"T00:00").toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"}):"…";
+  const msg=`Hola! Soy ${nombre||"…"}. Quiero turno para ${$("servicio").value} color ${$("color").value} el ${fecha} a las ${$("hora").value}. ¿Hay lugar?`;
+  $("preview").innerHTML="<strong>Mensaje que se envía:</strong><br>";$("preview").append(msg);
+  const ok=nombre&&dia;$("wa").href=ok?"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg):"#";$("wa").setAttribute("aria-disabled",ok?"false":"true");
+}
+["nombre","servicio","dia","hora"].forEach(id=>$(id).addEventListener("input",update));
+pick(0);
+}</script>
+
+</html>
