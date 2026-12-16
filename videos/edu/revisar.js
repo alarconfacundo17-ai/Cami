@@ -9,7 +9,7 @@ function prep(dir) {
   const words = JSON.parse(fs.readFileSync(path.join(dir, 'words.json'), 'utf8'));
   fs.writeFileSync(path.join(dir, 'words.js'), 'window.WORDS=' + JSON.stringify(words) + ';');
   const r = spawnSync('ffmpeg', ['-v', 'error', '-i', path.join(dir, 'voz.mp3'), '-ac', '1', '-ar', '12000', '-f', 's16le', '-'], { maxBuffer: 1 << 28 });
-  const b = r.stdout, n = b.length / 2, per = 400, amp = []; let mx = 1e-9;
+  const b = r.stdout || Buffer.alloc(0), n = b.length / 2, per = 400, amp = []; let mx = 1e-9;
   for (let f = 0; f * per < n; f++) { let s2 = 0, c = 0; for (let k = f * per; k < Math.min(n, (f + 1) * per); k++) { const v = b.readInt16LE(k * 2) / 32768; s2 += v * v; c++; } const v = Math.sqrt(s2 / Math.max(1, c)); amp.push(v); if (v > mx) mx = v; }
   fs.writeFileSync(path.join(dir, 'amp.js'), 'window.AMP=' + JSON.stringify(amp.map(v => +(v / mx).toFixed(3))) + ';');
   fs.copyFileSync(path.join(__dirname, 'template-marca.html'), path.join(dir, 'index.html'));
@@ -34,11 +34,15 @@ function prep(dir) {
         const out = [];
         const vis = e => { let x = e; while (x && x !== document.body) { const s = getComputedStyle(x); if (+s.opacity < 0.95 || s.display === 'none') return false; x = x.parentElement; } return true; };
         const items = [];
-        document.querySelectorAll('.layer').forEach(L => { if (getComputedStyle(L).opacity < 0.95) return;
-          [...L.children].forEach(e => { if (!vis(e)) return; const r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
+        // elementos de cada escena + los que van sueltos en el escenario (temporizador, barra de ventas, marca de agua)
+        const groups = [];
+        document.querySelectorAll('.layer').forEach(L => { if (getComputedStyle(L).opacity >= 0.95) groups.push([...L.children]); });
+        groups.push([...document.querySelectorAll('#stage > :not(.layer), #sales, #wm')].filter(e => e.getBoundingClientRect().height <= 200));  // solo piezas chicas: las mitades de pantalla del formato historia no cuentan
+        groups.forEach(G => {
+          G.forEach(e => { if (!vis(e)) return; const r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return;
             if (e.classList.contains('deco')) return;
             const isNego = !!e.querySelector('img[src*="mascota"]') || (e.tagName === 'IMG' && e.src.includes('mascota'));
-            const label = (e.innerText || (isNego ? 'Nego' : e.className || e.tagName)).replace(/\s+/g, ' ').trim().slice(0, 28) || (isNego ? 'Nego' : '(gráfico)');
+            const label = (e.id === 'wm' ? 'marca @negociosmasia' : e.querySelector('i') && !e.innerText.trim() && r.height < 40 ? 'barra del tiempo' : e.innerText || (isNego ? 'Nego' : e.className || e.tagName)).replace(/\s+/g, ' ').trim().slice(0, 28) || (isNego ? 'Nego' : '(gráfico)');
             items.push({ r, isNego, label, isStamp: e.classList.contains('stamp') }); }); });
         const cap = [...document.querySelectorAll('#cap .w')].filter(s => +s.style.opacity > 0.5).map(s => s.getBoundingClientRect());
         for (const it of items) { const { r } = it; if (r.left < 30 || r.right > 1050 || r.top < 20 || r.bottom > 1900) out.push(`se sale de la pantalla: "${it.label}" (${Math.round(r.left)},${Math.round(r.top)} → ${Math.round(r.right)},${Math.round(r.bottom)})`); }

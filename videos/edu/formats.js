@@ -65,9 +65,9 @@ window.FMT = (function () {
   function cta(api, L, s) { const a = at(api, s.at); if (s.type === 'sub') sub(api, L, a, s.text); else if (s.type === 'lead') lead(api, L, a); else long(api, L, a); }
 
   // --- temporizador para los retos ---
-  function timer(api, a, d) {
+  function timer(api, a, d, x, wd, y) {  // x, ancho e y opcionales para no chocar con Nego
     const { el, anim } = api;
-    const bar = el('<div class="abs" style="left:140px; width:800px; top:1340px; height:26px; border-radius:13px; background:#24392f; overflow:hidden; opacity:0"><i style="display:block; height:100%; background:linear-gradient(90deg,#FF5A3C,#FFB13D)"></i></div>');
+    const bar = el('<div class="abs" style="left:'+(x ?? 140)+'px; width:'+(wd ?? 800)+'px; top:'+(y ?? 1340)+'px; height:26px; border-radius:13px; background:#24392f; overflow:hidden; opacity:0"><i style="display:block; height:100%; background:linear-gradient(90deg,#FF5A3C,#FFB13D)"></i></div>');
     anim.push(t => { const on = t >= a && t < a + d; bar.style.opacity = on ? 1 : 0; if (on) bar.firstChild.style.width = (100 * (1 - (t - a) / d)) + '%'; });
     for (let k = 0; k < Math.floor(d); k++) window.SFX.push([a + k, 'tick']);
   }
@@ -117,7 +117,7 @@ window.FMT = (function () {
     head(A, s.q, 150, -1, s.qSize || 90);
     const cA = card(A, s.A, s.yA || 380, s.hA || 300), cB = card(A, s.B, s.yB || 720, s.hB || 360);
     pop(cA, T(s.A.at)); pop(cB, T(s.B.at));
-    timer(api, T(s.timer) + 0.4, 2.8);
+    timer(api, T(s.timer) + 0.4, 2.8, 90, 560);  // Nego está a la derecha (x 700): la barra termina antes
     const win = s.win === 'A' ? cA : cB, ra = T(s.reveal[1]);
     anim.push(t => { win.style.boxShadow = t >= ra ? `0 0 0 12px ${G}, 0 0 50px ${G}` : '0 20px 44px rgba(0,0,0,.4)'; });
     stamp(A, s.reveal[0], s.reveal[2] || CORAL, s.win === 'A' ? 560 : 560, s.win === 'A' ? 330 : 670, -6, 70, ra);

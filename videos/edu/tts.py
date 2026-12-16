@@ -1,9 +1,10 @@
-"""Genera la narración con ElevenLabs (voz de Alonso) y los tiempos de cada palabra.
+"""Genera la narración con ElevenLabs (voz de David, latina; antes Alonso) y los tiempos de cada palabra.
 Uso: ELEVEN_KEY_FILE=<archivo con la clave> python3 tts.py <carpeta>   (lee <carpeta>/texto.txt)
 Escribe voz.mp3 y words.json en la carpeta. "upper" en texto.txt: palabras que se muestran en mayúsculas."""
 import base64, json, os, sys, urllib.request
 
-VOICE = os.environ.get("ELEVEN_VOICE", "WxS1WEvgNXJQOu1tpbLG")  # Alonso Quijano
+VOICE = os.environ.get("ELEVEN_VOICE", "qRUgOhnxGASxirG4fKjv")  # David (latina, enérgica). Alonso (España) era WxS1WEvgNXJQOu1tpbLG
+# Con David usar eleven_multilingual_v2 y textos SIN marcas [tono]: ese modelo las lee en voz alta.
 d = sys.argv[1]
 lines = open(os.path.join(d, "texto.txt"), encoding="utf-8").read().split("\n")
 upper = set()
