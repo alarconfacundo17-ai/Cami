@@ -1,0 +1,144 @@
+<title>Burger Norte</title>
+<meta name="claude:search" content="Sitio de demostración de una hamburguesería con delivery: menú con precios, botones para sumar al pedido, total con envío y pedido que arma el mensaje de WhatsApp. Parecido a una carta digital o un menú online para pedir.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap">
+<style>
+/* VOICE everyday, ruidoso y con hambre
+   IDEA el cartel y la carta de una hamburguesería de barrio a la noche
+   PICTURE una hamburguesa doble dibujada grande, capa por capa
+   COLOUR negro carbón, mostaza, rojo ketchup, papel
+   TYPE Anton + Inter
+   LAYOUT nav, hero con hamburguesa, carta con +/−, barra de pedido fija, info */
+:root{--bg:#141110;--bg2:#1F1A17;--ink:#FFF6E6;--soft:#C9B9A3;--must:#FFC233;--red:#E23B2E;--line:#3A302A;--ok:#25D366;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:92px}
+a{color:inherit}
+[hidden]{display:none!important}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1;margin:0;text-transform:uppercase}
+h2{font-size:clamp(36px,7vw,52px);margin-bottom:6px}
+.sub{color:var(--soft);margin:0 0 18px}
+section .wrap{padding-block:52px}
+nav{background:var(--must);color:#141110}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box}
+nav{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.logo{font-family:Anton,sans-serif;font-size:26px;text-decoration:none;text-transform:uppercase}
+.open{font-weight:800;font-size:14px;display:flex;align-items:center;gap:6px}.open i{width:9px;height:9px;border-radius:50%;background:#178A3E}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;padding-block:36px 44px}
+.hero h1{font-size:clamp(56px,12vw,104px);color:var(--must)}
+.hero h1 span{color:var(--ink)}
+.hero p{color:var(--soft);font-size:17px;margin:14px 0 22px;max-width:34ch}
+.btn{display:inline-block;background:var(--red);color:#fff;font-weight:800;padding:14px 22px;border-radius:10px;text-decoration:none;font-size:16px;border:0}
+.burger svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.burger{order:-1;max-width:340px;margin:0 auto}}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.tags span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--soft)}
+.cat{font-family:Anton,sans-serif;text-transform:uppercase;color:var(--must);font-size:22px;margin:26px 0 4px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:16px 0;border-bottom:1px dashed var(--line)}
+.item h3{margin:0;font-size:18px}.item p{margin:0;color:var(--soft);font-size:14px;grid-column:1}
+.item .pr{font-weight:800;font-size:18px;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:10px;grid-column:2;grid-row:1/span 3;justify-self:end}
+.qty button{width:44px;height:44px;border-radius:10px;border:2px solid var(--must);background:transparent;color:var(--must);font-size:22px;font-weight:800;cursor:pointer}
+.qty button.add{background:var(--must);color:#141110}
+.qty b{min-width:18px;text-align:center;font-size:18px}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}
+@media(max-width:700px){.menu{grid-template-columns:1fr}}
+.alt{background:var(--bg2)}
+form{display:grid;gap:14px;max-width:560px}
+label{font-size:14px;color:var(--soft);display:grid;gap:6px}
+input,select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;width:100%}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{padding:12px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--must);color:var(--must)}
+.preview{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;color:var(--soft);font-size:15px;white-space:pre-line}
+.preview strong{color:var(--ink)}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.info h3{margin:0 0 6px;font-size:16px;color:var(--must)}
+.info p,.info ul{color:var(--soft);margin:0;padding:0;list-style:none}
+.hours li{display:flex;justify-content:space-between;gap:12px}
+@media(max-width:700px){.info{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--soft);font-size:14px;border-top:1px solid var(--line)}footer .wrap{padding-block:22px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--must);color:#141110;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bar .in{max-width:1000px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar small{display:block;font-size:13px;font-weight:600}.bar strong{font-size:22px}
+.bar a{background:#141110;color:var(--must);font-weight:800;text-decoration:none;padding:13px 18px;border-radius:10px;white-space:nowrap}
+.bar a[aria-disabled=true]{opacity:.5;pointer-events:none}
+button:focus-visible,input:focus-visible,.bar a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+
+<nav><div class="wrap"><a class="logo" href="#top">Burger Norte</a><span class="open"><i></i>Abierto hoy de 20 a 00</span></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Doble <span>smash</span> a tu casa</h1>
+    <p>Hamburguesas aplastadas a la plancha en zona norte de Rosario. Armá el pedido acá y llega a nuestro WhatsApp.</p>
+    <a class="btn" href="#carta">Ver la carta</a>
+    <div class="tags"><span>🛵 Envío $1.500</span><span>⏱ 35 a 45 min</span><span>💳 Mercado Pago</span></div>
+  </div>
+  <div class="burger"><svg viewBox="0 0 320 260" aria-label="Hamburguesa doble">
+    <ellipse cx="160" cy="246" rx="130" ry="10" fill="#000" opacity=".35"/>
+    <path d="M40 214 h240 a14 14 0 0 1 -14 22 h-212 a14 14 0 0 1 -14 -22z" fill="#D9912F"/>
+    <rect x="34" y="190" width="252" height="26" rx="13" fill="#5A2E1B"/>
+    <path d="M30 186 h260 l-12 16 l-14 -8 l-16 10 l-14 -8 l-16 10 l-14 -8 l-16 10 l-14 -8 l-16 10 l-14 -8 l-16 10 l-14 -8 l-16 10 l-14 -8 l-16 10 l-14 -8z" fill="#FFC233"/>
+    <rect x="34" y="158" width="252" height="30" rx="15" fill="#6B3720"/>
+    <path d="M28 154 h264 l-10 18 l-16 -8 l-16 12 l-16 -10 l-16 12 l-16 -10 l-16 12 l-16 -10 l-16 12 l-16 -10 l-16 12 l-16 -10 l-16 12 l-16 -10 l-16 12 l-16 -10z" fill="#FFC233"/>
+    <path d="M30 140 q20 -14 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t30 0 v12 h-270z" fill="#5DBB4A"/>
+    <rect x="62" y="128" width="70" height="12" rx="6" fill="#E23B2E"/><rect x="182" y="128" width="70" height="12" rx="6" fill="#E23B2E"/>
+    <path d="M36 128 C36 50 90 22 160 22 C230 22 284 50 284 128 Z" fill="#E09A3A"/>
+    <path d="M60 110 C66 64 104 40 150 36" fill="none" stroke="#F6C27A" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+    <g fill="#FFF1D6"><ellipse cx="110" cy="62" rx="6" ry="3"/><ellipse cx="150" cy="50" rx="6" ry="3"/><ellipse cx="196" cy="58" rx="6" ry="3"/><ellipse cx="232" cy="80" rx="6" ry="3"/><ellipse cx="128" cy="86" rx="6" ry="3"/><ellipse cx="176" cy="80" rx="6" ry="3"/><ellipse cx="86" cy="94" rx="6" ry="3"/></g>
+  </svg></div>
+</div></header>
+
+<section id="carta" class="alt"><div class="wrap">
+  <h2>La carta</h2>
+  <p class="sub">Tocá + para sumar al pedido. Todas vienen con pan de papa.</p>
+  <div class="menu" id="menu"></div>
+</div></section>
+
+<section id="pedido"><div class="wrap">
+  <h2>Tu pedido</h2>
+  <p class="sub">Revisá y mandalo. Te confirmamos el tiempo por WhatsApp.</p>
+  <form onsubmit="return false">
+    <div class="seg" role="group" aria-label="Entrega"><button type="button" id="env" aria-pressed="true">🛵 Envío</button><button type="button" id="ret" aria-pressed="false">🏃 Retiro en el local</button></div>
+    <label for="nombre">Nombre <input id="nombre" value="Martín" autocomplete="given-name"></label>
+    <label for="dir" id="dirl">Dirección <input id="dir" value="Alberdi 1250" autocomplete="street-address"></label>
+    <label for="pago">Pago <select id="pago"><option>Efectivo</option><option selected>Mercado Pago</option><option>Transferencia</option></select></label>
+    <div class="preview" id="preview" aria-live="polite"></div>
+  </form>
+</div></section>
+
+<section class="alt"><div class="wrap info">
+  <div><h3>Dónde estamos</h3><p>Barrio Alberdi, zona norte de Rosario</p></div>
+  <div><h3>Horarios</h3><ul class="hours"><li><span>Mié a Dom</span><span>20 a 00 h</span></li><li><span>Lun y Mar</span><span>Cerrado</span></li></ul></div>
+  <div><h3>Seguinos</h3><p>@burgernorte.ros</p></div>
+</div></section>
+
+<footer><div class="wrap">© Burger Norte · Sitio de demostración con datos de ejemplo</div></footer>
+
+<div class="bar"><div class="in"><div><small id="cnt">2 productos</small><strong id="tot">$0</strong></div><a id="wa" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a></div></div>
+
+<script>{
+const WHATSAPP="5493410000000",ENVIO=1500;
+const $=id=>document.getElementById(id);
+const M=[["Burgers",[["Clásica","Carne smash, cheddar, lechuga y tomate",9500],["Doble cheddar","Dos carnes, doble cheddar, cebolla",12900],["La Norte","Doble carne, bacon, huevo y salsa de la casa",14500],["Veggie","Medallón de lentejas, rúcula y alioli",11000]]],["Para acompañar",[["Papas rústicas","Porción grande con provenzal",4500],["Papas con cheddar y bacon","",6200],["Gaseosa 500 ml","",2500],["Cerveza artesanal 500 ml","IPA o rubia",4000]]]];
+const items=M.flatMap(([,l])=>l);const q=items.map(()=>0);q[1]=2;q[4]=1;
+let envio=true;
+const f=n=>"$"+n.toLocaleString("es-AR");
+let k=0;$("menu").innerHTML=M.map(([c,l])=>`<div><div class="cat">${c}</div>${l.map(([n,d,p])=>{const i=k++;return `<div class="item"><h3>${n}</h3>${d?`<p>${d}</p>`:""}<p class="pr" style="color:var(--ink)">${f(p)}</p><div class="qty"><button type="button" data-i="${i}" data-d="-1" aria-label="Quitar ${n}">−</button><b id="q${i}">0</b><button type="button" class="add" data-i="${i}" data-d="1" aria-label="Sumar ${n}">+</button></div></div>`}).join("")}</div>`).join("");
+document.querySelectorAll(".qty button").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.i;q[i]=Math.max(0,q[i]+(+b.dataset.d));update();}));
+function setEnv(v){envio=v;$("env").setAttribute("aria-pressed",v);$("ret").setAttribute("aria-pressed",!v);$("dirl").hidden=!v;update();}
+$("env").onclick=()=>setEnv(true);$("ret").onclick=()=>setEnv(false);
+["nombre","dir","pago"].forEach(id=>$(id).addEventListener("input",update));
+function update(){
+  q.forEach((v,i)=>$("q"+i).textContent=v);
+  const n=q.reduce((a,b)=>a+b,0),sub=q.reduce((a,v,i)=>a+v*items[i][2],0),tot=sub+(envio&&n?ENVIO:0);
+  $("cnt").textContent=n===1?"1 producto":n+" productos";$("tot").textContent=f(tot);
+  const lines=q.map((v,i)=>v?`${v} x ${items[i][0]} (${f(v*items[i][2])})`:"").filter(Boolean);
+  const msg=`Hola! Soy ${$("nombre").value.trim()||"…"}. Quiero pedir:\n${lines.join("\n")}\n${envio?`Envío a ${$("dir").value.trim()||"…"} (${f(ENVIO)})`:"Retiro en el local"}\nPago: ${$("pago").value}\nTotal: ${f(tot)}`;
+  $("preview").innerHTML="<strong>Mensaje que se envía:</strong>\n";$("preview").append(n?msg:"Todavía no sumaste nada.");
+  $("wa").href=n?"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg):"#";$("wa").setAttribute("aria-disabled",n?"false":"true");
+}
+update();
+}</script>

@@ -22,3 +22,17 @@ Una sola página con servicios y precios, galería, pedido de turnos por WhatsAp
 ### Qué cobrar (referencia)
 - Sitio armado y publicado: pago único.
 - Dominio propio (.com.ar) + cambios de precios/fotos: abono mensual chico.
+
+## Uñas (`unas/index.html`)
+
+Publicada: https://claude.ai/artifact/DkbRCjo1movKpCpgn9UEHx
+
+Estudio de uñas: precios, elegir color de esmalte (la mano cambia de color), galería de diseños y turno que arma el mensaje de WhatsApp con servicio, color, día y hora.
+
+## Hamburguesería (`burger/index.html`)
+
+Publicada: https://claude.ai/artifact/9JDuR9bbcTdAXtq8WzQZPu
+
+Carta con botones +/−, barra fija con el total, envío o retiro, forma de pago y pedido completo por WhatsApp.
+
+En las dos, cambiá `WHATSAPP` en el `<script>` y los textos/precios.
