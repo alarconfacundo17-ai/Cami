@@ -1,0 +1,3 @@
+// Tanda 8 · Lista IA · t8-ia-navidad
+window.SPEC = {"fmt": "lista", "last": 64, "hook": "Tu promo de Navidad,<br><span style=\"color:#3DDC84\">escrita por IA</span> en 10 segundos 🎄", "hookSize": 92, "title": "Con ChatGPT 👇", "items": [["🛍️", "Pásale tus productos y precios", 15], ["🎄", "\"Un mensaje corto con promo de Navidad\"", 23], ["📲", "Adaptado a estado de WhatsApp e historia", 33], ["📅", "Prográmalo hoy con Meta Business Suite", 47]], "cta": {"type": "kw", "at": 55, "q": "El mensaje exacto 👇", "kw": "NAVIDAD", "gift": "Te mando el mensaje exacto para copiar", "giftAt": 58}, "keys": ["navidad", "promo", "chatgpt", "precios", "whatsapp", "prográmalo", "comenta"]};
+window.SCENE = FMT.run;

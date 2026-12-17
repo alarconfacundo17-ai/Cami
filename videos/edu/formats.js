@@ -62,7 +62,7 @@ window.FMT = (function () {
     pop(c, a + 0.3);
     head(L, 'en mi canal · 5 min', 960, a + 0.8, 60);
   }
-  function cta(api, L, s) { const a = at(api, s.at); if (s.type === 'sub') sub(api, L, a, s.text); else if (s.type === 'lead') lead(api, L, a); else long(api, L, a); }
+  function cta(api, L, s) { const a = at(api, s.at); if (s.type === 'kw') kwCta(api, L, a, s); else if (s.type === 'sub') sub(api, L, a, s.text); else if (s.type === 'lead') lead(api, L, a); else long(api, L, a); }
 
   // --- temporizador para los retos ---
   function timer(api, a, d, x, wd, y) {  // x, ancho e y opcionales para no chocar con Nego
@@ -129,6 +129,7 @@ window.FMT = (function () {
     if (s.cta) { const D = layer(tC, tQ); cta(api, D, s.cta); }
     const E = layer(tQ, 999);
     ask(E, s.ask.q, s.ask.opts, T(s.ask.at));
+    if (s.subAt != null) miniSub(api, T(s.subAt), s.subText || '1 prueba por día 🧠');
     captions(s.keys);
   }
 
@@ -136,7 +137,7 @@ window.FMT = (function () {
     const { w, el, pop, layer, bgAt, nego, head, row, ask, captions, G, BONE, INK } = api;
     const T = i => at(api, i);
     window.DURATION = w(s.last) + 1.6;
-    const tL = T(s.items[0][2]) - 0.05, tC = s.cta ? T(s.cta.at) - 0.05 : null, tQ = T(s.ask.at) - 0.05;
+    const tL = T(s.items[0][2]) - 0.05, tC = s.cta ? T(s.cta.at) - 0.05 : null, tQ = s.ask ? T(s.ask.at) - 0.05 : 999;
     bgAt(s.red ? [[0, '#1A0E0E']] : [[0, INK], [tL, BONE], [tC ?? tQ, INK]]);
     if (s.red) { document.getElementById('b1').style.background = '#7a1f1f'; document.getElementById('b3').style.background = '#3a0f0f'; document.getElementById('b2').style.background = '#FF5A5F'; }
     const A = layer(0, tL);
@@ -148,8 +149,7 @@ window.FMT = (function () {
     s.items.forEach(([ic, tx, i], k) => { row(L, ic, tx, 300 + k * step, T(i), s.red ? '#F2F0E9' : INK, s.red ? '#3A1A1A' : '#fff'); if (s.red) window.SFX.push([T(i) + 0.05, 'boom']); });
     if (many) nego(L, 'senala', 760, 1110, 300, tL + 0.3); else nego(L, 'senala', 340, 1010, 400, tL + 0.3);
     if (s.cta) { const D = layer(tC, tQ); cta(api, D, s.cta); }
-    const E = layer(tQ, 999);
-    ask(E, s.ask.q, s.ask.opts, T(s.ask.at));
+    if (s.ask) { const E = layer(tQ, 999); ask(E, s.ask.q, s.ask.opts, T(s.ask.at)); }
     captions(s.keys);
   }
 
@@ -300,6 +300,7 @@ window.FMT = (function () {
   function antonCss() { if (!document.getElementById('anton')) document.head.insertAdjacentHTML('beforeend', `<style id="anton">@font-face{font-family:Anton;src:url(../../fonts/Anton.woff2) format('woff2')} .ant{font-family:Anton,Impact,sans-serif; letter-spacing:1px; line-height:.95; text-transform:uppercase}</style>`); }
   function kwCta(api, L, a, c) {
     const { el, pop, anim, head, nego, G, BONE, INK } = api;
+    antonCss();
     el('<div class="abs deco" style="left:0; top:0; width:1080px; height:1920px; background:rgba(7,16,12,.94)"></div>', L);
     head(L, c.q, 230, a, c.qSize || 92);
     const box = el(`<div class="abs" style="left:90px; width:900px; top:560px; background:${G}; border-radius:36px; padding:34px 30px 40px; text-align:center; box-shadow:0 0 60px rgba(61,220,132,.45)">
@@ -409,5 +410,65 @@ window.FMT = (function () {
     captions(s.keys);
   }
 
-  return { run: api => ({ chat, reto, lista, historia, tier, abriera, escalera, carrera })[window.SPEC.fmt](api, window.SPEC) };
+  // --- DATOS: carrera de barras con datos reales (estilo "pusimos a correr…"); las barras se reordenan en vivo ---
+  function datos(api, s) {
+    const { w, el, pop, layer, anim, eo, clamp, nego, head, row, captions, G, BONE, CORAL } = api;
+    const T = i => at(api, i);
+    window.DURATION = w(s.last) + 1.6;
+    antonCss();
+    document.getElementById('bg').style.background = '#07100C';
+    ['blobs'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
+    const cap = document.getElementById('cap'); cap.style.top = '1440px'; cap.style.fontSize = '66px';
+    const tEnd = s.lesson ? T(s.lesson.at) - 0.05 : T(s.cta.at) - 0.05, t0 = T(s.start), tR = T(s.reveal.at);
+    const P = layer(0, tEnd);
+    head(P, s.hook, 150, -1, s.hookSize || 78);
+    el(`<div class="abs" style="left:60px; width:960px; top:${s.subTop || 345}px; text-align:center"><span style="display:inline-block; background:rgba(61,220,132,.15); color:${G}; font-family:JetBrains Mono,monospace; font-weight:700; font-size:32px; letter-spacing:2px; padding:8px 20px; border-radius:10px">${s.unit}</span></div>`, P);
+    const n = s.bars.length, TOP = 440, RH = Math.min(120, Math.floor(820 / n)), X = 380, MW = 430;
+    const vmax = Math.max(...s.bars.map(b => b.v)) * 1.02, D = s.dec ?? 2;
+    const fmt = v => (s.pre || '') + v.toLocaleString('es-AR', { minimumFractionDigits: D, maximumFractionDigits: D }) + (s.post || '');
+    const val = (b, k, t) => { const tb = T(b.at); const p = clamp((t - t0) / Math.max(0.5, tb - t0));
+      return t < t0 ? 0 : b.v * (1 - Math.pow(1 - p, 1.6)); };
+    // posición continua: cuántas barras van por delante (suave, para que se crucen sin amontonarse)
+    // orden real en cada instante; la posición promedia los últimos 0,3 s para que los cruces sean rápidos y limpios
+    const rank = t => { if (t < t0 + 0.05) return s.bars.map((b, k) => k);
+      const vs = s.bars.map((b, k) => [val(b, k, t), k]); vs.sort((x, y) => y[0] - x[0] || x[1] - y[1]); const r = []; vs.forEach(([, k], i) => r[k] = i); return r; };
+    const pos = t => { const N = 8, acc = s.bars.map(() => 0);
+      for (let j = 0; j < N; j++) { const r = rank(Math.max(0, t - j * 0.04)); r.forEach((v, k) => acc[k] += v / N); } return acc; };
+    const rows = s.bars.map((b, k) => {
+      const e = el(`<div class="abs" style="left:70px; width:940px; height:${RH - 14}px; top:${TOP}px; display:flex; align-items:center">
+        <div style="flex:none; width:${X - 70}px; display:flex; align-items:center; gap:14px; padding-left:10px"><span style="font-size:${Math.min(64, RH - 40)}px; line-height:1">${b.f}</span><span class="nm" style="font-weight:900; font-size:${b.n.length > 8 ? 36 : 40}px; color:${BONE}; white-space:nowrap">${b.n}</span></div>
+        <div class="bar" style="flex:none; height:${RH - 40}px; width:0; border-radius:14px; background:#2c5a46"></div>
+        <div class="vl ant" style="margin-left:16px; font-size:${Math.min(54, RH - 50)}px; color:${BONE}; white-space:nowrap"></div></div>`, P);
+      window.POPS.push(T(b.at)); window.SFX.push([T(b.at) + 0.02, 'tick']);
+      return e;
+    });
+    anim.push(t => {
+      const R = pos(t);
+      rows.forEach((e, k) => {
+        const b = s.bars[k], v = val(b, k, t), done = t >= T(b.at), win = t >= tR && k === s.win;
+        const y = TOP + RH * R[k];
+        e.style.top = y + 'px';
+        const bar = e.querySelector('.bar'); bar.style.width = (MW * Math.max(0, v) / vmax) + 'px';
+        bar.style.background = win ? G : done ? (s.hot === k ? '#FFB13D' : '#3d7a5f') : '#2c5a46';
+        bar.style.boxShadow = win ? `0 0 40px ${G}` : 'none';
+        e.querySelector('.vl').textContent = t < t0 ? '' : fmt(Math.max(0, v));
+        e.querySelector('.vl').style.color = win ? G : BONE;
+        e.style.opacity = t >= tR && !win ? 0.45 : 1;
+        bar.style.scale = done && t < T(b.at) + 0.25 ? '1 1.15' : '1';
+      });
+    });
+    const st = el(`<div class="abs ant" style="left:60px; width:960px; top:${TOP + RH * n + 10}px; text-align:center; font-size:84px; color:${G}; text-shadow:0 0 30px rgba(61,220,132,.6)">${s.reveal.stamp}</div>`, P);
+    pop(st, tR + 0.1); window.SFX.push([tR + 0.1, 'cash']);
+    if (s.src) el(`<div class="abs" style="left:60px; width:960px; top:${TOP + RH * n + 120}px; text-align:center; font-size:26px; color:#7f978b; font-weight:600">${s.src}</div>`, P);
+    if (s.lesson) {
+      const C = layer(tEnd, T(s.cta.at) - 0.05);
+      head(C, s.lesson.head, 200, T(s.lesson.at), 80);
+      s.lesson.rows.forEach(([ic, tx, i], k) => row(C, ic, tx, 520 + k * 200, T(i), BONE, '#16271F'));
+      nego(C, 'pulgar', 330, 1150, 260, T(s.lesson.at) + 0.3);
+    }
+    kwCta(api, layer(T(s.cta.at) - 0.05, 999), T(s.cta.at), s.cta);
+    captions(s.keys);
+  }
+
+  return { run: api => ({ chat, reto, lista, historia, tier, abriera, escalera, carrera, datos })[window.SPEC.fmt](api, window.SPEC) };
 })();

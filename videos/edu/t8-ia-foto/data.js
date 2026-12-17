@@ -1,0 +1,3 @@
+// Tanda 8 · Lista IA · t8-ia-foto
+window.SPEC = {"fmt": "lista", "last": 64, "hook": "Foto de celular → <span style=\"color:#3DDC84\">foto de catálogo</span>, gratis con IA 📸", "hookSize": 92, "title": "Así 👇", "items": [["🪟", "Luz de ventana, sin flash", 14], ["🤖", "Súbela a ChatGPT o Gemini", 24], ["✨", "\"Fondo blanco, luz suave, sombra natural\"", 31], ["🗂️", "El mismo pedido para todos tus productos", 40]], "cta": {"type": "kw", "at": 55, "q": "El pedido exacto 👇", "kw": "FOTO", "gift": "Te mando el pedido exacto para copiar", "giftAt": 58}, "keys": ["celular", "catálogo", "gratis", "ventana", "chatgpt", "fondo", "comenta"]};
+window.SCENE = FMT.run;
