@@ -1,14 +1,19 @@
 // Video largo "Los 7 trucos de Mercado Libre" (muestra v2, más dinámica). at:[sección, palabra, ocurrencia].
 window.BEATS = [
   // GANCHO
-  { at:0, type:'words', items:[['Mercado Libre sabe',0],['que vas a <span class="r">gastar más</span>',[1,'vas']],['antes que tú 👀',[1,'antes'],'y']], size:125, nego:'senala', glow:'r' },
-  { at:[1,'entras'], type:'cart', items:[['🔌','Cargador rápido',5000,[1,'cargador']],['📱','Funda de regalo',3500,[1,'terminas']],['🎧','Auriculares',6000,[1,'pagando']],['🔗','Cable x2',5500,[1,'veinte']]], warn:5000, sides:[['Venías por<br><span class="y">$5.000</span>…',[1,'cinco'],[1,'veinte']],['Pagaste<br><span class="r">$20.000</span> 😳',[1,'veinte']]], nego:'sorpresa', glow:'r' },
+  { at:0, type:'page', counter:[1,'trampas'], rows:[
+      ['rt','<span style="font-size:72px; font-weight:900">$5.000</span>',0],
+      ['rt','<span style="color:#F5A623">★★★★★</span> 4,8 <span style="color:#888; font-size:30px">(1.243)</span>',[1,'estrellas'],1],
+      ['img','<span style="background:#FF7733; color:#fff; font-size:26px; font-weight:900; padding:6px 14px; border-radius:8px">MÁS VENDIDO</span>',[1,'vendido'],1],
+      ['rt','<s style="color:#999">$8.000</s> <span style="color:#00A650; font-weight:900">37% OFF</span>',[1,'tachado'],1],
+      ['rt','<span style="color:#E02020; font-weight:900">¡Último disponible!</span>',[1,'último'],1],
+      ['bt','💳 <b>6 cuotas sin interés</b> de $833',[1,'cuotas'],1],
+      ['bt','🚚 <span style="color:#00A650; font-weight:900">Llega gratis mañana</span>',[1,'llega'],1],
+      ['bt','📦 Envío gratis <b>sumando $15.000</b> 🔥',[1,'envío'],1]], nego:'senala', glow:'r' },
+  { at:[1,'resultado'], type:'cart', items:[['🔌','Cargador rápido',5000,[1,'resultado']],['📱','Funda de regalo',3500,[1,'por']],['🎧','Auriculares',6000,[1,'saliste']],['🔗','Cable x2',5500,[1,'veinte']]], warn:5000, sides:[['Entraste por<br><span class="y">$5.000</span>…',[1,'entraste'],[1,'veinte']],['Saliste con<br><span class="r">$20.000</span> 😳',[1,'veinte']]], nego:'sorpresa', glow:'r' },
   { at:[1,'no'], type:'words', items:[['NO FUE',[1,'no']],['MALA SUERTE',[1,'mala']],['FUE <span class="y">DISEÑO</span>',[1,'fue',2]]], size:150, shake:true, nego:'senala', glow:'y' },
-  { at:[1,'ochenta'], type:'counter', from:0, to:80, fmt:v=>Math.round(v)+' millones', dur:1.6, label:'compraron en solo 3 meses', src:'FUENTE: MERCADO LIBRE · RESULTADOS 4.º TRIMESTRE 2025', nego:'sorpresa', cash:true },
-  { at:[1,'casi'], type:'big', html:'Y casi todos cayeron<br>en los mismos <span class="y">7 trucos</span>', size:120, top:270, flash:true, nego:'senala' },
-  { at:[1,'hoy'], type:'board', head:'Del más chico al más poderoso', nego:'senala' },
-  { at:[1,'cómo'], type:'big', html:'+ cómo copiarlos<br>en <span class="g">tu negocio</span> 🏪', size:130, top:260, nego:'pulgar', glow:'g' },
-  { at:[1,'quédate'], type:'big', tag:'QUÉDATE HASTA EL FINAL', html:'El <span class="y">#1</span> lo usaste<br>este mes…', size:140, top:250, more:[['…y te costó <span class="r">plata</span> 💸',[1,'costó'],600,90]], nego:'sorpresa', glow:'y', shake:true },
+  { at:[1,'hoy'], type:'board', head:'De la más chica a la más poderosa', nego:'senala' },
+  { at:[1,'cómo'], type:'big', html:'+ cómo usarlas<br>en <span class="g">tu negocio</span> 🏪', size:130, top:260, flash:true, nego:'pulgar', glow:'g' },
   // HISTORIA
   { at:[2,'pero'], type:'big', tag:'DATO QUE CASI NADIE SABE', html:'¿Cómo empezó<br>todo esto? 🤫', size:150, top:280, nego:'senala' },
   { at:[2,'todo'], type:'place', icon:'🏠', title:'En un garaje', nego:'sorpresa', glow:'y' },
