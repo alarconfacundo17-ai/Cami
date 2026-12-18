@@ -8,7 +8,7 @@
   #bg { position:absolute; inset:0; background:radial-gradient(1200px 800px at 30% 30%, #23286B 0%, #12153B 55%, #0B0D28 100%); }
   #grid { position:absolute; inset:-80px; background-image:linear-gradient(rgba(255,255,255,.045) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.045) 2px, transparent 2px); background-size:80px 80px; }
   #glow { position:absolute; width:900px; height:900px; border-radius:50%; filter:blur(120px); opacity:.35; }
-  #stage { position:absolute; inset:0; }
+  #stage { position:absolute; inset:0; transform-origin:45% 45%; }
   .abs { position:absolute; }
   .layer { position:absolute; inset:0; opacity:0; }
   .h { font-weight:900; letter-spacing:-3px; color:#fff; line-height:1.02; text-shadow:0 8px 30px rgba(0,0,0,.35); }
@@ -35,7 +35,7 @@
 </style></head>
 <body>
 <div id="bg"></div><div id="grid"></div><div id="glow"></div>
-<div id="stage"></div>
+<div id="stage"></div><div id="flash" style="position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none"></div>
 <div class="abs" style="left:56px; top:44px; display:flex; align-items:center; gap:14px"><svg width="52" height="52" viewBox="0 0 300 300"><circle cx="150" cy="150" r="150" fill="#0E1A15"/><path d="M60 200 L125 135 L165 175 L240 100" fill="none" stroke="#3DDC84" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M190 100 H240 V150" fill="none" stroke="#3DDC84" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mono" style="font-size:26px; color:#fff">@negociosmasia</span></div>
 <div id="bar"></div>
 <img id="nego">
@@ -52,9 +52,9 @@ const norm=s=>s.toLowerCase().replace(/[.,:;!?¿¡"“”…()]/g,'');
 function A(s, word, occ=1){ let n=0; for(const [w,t,sec] of W){ if(sec===s && norm(w)===norm(word)){ if(++n===occ) return t; } } throw new Error('ancla no encontrada: '+s+' '+word+' '+occ); }
 function at(x){ return typeof x==='number' ? x : A(...x); }
 function el(html,parent){ const d=document.createElement('div'); d.innerHTML=html.trim(); const e=d.firstChild; (parent||document.getElementById('stage')).appendChild(e); return e; }
-function pop(e,a,sound=true){ anim.push(t=>{ e.style.opacity=clamp((t-a)/0.1); e.style.scale=Math.max(0,back(t,a)); }); if(sound) POPS.push(a); }
+function pop(e,a,sound=true){ if(a<0.1){ e.style.opacity=1; return; } anim.push(t=>{ e.style.opacity=clamp((t-a)/0.1); e.style.scale=Math.max(0,back(t,a)); }); if(sound) POPS.push(a); }
 function slide(e,a,dx=0,dy=60){ anim.push(t=>{ const k=eo(t,a,0.4); e.style.opacity=k; e.style.translate=`${(1-k)*dx}px ${(1-k)*dy}px`; }); POPS.push(a); }
-function slam(e,a){ anim.push(t=>{ const k=clamp((t-a)/0.18); e.style.opacity=k; e.style.scale=1+1.4*(1-k)*(1-k); }); window.SFX.push([a+0.15,'boom']); }
+function slam(e,a){ if(a<0.1){ e.style.opacity=1; return; } anim.push(t=>{ const k=clamp((t-a)/0.18); e.style.opacity=k; e.style.scale=1+1.4*(1-k)*(1-k); }); window.SFX.push([a+0.15,'boom']); }
 const money=v=>'$'+Math.round(v).toLocaleString('es-AR');
 
 const B = window.BEATS.map(b=>({...b, t:at(b.at)})).sort((x,y)=>x.t-y.t);
@@ -67,6 +67,13 @@ anim.push(t=>{ const b=cur(t); document.getElementById('grid').style.translate=`
   const gl=document.getElementById('glow'); gl.style.background=GL[b.glow||'b']; gl.style.left=(1100+Math.sin(t*0.25)*200)+'px'; gl.style.top=(-200+Math.cos(t*0.2)*120)+'px';
   let sx=0, sy=0; for(const s of B){ if(s.shake && t>=s.t && t<s.t+0.4){ const k=1-(t-s.t)/0.4; sx=Math.sin(t*90)*14*k; sy=Math.cos(t*77)*10*k; } }
   document.getElementById('stage').style.translate=`${sx}px ${sy}px`; });
+
+
+// --- cámara: acercamiento lento en cada escena, golpe al entrar y destello en los cortes fuertes ---
+anim.push(t=>{ const b=cur(t); const dur=Math.max(0.5,Math.min(8,b.end-b.t)); const k=clamp((t-b.t)/dur); const d=t-b.t;
+  const punch = b.t>0.1 ? 0.05*Math.exp(-Math.max(0,d)*9) : 0; document.getElementById('stage').style.scale = 1 + 0.035*k + punch;
+  let f=0; for(const x of B){ if((x.flash || x.type==='num' || x.slam) && t>=x.t && t<x.t+0.4) f=Math.max(f,0.55*Math.exp(-(t-x.t)*14)); }
+  document.getElementById('flash').style.opacity=f; });
 
 // --- Nego presentador ---
 const NEGO=document.getElementById('nego');
@@ -110,7 +117,19 @@ function product(L,b){ const c=el(`<div class="abs card prod" style="left:${b.x|
 // --- tipos de escena ---
 const T = {
   product,
-  big(L,b){ const e=el(`<div class="abs h ${b.cls||''}" style="left:90px; width:${b.w||1380}px; top:${b.top||260}px; text-align:${b.align||'center'}; font-size:${b.size||120}px">${b.html}</div>`,L); (b.slam?slam:pop)(e,b.t);
+  words(L,b){ const n=b.items.length; b.items.forEach(([html,a,cls],i)=>{ const e=el(`<div class="abs h ${cls||''}" style="left:60px; width:1420px; top:${(b.top||(540-n*(b.size||130)*0.55))+i*(b.size||130)*1.08}px; text-align:center; font-size:${b.size||130}px">${html}</div>`,L); slam(e,at(a)); }); },
+  quiz(L,b){ pop(el(`<div class="abs" style="left:0; width:1460px; top:70px; text-align:center"><span class="pill mono" style="background:${YEL}; color:${INK}; font-size:30px">⏱ RÁPIDO: ¿CUÁL ELIGES?</span></div>`,L), b.t);
+    if(b.q) pop(el(`<div class="abs h" style="left:60px; width:1400px; top:150px; text-align:center; font-size:80px">${b.q}</div>`,L), b.t+0.15);
+    const rv=at(b.reveal);
+    b.opts.forEach(([lt,tx,sub,a],i)=>{ const c=el(`<div class="abs card" style="left:${130+i*640}px; top:${b.q?320:230}px; width:580px; min-height:400px; text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px"><div class="ant" style="font-size:110px; color:${i?'#4C6FFF':'#FF7733'}; line-height:1">${lt}</div><div style="font-weight:900; font-size:52px; line-height:1.08">${tx}</div><div style="font-weight:700; font-size:34px; color:#666">${sub||''}</div></div>`,L); pop(c,at(a));
+      anim.push(t=>{ const win=i===b.win, on=t>=rv; c.style.boxShadow = on&&win ? `0 0 0 12px ${GRN}, 0 0 70px ${GRN}` : '0 30px 70px rgba(0,0,0,.45)'; c.style.filter = on&&!win ? 'grayscale(1) brightness(.6)' : 'none'; }); });
+    const bar=el(`<div class="abs" style="left:130px; width:1220px; top:${b.q?760:670}px; height:22px; border-radius:11px; background:rgba(255,255,255,.15); overflow:hidden"><i style="display:block; height:100%; background:linear-gradient(90deg,${COR},${YEL})"></i></div>`,L);
+    const t0=at(b.opts[b.opts.length-1][3])+0.3; anim.push(t=>{ const on=t>=t0&&t<rv; bar.style.opacity=on?1:0; if(on) bar.firstChild.style.width=(100*(1-(t-t0)/(rv-t0)))+'%'; });
+    for(let k=Math.ceil(t0);k<rv;k++) window.SFX.push([k,'tick']);
+    const st=el(`<div class="abs ant" style="left:${130+b.win*640+60}px; top:${b.q?250:160}px; font-size:64px; color:${INK}; background:${GRN}; padding:6px 26px; border-radius:14px; rotate:-6deg">${b.stamp||'LA MAYORÍA ✅'}</div>`,L); slam(st,rv); },
+
+  big(L,b){ if(b.tag) pop(el(`<div class="abs" style="left:90px; width:${b.w||1380}px; top:${(b.top||260)-90}px; text-align:${b.align||'center'}"><span class="pill mono" style="background:${b.tagColor||YEL}; color:${INK}; font-size:30px">${b.tag}</span></div>`,L), b.t);
+    const e=el(`<div class="abs h ${b.cls||''}" style="left:90px; width:${b.w||1380}px; top:${b.top||260}px; text-align:${b.align||'center'}; font-size:${b.size||120}px">${b.html}</div>`,L); (b.slam?slam:pop)(e,b.t);
     (b.more||[]).forEach(([html,a,top,size])=>{ const m=el(`<div class="abs h" style="left:90px; width:${b.w||1380}px; top:${top}px; text-align:${b.align||'center'}; font-size:${size||64}px; letter-spacing:-1px">${html}</div>`,L); pop(m,at(a)); }); },
   num(L,b){ const n=el(`<div class="abs ant y" style="left:110px; top:110px; font-size:400px; line-height:1">#${b.n}</div>`,L); slam(n,b.t);
     el(`<div class="abs mono" style="left:120px; top:90px; font-size:34px; color:#fff; opacity:.75">TRUCO</div>`,L);
