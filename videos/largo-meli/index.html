@@ -1,0 +1,148 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Video largo "Los 7 trucos de Mercado Libre" (1920x1080). Motor del largo de GTA, estética documental limpia: azul noche, amarillo y verde. Escenas en data.js. -->
+<style>
+  @font-face { font-family:Anton; src:url(../fonts/Anton.woff2); }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1920px; height:1080px; overflow:hidden; font-family:Inter, sans-serif; background:#0F1236; }
+  #bg { position:absolute; inset:0; background:radial-gradient(1200px 800px at 30% 30%, #23286B 0%, #12153B 55%, #0B0D28 100%); }
+  #grid { position:absolute; inset:-80px; background-image:linear-gradient(rgba(255,255,255,.045) 2px, transparent 2px), linear-gradient(90deg, rgba(255,255,255,.045) 2px, transparent 2px); background-size:80px 80px; }
+  #glow { position:absolute; width:900px; height:900px; border-radius:50%; filter:blur(120px); opacity:.35; }
+  #stage { position:absolute; inset:0; }
+  .abs { position:absolute; }
+  .layer { position:absolute; inset:0; opacity:0; }
+  .h { font-weight:900; letter-spacing:-3px; color:#fff; line-height:1.02; text-shadow:0 8px 30px rgba(0,0,0,.35); }
+  .y { color:#FFE14D; } .g { color:#3DDC84; } .r { color:#FF5A3C; }
+  .ant { font-family:Anton, Inter, sans-serif; font-weight:400; letter-spacing:1px; }
+  .mono { font-family:'JetBrains Mono',monospace; font-weight:700; letter-spacing:4px; }
+  .card { background:#fff; border-radius:28px; box-shadow:0 30px 70px rgba(0,0,0,.45); padding:30px; color:#14172F; }
+  .pill { display:inline-block; padding:10px 22px; border-radius:40px; font-weight:900; }
+  #cap { position:absolute; left:80px; width:1300px; top:930px; text-align:center; font-weight:900; font-size:60px; line-height:1.15; letter-spacing:-1px; color:#fff; -webkit-text-stroke:2px #0B0D28; paint-order:stroke fill; text-shadow:0 5px 14px rgba(0,0,0,.6); }
+  #cap .w { display:inline-block; margin:0 .12em; }
+  #cap .on { color:#FFE14D; }
+  #bar { position:absolute; right:60px; top:44px; display:flex; gap:10px; }
+  #bar i { width:70px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-style:normal; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:22px; color:#fff; background:rgba(255,255,255,.08); border:3px solid rgba(255,255,255,.18); }
+  #bar i.cur { background:#FFE14D; border-color:#FFE14D; color:#12153B; }
+  #bar i.done { background:#3DDC84; border-color:#3DDC84; color:#12153B; }
+  #nego { position:absolute; transform-origin:50% 100%; filter:drop-shadow(0 18px 30px rgba(0,0,0,.5)); }
+  /* ficha de producto genérica (estilo tienda online) */
+  .prod { width:760px; }
+  .prod .img { height:300px; border-radius:20px; background:linear-gradient(160deg,#F3F4F8,#E3E6EF); display:flex; align-items:center; justify-content:center; font-size:170px; position:relative; }
+  .prod .badge { position:absolute; left:20px; top:20px; background:#FF7733; color:#fff; font-weight:900; font-size:28px; padding:8px 18px; border-radius:10px; letter-spacing:1px; }
+  .prod .t { font-weight:800; font-size:40px; margin:22px 0 8px; }
+  .prod .row { font-size:32px; font-weight:700; margin-top:8px; border-radius:12px; padding:4px 10px; margin-left:-10px; transition:none; }
+  .prod .hl { background:#FFF3A3; box-shadow:0 0 0 4px #FFE14D; }
+</style></head>
+<body>
+<div id="bg"></div><div id="grid"></div><div id="glow"></div>
+<div id="stage"></div>
+<div class="abs" style="left:56px; top:44px; display:flex; align-items:center; gap:14px"><svg width="52" height="52" viewBox="0 0 300 300"><circle cx="150" cy="150" r="150" fill="#0E1A15"/><path d="M60 200 L125 135 L165 175 L240 100" fill="none" stroke="#3DDC84" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M190 100 H240 V150" fill="none" stroke="#3DDC84" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="mono" style="font-size:26px; color:#fff">@negociosmasia</span></div>
+<div id="bar"></div>
+<img id="nego">
+<div id="cap"></div>
+<script src="words.js"></script>
+<script src="secs.js"></script>
+<script src="data.js"></script>
+<script>
+const W=window.WORDS, YEL='#FFE14D', GRN='#3DDC84', COR='#FF5A3C', INK='#12153B';
+const clamp=x=>Math.max(0,Math.min(1,x)), eo=(t,a,d=0.35)=>{const x=clamp((t-a)/d); return 1-Math.pow(1-x,3);};
+const back=(t,a,d=0.45)=>{const x=clamp((t-a)/d); const c=2.2; return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const anim=[]; window.POPS=[]; window.WHOOSH=[]; window.SFX=[]; window.READY=Promise.resolve();
+const norm=s=>s.toLowerCase().replace(/[.,:;!?¿¡"“”…()]/g,'');
+function A(s, word, occ=1){ let n=0; for(const [w,t,sec] of W){ if(sec===s && norm(w)===norm(word)){ if(++n===occ) return t; } } throw new Error('ancla no encontrada: '+s+' '+word+' '+occ); }
+function at(x){ return typeof x==='number' ? x : A(...x); }
+function el(html,parent){ const d=document.createElement('div'); d.innerHTML=html.trim(); const e=d.firstChild; (parent||document.getElementById('stage')).appendChild(e); return e; }
+function pop(e,a,sound=true){ anim.push(t=>{ e.style.opacity=clamp((t-a)/0.1); e.style.scale=Math.max(0,back(t,a)); }); if(sound) POPS.push(a); }
+function slide(e,a,dx=0,dy=60){ anim.push(t=>{ const k=eo(t,a,0.4); e.style.opacity=k; e.style.translate=`${(1-k)*dx}px ${(1-k)*dy}px`; }); POPS.push(a); }
+function slam(e,a){ anim.push(t=>{ const k=clamp((t-a)/0.18); e.style.opacity=k; e.style.scale=1+1.4*(1-k)*(1-k); }); window.SFX.push([a+0.15,'boom']); }
+const money=v=>'$'+Math.round(v).toLocaleString('es-AR');
+
+const B = window.BEATS.map(b=>({...b, t:at(b.at)})).sort((x,y)=>x.t-y.t);
+B.forEach((b,i)=>{ b.end = i<B.length-1 ? B[i+1].t : 1e9; });
+const cur=t=>{ let b=B[0]; for(const x of B) if(t>=x.t-0.03) b=x; return b; };
+
+// --- fondo: la grilla se mueve lento y la luz cambia de color según la escena ---
+const GL={ y:'#FFE14D', g:'#3DDC84', r:'#FF5A3C', b:'#4C6FFF' };
+anim.push(t=>{ const b=cur(t); document.getElementById('grid').style.translate=`${(t*12)%80}px ${(t*6)%80}px`;
+  const gl=document.getElementById('glow'); gl.style.background=GL[b.glow||'b']; gl.style.left=(1100+Math.sin(t*0.25)*200)+'px'; gl.style.top=(-200+Math.cos(t*0.2)*120)+'px';
+  let sx=0, sy=0; for(const s of B){ if(s.shake && t>=s.t && t<s.t+0.4){ const k=1-(t-s.t)/0.4; sx=Math.sin(t*90)*14*k; sy=Math.cos(t*77)*10*k; } }
+  document.getElementById('stage').style.translate=`${sx}px ${sy}px`; });
+
+// --- Nego presentador ---
+const NEGO=document.getElementById('nego');
+const POS={ corner:{l:1500,t:520,h:520}, big:{l:1380,t:330,h:740}, left:{l:40,t:520,h:520} };
+anim.push(t=>{ const b=cur(t); const pose=b.nego||'senala', pos=POS[b.negoPos||'corner'];
+  const src=`../../marca/mascota/${pose}.png`; if(!NEGO.src.endsWith(pose+'.png')) NEGO.src=src;
+  NEGO.style.display = b.nego===null ? 'none' : 'block';
+  let k=0; for(const [,ws] of W){ const d=t-ws; if(d>=0&&d<0.3) k=Math.max(k,Math.exp(-d*11)); }
+  const ent=b.t<0.1?1:back(t,b.t,0.4);
+  NEGO.style.left=pos.l+'px'; NEGO.style.top=pos.t+'px'; NEGO.style.height=pos.h+'px';
+  NEGO.style.rotate=`${Math.sin(t*1.9)*3+k*2}deg`; NEGO.style.translate=`0 ${Math.sin(t*2.4)*9-k*14+(1-ent)*200}px`;
+  const br=Math.sin(t*3.1)*0.012; NEGO.style.scale=`${1-0.02*k+br} ${1+0.04*k+br}`; });
+
+// --- barra de trucos 7..1 (desde la sección 3) ---
+const BAR=document.getElementById('bar'); [7,6,5,4,3,2,1].forEach(n=>el(`<i>${n===1?'🔒':'#'+n}</i>`,BAR));
+anim.push(t=>{ let s=1; SECS.forEach((x,i)=>{ if(t>=x-0.01) s=i+1; }); BAR.style.opacity = (s>=3 && s<=9) ? 1 : 0;
+  [...BAR.children].forEach((d,i)=>{ const sec=i+3; d.className = sec<s ? 'done' : (sec===s ? 'cur' : ''); if(i===6) d.textContent = s>=9 ? '#1' : '🔒'; }); });
+
+// --- subtítulos palabra por palabra (grupos de hasta 4) ---
+(function(){ const groups=[]; let g=[]; W.forEach((x,i)=>{ g.push(i); if(/[.,:;?!…"]$/.test(x[0])||g.length>=4){ groups.push(g); g=[]; } }); if(g.length) groups.push(g);
+  const C=document.getElementById('cap');
+  anim.push(t=>{ const b=cur(t); if(b.nocap){ C.innerHTML=''; return; } let cu=null; for(const gr of groups) if(t>=W[gr[0]][1]-0.05) cu=gr; if(!cu || t>W[cu[cu.length-1]][1]+1.0){ C.innerHTML=''; return; }
+    let act=cu[0]; for(const i of cu) if(t>=W[i][1]-0.03) act=i;
+    C.innerHTML=cu.map(i=>{ const raw=W[i][0].replace(/["“”]/g,''); const vis=t>=W[i][1]-0.03; return `<span class="w${i===act?' on':''}" style="opacity:${vis?1:0}">${raw}</span>`; }).join(' '); }); })();
+
+// --- ficha de producto: filas que aparecen y se resaltan ---
+const PROD_ROWS={
+  stars:'<span style="color:#3483FA">4.8 ★★★★★</span> <span style="color:#777">(2.340 opiniones)</span>',
+  sold:'<span style="color:#555">+1.000 vendidos</span>',
+  old:'<span style="color:#999; text-decoration:line-through; font-size:30px">$ 9.990</span>',
+  price:'<span style="font-size:64px; font-weight:500; color:#14172F">$ 4.990</span> <span style="color:#00A650; font-size:34px; font-weight:800">50% OFF</span>',
+  cuotas:'<span style="color:#00A650">Mismo precio en 6 cuotas de $ 832</span>',
+  envio:'<span style="color:#00A650; font-weight:900">Llega gratis mañana ⚡</span>',
+  last:'<span style="color:#FF5A3C; font-weight:900">¡Último disponible!</span>' };
+function product(L,b){ const c=el(`<div class="abs card prod" style="left:${b.x||200}px; top:${b.top||90}px"><div class="img"><span>${b.icon||'🔌'}</span><div class="badge" style="opacity:0">MÁS VENDIDO</div></div><div class="t">${b.title||'Cargador rápido 20W'}</div><div class="rows"></div></div>`,L);
+  slide(c,b.t,-120,0); const rows=c.querySelector('.rows');
+  (b.rows||[]).forEach(([k,a])=>{ if(k==='badge'){ const e=c.querySelector('.badge'); pop(e,at(a)); return; } const r=el(`<div class="row">${PROD_ROWS[k]}</div>`,rows); const ta=a?at(a):b.t; anim.push(t=>{ r.style.opacity=t>=ta?1:0; }); if(a) POPS.push(ta); if(k===b.hl) anim.push(t=>{ r.classList.toggle('hl', t>=ta+0.2); }); });
+  if(b.hl==='badge') anim.push(t=>{ const e=c.querySelector('.badge'); e.style.boxShadow = t>=b.t+0.3 ? '0 0 0 6px #FFE14D, 0 0 40px #FFE14D' : 'none'; });
+  if(b.side){ const s=el(`<div class="abs h" style="left:${(b.x||200)+820}px; top:${b.sideTop||260}px; width:620px; font-size:${b.sideSize||84}px">${b.side}</div>`,L); pop(s,at(b.sideAt||b.at)+0.4); } }
+
+// --- tipos de escena ---
+const T = {
+  product,
+  big(L,b){ const e=el(`<div class="abs h ${b.cls||''}" style="left:90px; width:${b.w||1380}px; top:${b.top||260}px; text-align:${b.align||'center'}; font-size:${b.size||120}px">${b.html}</div>`,L); (b.slam?slam:pop)(e,b.t);
+    (b.more||[]).forEach(([html,a,top,size])=>{ const m=el(`<div class="abs h" style="left:90px; width:${b.w||1380}px; top:${top}px; text-align:${b.align||'center'}; font-size:${size||64}px; letter-spacing:-1px">${html}</div>`,L); pop(m,at(a)); }); },
+  num(L,b){ const n=el(`<div class="abs ant y" style="left:110px; top:110px; font-size:400px; line-height:1">#${b.n}</div>`,L); slam(n,b.t);
+    el(`<div class="abs mono" style="left:120px; top:90px; font-size:34px; color:#fff; opacity:.75">TRUCO</div>`,L);
+    const ti=el(`<div class="abs h" style="left:120px; top:560px; width:1250px; font-size:120px">${b.title}</div>`,L); pop(ti,b.t+0.35); window.SFX.push([b.t,'riser']); },
+  counter(L,b){ const e=el(`<div class="abs ant y" style="left:60px; width:1400px; top:${b.top||170}px; text-align:center; font-size:${b.size||260}px; font-variant-numeric:tabular-nums; line-height:1"></div>`,L);
+    const d=b.dur||2; anim.push(t=>{ e.textContent=b.fmt(b.from+(b.to-b.from)*eo(t,b.t,d)); e.style.scale=1+0.06*Math.max(0,1-Math.abs(t-b.t-d)/0.25); });
+    pop(el(`<div class="abs h" style="left:60px; width:1400px; top:${(b.top||170)+(b.size||260)+30}px; text-align:center; font-size:72px">${b.label}</div>`,L), b.t+0.25);
+    if(b.src) slide(el(`<div class="abs mono" style="left:60px; width:1400px; top:${(b.top||170)+(b.size||260)+140}px; text-align:center; font-size:24px; color:#aab">${b.src}</div>`,L), b.t+0.5,0,10);
+    if(b.cash) window.SFX.push([b.t+d,'cash']); },
+  cart(L,b){ const c=el(`<div class="abs card" style="left:160px; top:110px; width:820px; padding:34px 40px"><div style="font-weight:900; font-size:46px; margin-bottom:18px">🛒 Tu carrito</div><div class="it"></div><div style="border-top:3px solid #E3E6EF; margin-top:16px; padding-top:18px; display:flex; justify-content:space-between; font-weight:900; font-size:54px"><span>Total</span><span class="tot">$0</span></div></div>`,L);
+    if(b.t>0.1) slide(c,b.t,-120,0); const it=c.querySelector('.it'), tot=c.querySelector('.tot'); let acc=[];
+    b.items.forEach(([ic,name,p,a])=>{ const ta=at(a); const r=el(`<div style="display:flex; align-items:center; gap:20px; font-size:38px; font-weight:700; padding:10px 0"><span style="font-size:54px">${ic}</span><span style="flex:1">${name}</span><span>${money(p)}</span></div>`,it); anim.push(t=>{ r.style.display=t>=ta?'flex':'none'; r.style.opacity=ta<0.1?1:eo(t,ta,0.25); }); if(ta>0.1) POPS.push(ta); acc.push([ta,p]); });
+    anim.push(t=>{ let v=0; acc.forEach(([ta,p])=>{ v+= ta<0.1 ? p : p*eo(t,ta,0.6); }); tot.textContent=money(v); tot.style.color = v>b.warn ? COR : '#14172F'; });
+    (b.sides||[]).forEach(([html,a,end],i)=>{ const s=el(`<div class="abs h" style="left:1040px; top:280px; width:440px; font-size:92px">${html}</div>`,L); const ta=at(a), te=end?at(end):1e9; anim.push(t=>{ const on=t>=ta&&t<te; s.style.display=on?'block':'none'; s.style.scale=(on&&ta>0.1)?1+1.2*Math.pow(1-clamp((t-ta)/0.18),2):1; }); if(ta>0.1) window.SFX.push([ta+0.15,'boom']); }); },
+  board(L,b){ pop(el(`<div class="abs h" style="left:80px; width:1380px; top:170px; text-align:center; font-size:100px">${b.head}</div>`,L), b.t);
+    [7,6,5,4,3,2,1].forEach((n,i)=>{ const c=el(`<div class="abs card" style="left:${130+i*184}px; top:400px; width:156px; height:196px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:${n===1?80:72}px; ${n===1?`box-shadow:0 0 0 8px ${YEL}, 0 0 60px rgba(255,225,77,.7)`:''}">${n===1?'🔒':'#'+n}</div>`,L); pop(c,b.t+0.4+i*0.16); }); },
+  year(L,b){ const e=el(`<div class="abs ant y" style="left:0; width:1460px; top:110px; text-align:center; font-size:420px; line-height:1">${b.year}</div>`,L); slam(e,b.t);
+    if(b.label) pop(el(`<div class="abs h" style="left:0; width:1460px; top:600px; text-align:center; font-size:80px">${b.label}</div>`,L), at(b.labelAt||b.at)+0.3); },
+  person(L,b){ const c=el(`<div class="abs card" style="left:200px; top:170px; width:1000px; display:flex; gap:40px; align-items:center; padding:44px"><div style="width:260px; height:260px; flex:none; border-radius:50%; background:linear-gradient(160deg,#FFE14D,#FF9F43); display:flex; align-items:center; justify-content:center; font-size:150px">${b.icon}</div><div><div style="font-weight:900; font-size:72px; line-height:1.05">${b.name}</div><div class="sub" style="font-weight:700; font-size:42px; color:#4A4F7A; margin-top:14px"></div></div></div>`,L);
+    slide(c,b.t,-120,0); const sub=c.querySelector('.sub'); (b.lines||[]).forEach(([tx,a])=>{ const l=el(`<div style="opacity:0">${tx}</div>`,sub); const ta=at(a); anim.push(t=>{ l.style.opacity=eo(t,ta,0.3); }); POPS.push(ta); }); },
+  place(L,b){ const ic=el(`<div class="abs" style="left:0; width:1460px; top:90px; text-align:center; font-size:330px; line-height:1">${b.icon}</div>`,L); pop(ic,b.t);
+    const lb=el(`<div class="abs h" style="left:0; width:1460px; top:520px; text-align:center; font-size:96px">${b.title}</div>`,L); pop(lb,b.t+0.3);
+    if(b.pin) pop(el(`<div class="abs" style="left:0; width:1460px; top:660px; text-align:center"><span class="pill" style="background:${YEL}; color:${INK}; font-size:46px">📍 ${b.pin}</span></div>`,L), at(b.pinAt||b.at)+0.5); },
+  quote(L,b){ const e=el(`<div class="abs card" style="left:220px; top:230px; width:1060px; padding:50px 60px; border-radius:40px 40px 40px 8px"><div style="font-size:90px; line-height:.6; color:${YEL}; font-weight:900">“</div><div style="font-weight:900; font-size:84px; line-height:1.08">${b.html}</div></div>`,L); pop(e,b.t); },
+  timeline(L,b){ const n=b.items.length, x0=150, w=1200; const line=el(`<div class="abs" style="left:${x0}px; top:500px; height:12px; width:0; background:${YEL}; border-radius:6px"></div>`,L); anim.push(t=>{ line.style.width=(w*eo(t,b.t,1.4))+'px'; });
+    b.items.forEach(([top,bot,a],i)=>{ const x=x0+i*(w/(n-1)); const e=el(`<div class="abs" style="left:${x-170}px; top:300px; width:340px; text-align:center"><div class="ant y" style="font-size:78px; white-space:nowrap">${top}</div><div style="width:48px; height:48px; border-radius:50%; background:${YEL}; margin:62px auto 28px; box-shadow:0 0 0 10px rgba(255,225,77,.25)"></div><div class="h" style="font-size:44px; letter-spacing:-1px">${bot}</div></div>`,L); pop(e,at(a)); }); },
+  chat(L,b){ const ph=el(`<div class="abs" style="left:${b.x||330}px; top:110px; width:700px; height:780px; background:#111; border-radius:60px; padding:18px; box-shadow:0 30px 60px rgba(0,0,0,.5)"><div style="width:100%; height:100%; border-radius:44px; background:#ECE5DD; overflow:hidden"><div style="height:104px; background:#075E54; color:#fff; display:flex; align-items:center; padding:0 30px; font-weight:800; font-size:34px">${b.name||'Tu negocio'}</div><div class="ch" style="padding:26px; display:flex; flex-direction:column; gap:18px"></div></div></div>`,L); slide(ph,b.t,0,80);
+    if(b.head) pop(el(`<div class="abs" style="left:${(b.x||330)+760}px; top:200px"><span class="pill" style="background:${GRN}; color:${INK}; font-size:44px">💡 ${b.head}</span></div>`,L), b.t+0.3);
+    const ch=ph.querySelector('.ch'); b.lines.forEach(([who,tx,a])=>{ const m=el(`<div style="max-width:88%; align-self:${who==='out'?'flex-end':'flex-start'}; background:${who==='out'?'#DCF8C6':'#fff'}; padding:18px 24px; border-radius:24px; font-weight:700; font-size:36px; line-height:1.22; color:#14172F">${tx}</div>`,ch); pop(m,at(a)); }); },
+};
+B.forEach(b=>{ const L=el('<div class="layer"></div>'); const a=b.t-0.03, z=b.end-0.03; anim.push(t=>{ L.style.opacity=(t>=a&&t<z)?1:0; }); if(b.t>0.1) WHOOSH.push(b.t); T[b.type](L,b); });
+window.DURATION = W[W.length-1][1] + 2;
+window.render = t => anim.forEach(f=>f(t));
+</script>
+</body></html>
