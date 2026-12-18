@@ -1,15 +1,16 @@
 // Video largo "Los 7 trucos de Mercado Libre" (muestra v2, más dinámica). at:[sección, palabra, ocurrencia].
 window.BEATS = [
   // GANCHO
-  { at:0, type:'page', counter:[1,'trampas'], rows:[
+  { at:0, type:'page', hide:true, counter:[1,'trampas'], rows:[
       ['rt','<span style="font-size:72px; font-weight:900">$5.000</span>',0],
-      ['rt','<span style="color:#F5A623">★★★★★</span> 4,8 <span style="color:#888; font-size:30px">(1.243)</span>',[1,'estrellas'],1],
-      ['img','<span style="background:#FF7733; color:#fff; font-size:26px; font-weight:900; padding:6px 14px; border-radius:8px">MÁS VENDIDO</span>',[1,'vendido'],1],
-      ['rt','<s style="color:#999">$8.000</s> <span style="color:#00A650; font-weight:900">37% OFF</span>',[1,'tachado'],1],
-      ['rt','<span style="color:#E02020; font-weight:900">¡Último disponible!</span>',[1,'último'],1],
-      ['bt','💳 <b>6 cuotas sin interés</b> de $833',[1,'cuotas'],1],
-      ['bt','🚚 <span style="color:#00A650; font-weight:900">Llega gratis mañana</span>',[1,'llega'],1],
-      ['bt','📦 Envío gratis <b>sumando $15.000</b> 🔥',[1,'envío'],1]], nego:'senala', glow:'r' },
+      ['rt','<span style="color:#F5A623">★★★★★</span> 4,8 <span style="color:#888; font-size:30px">(1.243)</span>',4.55,7],
+      ['img','<span style="background:#FF7733; color:#fff; font-size:26px; font-weight:900; padding:6px 14px; border-radius:8px">MÁS VENDIDO</span>',4.72,6],
+      ['rt','<s style="color:#999">$8.000</s> <span style="color:#00A650; font-weight:900">37% OFF</span>',4.89,4],
+      ['rt','<span style="color:#E02020; font-weight:900">¡Último disponible!</span>',5.06,5],
+      ['bt','💳 <b>6 cuotas sin interés</b> de $833',5.23,2],
+      ['bt','🚚 <span style="color:#00A650; font-weight:900">Llega gratis mañana</span>',5.4,3],
+      ['bt','📦 Envío gratis <b>sumando $15.000</b> 🔥',5.57,1]],
+    hints:[[7,'Una te hace<br><span class="y">confiar</span> 😌',[1,'una']],[5,'Otra te<br><span class="r">apura</span> ⏰',[1,'otra']],[4,'Otra: crees<br>que <span class="g">ahorras</span> 💸',[1,'otra',2]],[1,'La <span class="y">#1</span>…<br>casi nadie la ve 🔒',[1,'y']]], nego:'senala', glow:'r' },
   { at:[1,'resultado'], type:'cart', items:[['🔌','Cargador rápido',5000,[1,'resultado']],['📱','Funda de regalo',3500,[1,'por']],['🎧','Auriculares',6000,[1,'saliste']],['🔗','Cable x2',5500,[1,'veinte']]], warn:5000, sides:[['Entraste por<br><span class="y">$5.000</span>…',[1,'entraste'],[1,'veinte']],['Saliste con<br><span class="r">$20.000</span> 😳',[1,'veinte']]], nego:'sorpresa', glow:'r' },
   { at:[1,'no'], type:'words', items:[['NO FUE',[1,'no']],['MALA SUERTE',[1,'mala']],['FUE <span class="y">DISEÑO</span>',[1,'fue',2]]], size:150, shake:true, nego:'senala', glow:'y' },
   { at:[1,'hoy'], type:'board', head:'De la más chica a la más poderosa', nego:'senala' },
