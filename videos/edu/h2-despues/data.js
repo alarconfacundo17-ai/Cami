@@ -1,0 +1,3 @@
+// Historia de chat · objeción (tanda objeciones)
+window.SPEC = {"fmt": "historia", "last": 54, "name": "Clienta", "hookUntil": 4, "hook": "<span style=\"color:#FF5A3C\">\"Después te escribo\"</span>…<br>y nunca escribe 😶", "msgs": [["out", "Son $18.000 la sesión 🙂", 1], ["in", "Dale, después te escribo 👋", 6], ["out", "¡Genial! Te guardo el lugar hasta mañana a las 12, ¿te parece? 📅", 21], ["in", "¡Sí! Confirmo 🙌", 42]], "stamps": [["\"Quedo atento\" = ❌", "#FF5A3C", 19, 200, 560], ["CONFIRMÓ ✅", "#3DDC84", 42, 200, 560]], "cta": {"type": "kw", "at": 46, "q": "¿Querés las 20?", "kw": "RESPUESTAS", "gift": "Te las mando por privado", "giftAt": 49}, "keys": ["después", "guardo", "mañana", "confirma", "respuestas"]};
+window.SCENE = FMT.run;

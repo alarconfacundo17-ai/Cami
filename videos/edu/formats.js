@@ -224,6 +224,7 @@ window.FMT = (function () {
     if (s.cta) { const D = layer(T(s.cta.at) - 0.05, 999);
       el('<div class="abs deco" style="left:0; top:0; width:1080px; height:960px; background:rgba(11,20,26,.88)"></div>', D);
       if (s.cta.type === 'lead') lead(api, D, T(s.cta.at), true);
+      else if (s.cta.type === 'kw') { kwCta(api, D, T(s.cta.at), s.cta); const cp = document.getElementById('cap'), a0 = T(s.cta.at); api.anim.push(t => { cp.style.visibility = t >= a0 ? 'hidden' : 'visible'; }); }
       else if (s.cta.type === 'next') { head(D, s.cta.text, 300, T(s.cta.at), 92); const ar = el('<div class="abs" style="left:0; width:1080px; top:720px; text-align:center; font-size:110px">👉</div>', D); pop(ar, T(s.cta.at) + 0.5); anim.push(t => { ar.style.translate = `${Math.sin(t * 7) * 18}px 0`; }); }
       else sub(api, D, T(s.cta.at), s.cta.text, true); }
     captions(s.keys);
