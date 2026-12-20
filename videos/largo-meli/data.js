@@ -1,5 +1,18 @@
 // Video largo "Los 7 trucos de Mercado Libre" (muestra v2, más dinámica). at:[sección, palabra, ocurrencia].
 window.TRAP_SECS=[2,3,4,5,6,7,8];
+
+const ROWS=a=>[
+  ['rt','<span style="font-size:72px; font-weight:900">$5.000</span>',0],
+  ['rt','<span style="color:#F5A623">★★★★★</span> 4,8 <span style="color:#888; font-size:30px">(1.243)</span>',a,7],
+  ['img','<span style="background:#FF7733; color:#fff; font-size:26px; font-weight:900; padding:6px 14px; border-radius:8px">MÁS VENDIDO</span>',a,6],
+  ['rt','<s style="color:#999">$8.000</s> <span style="color:#00A650; font-weight:900">37% OFF</span>',a,4],
+  ['rt','<span style="color:#E02020; font-weight:900">¡Último disponible!</span>',a,5],
+  ['bt','💳 <b>6 cuotas sin interés</b> de $833',a,2],
+  ['bt','🚚 <span style="color:#00A650; font-weight:900">Llega gratis mañana</span>',a,3],
+  ['bt','📦 Envío gratis <b>sumando $15.000</b> 🔥',a,1]];
+const PAGE=(s,n,w,name,shown,end)=>({ at:[s,'trampa'], type:'page', hide:true, reveal:[n,[s,w]], shown, flash:true, rows:ROWS([s,'trampa']),
+  hints:[[n,`Trampa <span class="y">#${n}</span>`,[s,'trampa']],[n,name,[s,w]]], hintsEnd:end, nego:'sorpresa', glow:'y' });
+const G='<span class="g">', Y='<span class="y">', R='<span class="r">', E='</span>';
 window.BEATS = [
   // GANCHO
   { at:0, type:'page', hide:true, counter:[1,'trampas'], rows:[
@@ -33,4 +46,67 @@ window.BEATS = [
   { at:[2,'en',2], type:'chat', head:'En tu negocio', lines:[['out','¡Gracias por venir! 🙌',[2,'pídele']],['out','¿Nos dejás una reseña en Google? ⭐',[2,'reseña']],['in','¡Obvio! ⭐⭐⭐⭐⭐',[2,'día']]], nego:'pulgar', glow:'g' },
   { at:[2,'con'], type:'counter', from:0, to:5, fmt:v=>Math.round(v)+' reseñas', dur:1, label:'por semana = en un mes te ven distinto', nego:'plata', glow:'g' },
   { at:[2,'y',2], type:'big', tag:'PRÓXIMA: TRAMPA #6', html:'Una etiqueta<br>de <span class="y">2 palabras</span>…', size:140, top:250, flash:true, more:[['…que decide por ti 👀',[2,'decide'],590,96]], nego:'senala' },
+  // #6 MÁS VENDIDO
+  PAGE(3,6,'etiqueta',`${Y}"Más vendido"${E} 🏷️`,[7],[3,'dos']),
+  { at:[3,'dos'], type:'big', html:`2 palabras que<br>${Y}deciden por ti${E} 🧠`, size:140, top:270, slam:true, nego:'senala', glow:'y' },
+  { at:[3,'cuando'], type:'words', items:[['40 cargadores iguales 😵‍💫',[3,'cuando']],['tu cerebro se cansa…',[3,'cerebro']],[`→ elige lo que ${Y}eligieron otros${E}`,[3,'elige']]], size:100, nego:'sorpresa', glow:'b' },
+  { at:[3,'pregunta'], type:'big', tag:'PREGUNTA RÁPIDA', html:`¿Compraste algo solo<br>porque decía ${Y}"el más elegido"${E}?`, size:100, top:250, more:[[`Comenta ${G}"YO"${E} 👇`,[3,'comenta'],560,120]], nego:'senala', glow:'y' },
+  { at:[3,'en'], type:'big', tag:'EN TU NEGOCIO', tagColor:'#3DDC84', html:'<span style="background:#FF7733; color:#fff; padding:16px 44px; border-radius:20px; display:inline-block">⭐ EL MÁS PEDIDO</span>', size:120, top:280, more:[['Al lado del precio · en el mostrador · en Instagram',[3,'lado'],560,60]], nego:'pulgar', glow:'g' },
+  { at:[3,'es'], type:'words', items:[['ES GRATIS',[3,'es']],[`Y ${G}VENDE SOLO${E} 💰`,[3,'vende']]], size:150, nego:'plata', glow:'g' },
+  { at:[3,'pero'], type:'big', tag:'PRÓXIMA: TRAMPA #5', html:`La ${Y}#5${E} es peor…`, size:150, top:270, flash:true, more:[[`…porque te ${R}apura${E} ⏰`,[3,'porque',2],560,110]], nego:'sorpresa' },
+  // #5 ÚLTIMO DISPONIBLE
+  PAGE(4,5,'último',`${R}"¡Último disponible!"${E}`,[7,6],[4,'esto']),
+  { at:[4,'esto'], type:'big', tag:'SE LLAMA', html:'<span class="ant r" style="font-size:220px; letter-spacing:2px">ESCASEZ</span>', size:200, top:230, more:[['Si se termina… sientes que lo pierdes 😱',[4,'si'],560,66]], nego:'sorpresa', glow:'r' },
+  { at:[4,'perder',2], type:'words', items:[['PERDER DUELE',[4,'perder',2]],[`${R}EL DOBLE${E}`,[4,'doble']],['QUE GANAR',[4,'ganar']]], size:150, shake:true, nego:'senala', glow:'r' },
+  { at:[4,'por',2], type:'big', html:`No lo piensas…<br>${Y}lo compras YA${E} 🛒`, size:140, top:260, nego:'sorpresa' },
+  { at:[4,'rápido'], type:'quiz', q:'¿Qué te apura más?', opts:[['A','"Quedan muchos"','📦📦📦📦📦📦',[4,'a',2]],['B','"Quedan 2"','📦📦',[4,'b']]], reveal:[4,'obvio'], win:1, stamp:'TE APURA ⏰', nego:null, glow:'b' },
+  { at:[4,'en'], type:'words', items:[[`${G}EN TU NEGOCIO${E} 🏪`,[4,'en']],['"Últimos 3 turnos del sábado" ⏳',[4,'últimos']],['"Solo 10 cajas navideñas" 🎁',[4,'solo']]], size:92, nego:'pulgar', glow:'g' },
+  { at:[4,'siempre'], type:'big', tag:'OJO ⚠️', tagColor:'#FF5A3C', html:`Solo si es ${G}VERDAD${E}`, size:150, top:280, more:[['Si mientes, pierdes al cliente ❌',[4,'mientes'],520,80]], nego:'senala' },
+  { at:[4,'y',2], type:'big', tag:'PRÓXIMA: TRAMPA #4', html:`Te hace sentir<br>que ${G}ahorras${E} 💸`, size:140, top:260, flash:true, nego:'sorpresa' },
+  // #4 PRECIO TACHADO
+  PAGE(5,4,'precio',`${G}El precio tachado${E} 🏷️`,[7,6,5],[5,'ocho']),
+  { at:[5,'ocho'], type:'big', html:'<s style="color:#aab">$8.000</s>', size:170, top:130, more:[[`${Y}$5.000${E}`,[5,'cinco'],360,230],[`${G}−37%${E} 🔥`,[5,'treinta'],660,120]], nego:'senala', glow:'y' },
+  { at:[5,'pero'], type:'big', html:`¿Alguna vez lo viste<br>a ${R}$8.000${E}? 🤔`, size:130, top:250, more:[['Probablemente no.',[5,'probablemente'],580,90]], nego:'sorpresa' },
+  { at:[5,'ese'], type:'big', tag:'SE LLAMA', html:'<span class="ant y" style="font-size:220px">ANCLA ⚓</span>', size:200, top:230, more:[['Tu cerebro compara… y $5.000 parece barato',[5,'tu'],560,62]], nego:'senala', glow:'y' },
+  { at:[5,'en'], type:'big', tag:'EN TU NEGOCIO', tagColor:'#3DDC84', html:'<div class="card" style="display:inline-block; text-align:left; padding:50px 80px; font-size:100px">✂️ Corte + barba <b>$12.000</b><br><span style="color:#888; font-size:66px">Por separado: <s>$15.000</s></span></div>', size:70, top:250, more:[['El cliente elige el combo ✅',[5,'elige'],620,72]], nego:'pulgar', glow:'g' },
+  { at:[5,'ya'], type:'big', tag:'YA VAN 4 ✅', html:`Las 3 que quedan son<br>las ${Y}más poderosas${E} 🔥`, size:130, top:260, flash:true, shake:true, nego:'sorpresa', glow:'r' },
+  // DATO A MITAD DE VIDEO
+  { at:[6,'pero'], type:'big', tag:'DATO QUE CASI NADIE SABE', html:'¿Cómo empezó<br>todo esto? 🤫', size:150, top:280, nego:'senala' },
+  { at:[6,'todo'], type:'place', icon:'🏠', title:'En un garaje', nego:'sorpresa', glow:'y' },
+  { at:[6,'mil'], type:'year', year:'1999', label:'📍 Saavedra, Buenos Aires', labelAt:[6,'saavedra'], nego:null, glow:'y' },
+  { at:[6,'marcos'], type:'person', icon:'🎓', name:'Marcos Galperin', lines:[['Volvía de Stanford 🇺🇸',[6,'stanford']],['Idea: copiar eBay 🔨',[6,'ebay']]], nego:'senala' },
+  { at:[6,'subastas'], type:'big', html:'Subastas<br>por internet 🔨', size:150, top:270, flash:true, nego:'senala' },
+  { at:[6,'ocho'], type:'words', items:[['8 años después…',[6,'ocho']],[`${Y}NASDAQ${E} 📈`,[6,'bolsa']],['Estados Unidos 🇺🇸',[6,'estados'],'g']], size:140, nego:'sorpresa', glow:'g' },
+  { at:[6,'y',2], type:'big', html:`Y aprendió a usar<br>las ${Y}3 trampas${E} que vienen 👇`, size:120, top:270, flash:true, nego:'senala', glow:'r' },
+  // #3 LLEGA MAÑANA
+  PAGE(7,3,'llega',`${G}"Llega gratis mañana"${E} 🚚`,[7,6,5,4],[7,'no']),
+  { at:[7,'no'], type:'words', items:[['No te vende el cargador…',[7,'no']],[`te vende ${Y}TIEMPO${E} ⏱️`,[7,'vende',2]]], size:120, nego:'senala', glow:'y' },
+  { at:[7,'si'], type:'words', items:[['Si llega mañana…',[7,'si']],['no buscas en otro lado',[7,'no',2]],['❌ ni en la esquina 🏪',[7,'ni']]], size:110, nego:'sorpresa', glow:'b' },
+  { at:[7,'velocidad'], type:'big', html:`La velocidad ${R}mata${E}<br>la comparación ⚡`, size:130, top:280, slam:true, shake:true, nego:'senala', glow:'r' },
+  { at:[7,'pregunta'], type:'quiz', q:'¿Pagarías más por tenerlo mañana?', opts:[['A','Sí 🚚','Lo quiero ya',[7,'pagarías']],['B','No','Espero y ahorro',[7,'mañana',3]]], reveal:[7,'mayoría'], win:0, nego:null, glow:'b' },
+  { at:[7,'en',3], type:'chat', head:'En tu negocio', lines:[['in','¿Cuándo me lo entregas?',[7,'promete']],['out','¡Hoy mismo! 🚀',[7,'entrego']],['in','¿Y turno para el corte?',[7,'turno']],['out','Mañana 10 h ✅ (te respondí en 2 min)',[7,'respondo']]], nego:'pulgar', glow:'g' },
+  { at:[7,'el',3], type:'words', items:[['EL QUE RESPONDE',[7,'el',3]],['PRIMERO,',[7,'primero']],[`${G}VENDE${E} 💰`,[7,'vende',3]]], size:150, nego:'plata', glow:'g' },
+  { at:[7,'y',2], type:'big', tag:'PRÓXIMA: TRAMPA #2', html:`Hace que no sientas<br>que ${R}pagas${E} 💳`, size:140, top:260, flash:true, nego:'sorpresa' },
+  // #2 CUOTAS
+  PAGE(8,2,'cuotas',`${Y}Las cuotas sin interés${E} 💳`,[7,6,5,4,3],[8,'cinco']),
+  { at:[8,'cinco'], type:'big', html:`${R}$5.000${E} duelen 😣`, size:150, top:200, more:[[`${G}$833${E}… no tanto 😌`,[8,'ochocientos'],480,150]], nego:'senala', glow:'r' },
+  { at:[8,'es'], type:'big', html:`Mismo precio…<br>tu cerebro mira<br>el ${Y}número chico${E} 🔍`, size:115, top:220, nego:'senala', glow:'y' },
+  { at:[8,'por'], type:'big', html:`Con cuotas, compras<br>${R}más caro${E} de lo que pensabas 📈`, size:110, top:270, nego:'sorpresa' },
+  { at:[8,'rápido'], type:'quiz', q:'¿Qué suena más barato?', opts:[['A','$6.000','Seis mil pesos',[8,'a']],['B','6 × $1.000','Seis cuotas de mil',[8,'b']]], reveal:[8,'la',2], win:1, stamp:'MÁS BARATO 🤔', nego:null, glow:'b' },
+  { at:[8,'aunque'], type:'big', html:`…aunque es<br>${Y}LO MISMO${E} 🤯`, size:170, top:250, slam:true, shake:true, nego:'sorpresa', glow:'y' },
+  { at:[8,'en'], type:'big', tag:'EN TU NEGOCIO', tagColor:'#3DDC84', html:'Ofrece cuotas 💳', size:150, top:280, more:[['"Mitad ahora, mitad al entregar" 🤝',[8,'mitad'],520,76]], nego:'pulgar', glow:'g' },
+  { at:[8,'vendes'], type:'words', items:[[`${G}VENDES MÁS CARO${E}`,[8,'vendes']],['y se siente más liviano 🪶',[8,'cliente']]], size:130, nego:'plata', glow:'g' },
+  { at:[8,'y',3], type:'big', tag:'AHORA SÍ', html:`La ${Y}#1${E} 🔒<br>la que casi nadie ve`, size:150, top:260, flash:true, shake:true, nego:'sorpresa', glow:'r' },
+  // #1 ENVÍO GRATIS SUMANDO
+  PAGE(9,1,'envío',`${Y}Envío gratis… sumando${E} 📦`,[7,6,5,4,3,2],[9,'querías']),
+  { at:[9,'querías'], type:'cart', items:[['🔌','Cargador rápido',5000,[9,'querías']],['📱','Funda',3500,[9,'funda']],['🎧','Auriculares',6000,[9,'auriculares']],['🔗','Cable x2',5500,[9,'cable']]], warn:5000,
+    sides:[[`Envío:<br>${R}$3.000${E} 😒`,[9,'envío',2],[9,'pero']],[`Gratis sumando<br>${Y}$15.000${E} 🔥`,[9,'pero'],[9,'mejor']],['"Mejor agrego<br>algo…" 🤔',[9,'mejor'],[9,'entraste']],[`Entraste por<br>${Y}$5.000${E}…`,[9,'entraste'],[9,'veinte']],[`Saliste con<br>${R}$20.000${E} 😳`,[9,'veinte']]], nego:'sorpresa', glow:'r' },
+  { at:[9,'nadie'], type:'words', items:[['NADIE TE SACÓ LA PLATA',[9,'nadie']],[`LA PUSISTE ${Y}TÚ${E}`,[9,'pusiste']],['feliz 😊 por no pagar $3.000',[9,'feliz']]], size:115, nego:'senala', glow:'y' },
+  { at:[9,'en'], type:'big', tag:'EN TU NEGOCIO', tagColor:'#3DDC84', html:`🛵 Delivery ${G}gratis${E}<br>desde $20.000`, size:130, top:250, more:[['✂️ 2 servicios → el 3.º a mitad de precio',[9,'con',2],580,66]], nego:'pulgar', glow:'g' },
+  { at:[9,'y',4], type:'counter', from:12000, to:20000, fmt:v=>'$'+Math.round(v).toLocaleString('es-AR'), dur:1.4, label:'tu ticket promedio sube solo 📈', nego:'plata', cash:true, glow:'g' },
+  // CIERRE
+  { at:[10,'repasemos'], type:'page', hide:true, shown:[7,6,5,4,3,2,1], rows:ROWS([10,'repasemos']), hints:[[7,'⭐ Las estrellas',[10,'estrellas']],[6,'🏷️ Más vendido',[10,'vendido']],[5,'⏰ Último disponible',[10,'último']],[4,'💸 Precio tachado',[10,'precio']],[3,'🚚 Llega mañana',[10,'llega']],[2,'💳 Cuotas',[10,'cuotas']],[1,'📦 Envío gratis sumando',[10,'envío']]], hintsEnd:[10,'siete'], nego:'senala', glow:'y' },
+  { at:[10,'siete'], type:'big', html:`7 trampas que usa<br>${Y}todos los días${E}`, size:140, top:250, more:[[`…y tú puedes usar ${G}mañana${E} 🏪`,[10,'tú'],580,86]], nego:'senala', glow:'y' },
+  { at:[10,'ahora'], type:'big', tag:'COMENTA 👇', html:`¿En cuál trampa<br>${Y}caíste tú${E}?`, size:150, top:260, flash:true, more:[['Yo: en la #1, seguro 😅',[10,'yo'],600,80]], nego:'sorpresa', glow:'r' },
+  { at:[10,'y',3], type:'big', html:'<span style="background:#FF0033; color:#fff; padding:14px 50px; border-radius:22px; display:inline-block">🔔 SUSCRÍBETE</span>', size:120, top:260, flash:true, more:[['Cómo venden las marcas grandes,<br>para que lo copies en tu negocio 🏪',[10,'acá'],480,66]], nego:'pulgar', glow:'g' },
 ];
