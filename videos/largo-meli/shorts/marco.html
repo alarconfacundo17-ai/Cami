@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Anton;src:url(../../fonts/Anton.woff2)}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;font-family:Inter,sans-serif;overflow:hidden}
+.top{position:absolute;left:50px;right:50px;top:150px;height:330px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.tag{background:#FFE14D;color:#12153B;font-weight:900;font-size:40px;padding:10px 28px;border-radius:16px;margin-bottom:22px}
+.t{color:#fff;font-weight:900;font-size:84px;line-height:1.05;letter-spacing:-2px;text-shadow:0 6px 0 #000}
+.y{color:#FFE14D}.r{color:#FF5A3C}.g{color:#3DDC84}
+.hole{position:absolute;left:0;top:560px;width:1080px;height:729px;outline:6px solid #FFE14D}
+.bot{position:absolute;left:60px;right:60px;top:1350px;text-align:center;color:#fff;font-weight:900;font-size:58px;line-height:1.15}
+.bot span{display:inline-block;background:#FF0033;padding:10px 26px;border-radius:18px;margin-top:18px;font-size:50px}
+</style></head><body><div class="top"><div class="tag" id="tag"></div><div class="t" id="t"></div></div><div class="hole"></div><div class="bot" id="b"></div>
+<script>const d=JSON.parse(decodeURIComponent(location.hash.slice(1)));tag.innerHTML=d.tag;t.innerHTML=d.t;b.innerHTML=d.b;</script></body></html>
