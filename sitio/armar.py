@@ -1,13 +1,12 @@
 # Arma la carpeta "publicar/" lista para subir a Netlify (o cualquier hosting gratis).
 # Uso: python3 sitio/armar.py   (desde la raíz del repo)
-import os, re, shutil
+import os, re, shutil, subprocess, sys
+subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'demos/unificada/armar.py')], check=True)
 R = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(R)
 OUT = os.path.join(R, 'publicar')
 PAGES = {  # destino : origen
-  'index.html': 'demos/negocios-ia/index.html',
-  'guias/index.html': 'marca/guias-palabras.html',
-  'respuestas/index.html': 'demos/respuestas-whatsapp/index.html',
+  'index.html': 'demos/unificada/index.html',
   'ejemplos/barberia/index.html': 'demos/barberia/publicada.html',
   'ejemplos/unas/index.html': 'demos/unas/index.html',
   'ejemplos/burger/index.html': 'demos/burger/index.html',
@@ -38,3 +37,14 @@ for dst, src in PAGES.items():
     p = os.path.join(OUT, dst); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(h)
     print('ok', dst)
+
+# imágenes de la página unificada
+shutil.copytree(os.path.join(ROOT, 'demos/unificada/img'), os.path.join(OUT, 'img'))
+# las direcciones viejas llevan a la página nueva (conservan la palabra: /guias/#color -> /#color)
+REDIR = ('<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><title>Negocios + IA</title>'
+         '<meta http-equiv="refresh" content="0;url=/#{d}"><script>location.replace("/"+(location.hash||"#{d}"))</script></head>'
+         '<body><a href="/#{d}">Ir a las guías</a></body></html>')
+for d, h in [('guias', 'guias'), ('respuestas', 'respuestas')]:
+    os.makedirs(os.path.join(OUT, d), exist_ok=True)
+    open(os.path.join(OUT, d, 'index.html'), 'w', encoding='utf-8').write(REDIR.format(d=h))
+    print('ok', d + '/ (redirige)')
