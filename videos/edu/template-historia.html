@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Formato "historia curiosa": escenas 2D con muñequitos de cabeza redonda. Las escenas de cada video van en data.js (window.SCENE(api)). -->
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1080px; height:1920px; overflow:hidden; font-family:Inter, sans-serif; background:#141A22; }
+  .abs { position:absolute; }
+  #world { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:540px 800px; }
+  .layer { position:absolute; inset:0; opacity:0; }
+  #cap { position:absolute; left:50px; right:50px; top:1470px; text-align:center; font-weight:900; font-size:80px; line-height:1.12; color:#fff; letter-spacing:-1px; -webkit-text-stroke:14px #141A22; paint-order:stroke fill; }
+  #cap .w { display:inline-block; margin:0 .13em; }
+  #cap .act { color:#FFE14D; }
+  #prog { position:absolute; left:0; top:0; height:12px; width:100%; background:rgba(255,255,255,.12); z-index:5; } #prog i { display:block; height:100%; background:#3DDC84; width:0; }
+  #wm { position:absolute; left:50px; top:52px; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:32px; letter-spacing:2px; color:#fff; opacity:.85; display:flex; gap:12px; align-items:center; z-index:5; }
+  .title { position:absolute; left:50px; right:50px; text-align:center; font-weight:900; color:#fff; letter-spacing:-3px; line-height:1.02; -webkit-text-stroke:16px #141A22; paint-order:stroke fill; }
+  .stamp { position:absolute; font-weight:900; font-size:74px; letter-spacing:1px; color:#fff; padding:14px 34px; border-radius:22px; border:8px solid #141A22; box-shadow:0 14px 0 #141A22; white-space:nowrap; }
+  .bubble { position:absolute; background:#fff; color:#141A22; font-weight:800; font-size:50px; line-height:1.15; padding:26px 34px; border-radius:40px; border:7px solid #141A22; box-shadow:0 10px 0 #141A22; }
+  .bubble:after { content:''; position:absolute; bottom:-34px; left:var(--tail,80px); border:20px solid transparent; border-top:24px solid #141A22; }
+</style></head>
+<body>
+<div id="world"></div>
+<div id="cap"></div>
+<div id="prog"><i></i></div>
+<div id="wm"><svg width="54" height="54" viewBox="0 0 300 300"><circle cx="150" cy="150" r="150" fill="#0E1A15"/><path d="M60 200 L125 135 L165 175 L240 100" fill="none" stroke="#3DDC84" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M190 100 H240 V150" fill="none" stroke="#3DDC84" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/></svg>@negociosmasia</div>
+<script src="words.js"></script>
+<script src="amp.js"></script>
+<script>
+const W = window.WORDS;
+const clamp=x=>Math.max(0,Math.min(1,x));
+const eo=(t,a,d=0.35)=>{const x=clamp((t-a)/d); return 1-Math.pow(1-x,3);};
+const back=(t,a,d=0.45)=>{const x=clamp((t-a)/d); const c=1.5; return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const w = i => W[i][1];
+const anim=[]; window.POPS=[]; window.WHOOSH=[]; window.SFX=[]; const PUNCH=[];
+const INK='#141A22';
+function el(html,parent){ const d=document.createElement('div'); d.innerHTML=html.trim(); const e=d.firstElementChild; (parent||document.getElementById('world')).appendChild(e); return e; }
+function svg(parent, inner, x, y, wd, ht, vb){ return el(`<svg class="abs" style="left:${x}px; top:${y}px; overflow:visible" width="${wd}" height="${ht}" viewBox="${vb||`0 0 ${wd} ${ht}`}">${inner}</svg>`, parent); }
+function pop(e,a,sound=true){ const base=e.style.transform||''; anim.push(t=>{ e.style.opacity=clamp((t-a)/0.1); e.style.transform=base+` scale(${Math.max(0,back(t,a))})`; }); if(sound) POPS.push(a); return e; }
+function fadeIn(e,a,d=0.3){ anim.push(t=>{ e.style.opacity=eo(t,a,d); }); return e; }
+function hideAt(e,b){ anim.push(t=>{ if(t>=b) e.style.opacity=0; }); return e; }
+// escena: aparece con un corte rápido (deslizamiento + zoom lento de cámara)
+function scene(a,b,bg){ const L=el(`<div class="layer" style="background:${bg||'transparent'}"></div>`);
+  anim.push(t=>{ const on=(t>=a-0.001 && t<b); const k=a<=0?1:eo(t,a,0.22); L.style.opacity=on?1:0; L.style.transform=on?`translateX(${(1-k)*140}px) scale(${1+0.035*clamp((t-a)/8)})`:''; L.style.transformOrigin='540px 760px'; });
+  if(a>0) WHOOSH.push(a); return L; }
+function title(parent, html, top, a, size=104, b){ const e=el(`<div class="title" style="top:${top}px; font-size:${size}px">${html}</div>`, parent); pop(e,a,a>0); if(b) anim.push(t=>{ if(t>=b) e.style.opacity=Math.max(0,1-(t-b)/0.2); }); return e; }
+function stamp(parent, text, bg, x, y, rot, a, size=74){ const s=el(`<div class="stamp" style="left:${x}px; top:${y}px; background:${bg}; font-size:${size}px"></div>`, parent); s.textContent=text;
+  anim.push(t=>{ const k=clamp((t-a)/0.16); s.style.opacity=k; s.style.transform=`rotate(${rot}deg) scale(${2.2-1.2*k})`; }); POPS.push(a); PUNCH.push(a+0.1); return s; }
+function bubble(parent, html, x, y, a, tail=80, b){ const e=el(`<div class="bubble" style="left:${x}px; top:${y}px; --tail:${tail}px">${html}</div>`, parent); pop(e,a); if(b) hideAt(e,b); return e; }
+// --- muñequito de cabeza redonda ---
+// moods: [[t,'neutral'|'feliz'|'enojado'|'sorpresa'|'calma'|'serio']], opts: shirt, pants, skin, hat ('pintor','gorra','policia','lentes'), size
+function face(m){ const E = m==='enojado'
+   ? `<path d="M-38 -22 L-12 -10 M38 -22 L12 -10" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><circle cx="-22" cy="2" r="9" fill="${INK}"/><circle cx="22" cy="2" r="9" fill="${INK}"/>`
+   : m==='sorpresa' ? `<circle cx="-22" cy="-2" r="15" fill="#fff" stroke="${INK}" stroke-width="6"/><circle cx="22" cy="-2" r="15" fill="#fff" stroke="${INK}" stroke-width="6"/><circle cx="-22" cy="-2" r="6" fill="${INK}"/><circle cx="22" cy="-2" r="6" fill="${INK}"/>`
+   : m==='calma' ? `<path d="M-34 0 Q-22 10 -10 0 M10 0 Q22 10 34 0" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>`
+   : `<circle cx="-22" cy="0" r="9" fill="${INK}"/><circle cx="22" cy="0" r="9" fill="${INK}"/>`;
+  const M = m==='feliz'||m==='calma' ? `<path d="M-24 32 Q0 54 24 32" stroke="${INK}" stroke-width="8" fill="${m==='feliz'?'#fff':'none'}" stroke-linecap="round"/>`
+   : m==='enojado' ? `<rect x="-26" y="30" width="52" height="20" rx="6" fill="#fff" stroke="${INK}" stroke-width="6"/><path d="M-13 30 V50 M0 30 V50 M13 30 V50" stroke="${INK}" stroke-width="4"/>`
+   : m==='sorpresa' ? `<ellipse cx="0" cy="40" rx="14" ry="18" fill="${INK}"/>`
+   : m==='serio' ? `<path d="M-18 38 H18" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>` : `<path d="M-16 36 Q0 44 16 36" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+  return E+M; }
+function hatSvg(h){ if(h==='pintor') return `<path d="M-78 -52 Q0 -128 78 -52 Z" fill="#fff" stroke="${INK}" stroke-width="7"/><rect x="-86" y="-60" width="172" height="18" rx="9" fill="#fff" stroke="${INK}" stroke-width="7"/>`;
+  if(h==='policia') return `<path d="M-70 -58 L-60 -108 L60 -108 L70 -58 Z" fill="#26346B" stroke="${INK}" stroke-width="7"/><rect x="-92" y="-66" width="184" height="20" rx="10" fill="#1A1F3A" stroke="${INK}" stroke-width="7"/><circle cx="0" cy="-86" r="12" fill="#FFD23F" stroke="${INK}" stroke-width="5"/>`;
+  if(h==='lentes') return `<path d="M-74 -40 Q-60 -96 0 -96 Q60 -96 74 -40 Q40 -70 0 -66 Q-40 -70 -74 -40Z" fill="#8a8f98" stroke="${INK}" stroke-width="6"/><circle cx="-24" cy="0" r="22" fill="none" stroke="${INK}" stroke-width="6"/><circle cx="24" cy="0" r="22" fill="none" stroke="${INK}" stroke-width="6"/><path d="M-2 0 H2" stroke="${INK}" stroke-width="6"/>`;
+  if(h==='rapado') return `<path d="M-72 -40 Q-60 -88 0 -90 Q60 -88 72 -40" fill="none" stroke="#3a3a3a" stroke-width="10" stroke-dasharray="3 9"/>`;
+  return ''; }
+function person(parent, x, y, o){ o=Object.assign({shirt:'#E9543F', pants:'#2E3A55', skin:'#FFFFFF', hat:'', size:1, moods:[[0,'neutral']], extra:''}, o);
+  const g=el(`<div class="abs" style="left:${x}px; top:${y}px; width:0; height:0"></div>`, parent);
+  const body=`<g><path d="M-26 150 L-34 260 M26 150 L34 260" stroke="${INK}" stroke-width="16" stroke-linecap="round"/><path d="M-48 268 h28 M20 268 h28" stroke="${INK}" stroke-width="16" stroke-linecap="round"/>
+    <rect x="-58" y="70" width="116" height="100" rx="34" fill="${o.shirt}" stroke="${INK}" stroke-width="8"/><rect x="-46" y="150" width="92" height="26" rx="10" fill="${o.pants}" stroke="${INK}" stroke-width="8"/>
+    <path class="armL" d="M-50 90 L-92 150" stroke="${INK}" stroke-width="14" stroke-linecap="round"/><path class="armR" d="M50 90 L92 150" stroke="${INK}" stroke-width="14" stroke-linecap="round"/></g>`;
+  g.innerHTML=`<svg class="abs" style="left:${-130*o.size}px; top:${-150*o.size}px; overflow:visible" width="${260*o.size}" height="${440*o.size}" viewBox="-130 -150 260 440">${body}${o.extra}
+    <g class="hd"><circle cx="0" cy="0" r="80" fill="${o.skin}" stroke="${INK}" stroke-width="8"/><g class="fc"></g>${hatSvg(o.hat)}</g></svg>`;
+  const fc=g.querySelector('.fc'), hd=g.querySelector('.hd'); let cur=null;
+  anim.push(t=>{ let m=o.moods[0][1]; for(const [a,mm] of o.moods) if(t>=a) m=mm; if(m!==cur){ fc.innerHTML=face(m); cur=m; }
+    const shake = m==='enojado' ? Math.sin(t*60)*4 : 0; hd.setAttribute('transform',`translate(${shake} ${Math.sin(t*3+x)*3}) rotate(${Math.sin(t*2.2+x)*3})`); });
+  return g; }
+// mover un elemento: keys [[t,x,y]]
+function move(e, keys){ anim.push(t=>{ let [_,x,y]=keys[0]; for(let i=0;i<keys.length;i++){ const [a,kx,ky]=keys[i]; if(t>=a){ const n=keys[i+1]; if(n){ const k=eo(t,a,Math.max(0.05,n[0]-a)); x=kx+(n[1]-kx)*k; y=ky+(n[2]-ky)*k; } else { x=kx; y=ky; } } } e.style.left=x+'px'; e.style.top=y+'px'; }); }
+// subtítulos palabra por palabra (grupos de hasta 3)
+function captions(){ const groups=[]; let g=[]; W.forEach((x,i)=>{ g.push(i); if(/[.,:;?!…"]$/.test(x[0]) || g.length>=3){ groups.push(g); g=[]; } }); if(g.length) groups.push(g);
+  const C=document.getElementById('cap');
+  anim.push(t=>{ let cur=null; for(const gr of groups) if(t>=W[gr[0]][1]-0.05) cur=gr; if(!cur){ C.innerHTML=''; return; }
+    let last=cur[0]; for(const j of cur) if(t>=W[j][1]-0.03) last=j;
+    C.innerHTML=cur.map(i=>`<span class="w${i===last?' act':''}" style="opacity:${t>=W[i][1]-0.03?1:0}">${W[i][0].replace(/["“”]/g,'')}</span>`).join(' '); }); }
+// Nego (mascota) que habla con la voz
+const LIPS = { senala:['senala','senala-cerrada'], pulgar:['pulgar-abierta','pulgar-cerrada'], saluda:['saluda','saluda-cerrada'], sorpresa:['sorpresa','sorpresa-cerrada'] };
+const AMP = window.AMP || [];
+function talking(t){ const i=Math.floor(t*30); if(i<0||i>=AMP.length) return false; const v=AMP[i]; return v>0.22 || (v>0.14 && (AMP[i-1]||0)>0.22); }
+function nego(parent,pose,x,y,h,a){ const pair=LIPS[pose]; const src=p=>`../../../marca/mascota/${p}.png`;
+  const e=el(`<div class="abs" style="left:${x}px; top:${y}px; height:${h}px; filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))"><img class="o" src="${src(pair[0])}" style="height:${h}px; display:block"><img class="c" src="${src(pair[1])}" style="height:${h}px; display:block; position:absolute; left:0; top:0"></div>`,parent);
+  const op=e.querySelector('.o'), cl=e.querySelector('.c');
+  anim.push(t=>{ const k=eo(t,a,0.35); e.style.opacity=k; e.style.translate=`0 ${(1-k)*40}px`; const sp=t>=a&&talking(t); cl.style.opacity=sp?0:1; op.style.opacity=sp?1:0; }); return e; }
+window.API = { W, w, el, svg, pop, fadeIn, hideAt, scene, title, stamp, bubble, person, move, nego, anim, eo, back, clamp, INK, PUNCH };
+window.DURATION = W[W.length-1][1] + 2.4;
+anim.push(t=>{ document.querySelector('#prog i').style.width=(100*Math.min(1,t/window.DURATION))+'%';
+  let k=0; for(const p of PUNCH){ const d=t-p; if(d>=0&&d<0.35) k=Math.max(k,Math.exp(-d*9)); }
+  const wd=document.getElementById('world'); wd.style.transform=`scale(${1+0.035*k}) translate(${Math.sin(t*95)*8*k}px, ${Math.cos(t*83)*6*k}px)`; });
+window.render = t => anim.forEach(f=>f(t));
+</script>
+<script src="data.js"></script>
+<script>window.SCENE(window.API); captions(); window.render(0); window.READY = true;</script>
+</body></html>
