@@ -10,6 +10,11 @@ PAGES = {  # destino : origen
   'ejemplos/barberia/index.html': 'demos/barberia/publicada.html',
   'ejemplos/unas/index.html': 'demos/unas/index.html',
   'ejemplos/burger/index.html': 'demos/burger/index.html',
+  'ejemplos/link/index.html': 'demos/productos/link/index.html',
+  'ejemplos/kit-whatsapp/index.html': 'demos/productos/kit-whatsapp/index.html',
+  'ejemplos/disenos/index.html': 'demos/productos/disenos/index.html',
+  'pedido/index.html': 'demos/productos/pedido/index.html',
+  'pedido/gracias/index.html': 'demos/productos/pedido/gracias/index.html',
 }
 LINKS = {
   'https://claude.ai/artifact/VZwUYx4dkVRt7a2EXdXYrW': '/',
@@ -40,6 +45,7 @@ for dst, src in PAGES.items():
 
 # imágenes de la página unificada
 shutil.copytree(os.path.join(ROOT, 'demos/unificada/img'), os.path.join(OUT, 'img'))
+shutil.copytree(os.path.join(ROOT, 'demos/productos/disenos/img'), os.path.join(OUT, 'ejemplos/disenos/img'))
 # las direcciones viejas llevan a la página nueva (conservan la palabra: /guias/#color -> /#color)
 REDIR = ('<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><title>Negocios + IA</title>'
          '<meta http-equiv="refresh" content="0;url=/#{d}"><script>location.replace("/"+(location.hash||"#{d}"))</script></head>'

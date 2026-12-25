@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pedí tu trabajo · Negocios + IA</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--dk:#075E54;--g:#25D366;--gd:#0E8A43;--bub:#DCF8C6;--bg:#EFEAE2;--ink:#0E1A15;--soft:#4D5E55}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:26px max(5vw,18px)}.in{max-width:720px;margin:0 auto}
+.top{background:var(--dk);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 14px)}.top a{color:#fff;text-decoration:none;font-weight:800;display:inline-flex;align-items:center;gap:8px}.top i{width:14px;height:14px;border-radius:50%;background:var(--g)}
+h1{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:clamp(32px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 8px}
+.top p{color:#D5EDE6;margin:0}
+.card{background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:20px;margin-bottom:18px}
+h2{font-size:19px;margin:0 0 12px}
+label{display:block;font-weight:700;margin:14px 0 6px}label small{font-weight:400;color:var(--soft)}
+input,select,textarea{width:100%;font:16px Archivo,sans-serif;color:var(--ink);background:#F7F5F0;border:2px solid var(--ink);border-radius:12px;padding:12px 14px}
+textarea{min-height:110px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid var(--g);outline-offset:1px}
+input[type=file]{background:#fff;padding:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.btn{display:block;width:100%;text-align:center;font:800 18px Archivo,sans-serif;padding:16px;background:var(--g);color:var(--ink);border:3px solid var(--ink);border-radius:30px;box-shadow:4px 4px 0 var(--ink);cursor:pointer;text-decoration:none}
+.note{color:var(--soft);font-size:15px;margin-top:12px}.hp{position:absolute;left:-9999px}
+ol{padding-left:22px}li{margin:6px 0}
+</style></head><body>
+<header class="top band"><div class="in"><a href="/"><i></i>Negocios + IA</a><h1>Pedí tu trabajo</h1><p>Completá lo que puedas. Con esto lo armamos en 2 o 3 días y te escribimos por WhatsApp para arrancar.</p></div></header>
+<main class="band"><div class="in">
+<form name="pedido" method="POST" action="/pedido/gracias/" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
+<input type="hidden" name="form-name" value="pedido"><p class="hp"><label>No completar <input name="bot-field"></label></p>
+<div class="card"><h2>1 · ¿Qué querés?</h2><label for="producto">Producto</label><select id="producto" name="producto" required><option value="web">Página web con WhatsApp · US$120</option><option value="menu">Menú o catálogo online · US$80</option><option value="reels">Pack de 8 reels por mes · US$80/mes</option><option value="kit">Kit WhatsApp listo para pegar · US$30</option><option value="disenos">Pack de diseños · US$40</option><option value="link">Link de biografía · US$25</option><option value="nose">No sé, quiero que me recomienden</option></select></div>
+<div class="card"><h2>2 · Tu negocio</h2>
+<div class="row"><div><label for="negocio">Nombre del negocio</label><input id="negocio" name="negocio" required autocomplete="organization"></div><div><label for="rubro">Rubro <small>(barbería, uñas, comida…)</small></label><input id="rubro" name="rubro" required></div></div>
+<div class="row"><div><label for="ciudad">Ciudad</label><input id="ciudad" name="ciudad"></div><div><label for="direccion">Dirección <small>(si atendés en un local)</small></label><input id="direccion" name="direccion"></div></div>
+<label for="servicios">Servicios o productos con sus precios <small>(uno por línea)</small></label><textarea id="servicios" name="servicios" placeholder="Corte clásico $12.000&#10;Corte + barba $18.000"></textarea>
+<label for="horarios">Horarios</label><input id="horarios" name="horarios" placeholder="Mar a Vie 10 a 20 h, Sáb 10 a 18 h">
+<div class="row"><div><label for="wa_negocio">WhatsApp del negocio</label><input id="wa_negocio" name="wa_negocio" inputmode="tel" placeholder="341 555 0000"></div><div><label for="instagram">Instagram del negocio</label><input id="instagram" name="instagram" placeholder="@tunegocio"></div></div>
+<label for="estilo">Colores o estilo que te gustan <small>(opcional)</small></label><input id="estilo" name="estilo" placeholder="Negro y dorado, elegante">
+</div>
+<div class="card"><h2>3 · Fotos y logo</h2><p class="note" style="margin-top:0">Hasta 3 archivos acá. Si tenés más, mandalas por WhatsApp cuando te escribamos, o pegá un link de Google Drive.</p>
+<label for="logo">Logo</label><input id="logo" name="logo" type="file" accept="image/*">
+<label for="foto1">Foto 1</label><input id="foto1" name="foto1" type="file" accept="image/*">
+<label for="foto2">Foto 2</label><input id="foto2" name="foto2" type="file" accept="image/*">
+<label for="drive">Link de fotos <small>(opcional)</small></label><input id="drive" name="drive" type="url" placeholder="https://drive.google.com/…"></div>
+<div class="card"><h2>4 · ¿Cómo te contactamos?</h2>
+<div class="row"><div><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" required autocomplete="name"></div><div><label for="contacto">Tu WhatsApp</label><input id="contacto" name="contacto" required inputmode="tel" autocomplete="tel" placeholder="341 555 0000"></div></div>
+<label for="comentarios">¿Algo más que quieras contarnos?</label><textarea id="comentarios" name="comentarios"></textarea>
+<button class="btn" type="submit" style="margin-top:18px">Enviar pedido</button>
+<p class="note">No pagás nada todavía. Te escribimos con la propuesta y, si te gusta, pagás el 50% para arrancar y el resto cuando está listo.</p></div>
+</form></div></main>
+<script>{const p=new URLSearchParams(location.search).get('p');const s=document.getElementById('producto');if(p&&[...s.options].some(o=>o.value===p))s.value=p;
+document.querySelector('form').addEventListener('submit',e=>{const big=[...document.querySelectorAll('input[type=file]')].reduce((a,i)=>a+(i.files[0]?i.files[0].size:0),0);if(big>7.5e6){e.preventDefault();alert('Las fotos pesan mucho: mandá menos o más livianas.');}});}</script>
+</body></html>

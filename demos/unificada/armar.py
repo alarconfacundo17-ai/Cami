@@ -26,8 +26,10 @@ def vos(h):
         parts[i] = re.sub(r'(?<![\wáéíóúñÁÉÍÓÚÑ])(' + '|'.join(sorted(map(re.escape, VOS), key=len, reverse=True)) + r')(?![\wáéíóúñ])', lambda m: VOS[m.group(1)], p)
     return ''.join(parts)
 # --- guías
-UP = {'web': ('Web con turnos por WhatsApp', 'desde US$120'), 'wa': ('WhatsApp Business + perfil de Google', 'US$40'), 'reels': ('8 reels por mes', 'US$80/mes')}
-UPK = {'online':'web','cuotas':'web','envio':'web','carrera':'web','perfil':'reels','foto':'reels','navidad':'reels','color':'reels','valor':'reels'}
+UP = {'web': ('Página web con WhatsApp', 'US$120'), 'menu': ('Menú o catálogo online', 'US$80'), 'reels': ('Pack de 8 reels por mes', 'US$80/mes'),
+      'kit': ('Kit WhatsApp listo para pegar', 'US$30'), 'disenos': ('Pack de diseños', 'US$40'), 'link': ('Link de biografía', 'US$25')}
+UPK = {'online':'web','valor':'web','cuotas':'menu','envio':'menu','combo':'menu','precio':'menu','perfil':'link','foto':'disenos','color':'disenos',
+       'navidad':'disenos','resenas':'disenos','carrera':'reels'}
 EMO = {'escalera':'🪜','perfil':'📱','carrera':'🏁','regalo':'🎁','respuestas':'💬','color':'🎨','cuotas':'💳','helado':'🍦','precio':'🏷️','valor':'💎','combo':'🍔',
  'envio':'🛵','resenas':'⭐','foto':'📸','navidad':'🎄','ganancia':'💰','clientes':'🤝','cambios':'🔁','online':'🛒','detalles':'🔍'}
 G = []
@@ -54,15 +56,17 @@ def fixlinks(b):
     assert 'claude.ai' not in b; return b
 arts = ''
 for gid, kw, title, body in G:
-    s, p = UP[UPK.get(gid, 'wa')]
+    s, p = UP[UPK.get(gid, 'kit')]
     arts += (f'<article class="guia" id="g-{gid}" data-k="{kw}" hidden><div class="gtop"><span class="kw">{EMO[gid]} {kw}</span></div><h2>{title}</h2>{fixlinks(body)}'
-             f'<div class="up"><div><b>¿Preferís que te lo armemos?</b><span>{s}</span></div><span class="tag">{p}</span><a class="btn sm" href="{DM}">Lo quiero</a></div></article>\n')
+             f'<div class="up"><div><b>¿Preferís que te lo armemos?</b><span>{s}</span></div><span class="tag">{p}</span><a class="btn sm" href="/pedido/?p={UPK.get(gid, 'kit')}">Lo quiero</a></div></article>\n')
 chips = ''.join(f'<a class="chip" href="#{g}" data-q="{k.lower()}">{EMO[g]} {k}</a>' for g, k, t, _ in sorted(G, key=lambda x: x[1]))
-S = [('Web con turnos por WhatsApp', 'desde US$120', ['Servicios, precios, horarios y ubicación', 'Botón para reservar turno', 'Lista en 5 días'], 1),
-     ('WhatsApp Business + perfil de Google', 'US$40', ['Catálogo con precios', 'Mensajes automáticos de bienvenida y ausencia', 'Tu negocio en Google Maps'], 0),
-     ('Sistema de turnos online', 'desde US$100', ['Tus clientes eligen día y hora solos', 'Vos recibís el aviso', 'Menos mensajes y menos ausencias'], 0),
-     ('Pack de 8 reels por mes', 'US$80/mes', ['Guion, voz y edición', 'Para Instagram y TikTok', 'Pensados para tu rubro'], 0)]
-svcs = ''.join(f'<div class="svc{" best" if t else ""}">{"<span class=stk2>El más pedido</span>" if t else ""}<div class="hd"><h3>{n}</h3><span class="tag">{p}</span></div><ul>{"".join(f"<li>{x}</li>" for x in l)}</ul><a class="btn" href="{DM}">Lo quiero</a></div>' for n, p, l, t in S)
+S = [('web', 'Página web con WhatsApp', 'US$120', ['Servicios, precios, fotos y ubicación', 'Botón para reservar con el mensaje ya escrito', 'Online en 3 días, con tu propio link'], '/ejemplos/barberia/', 1),
+     ('menu', 'Menú o catálogo online', 'US$80', ['Tus productos con foto y precio', 'Carrito que manda el pedido por WhatsApp', 'QR para la mesa o la vidriera'], '/ejemplos/burger/', 0),
+     ('reels', 'Pack de 8 reels por mes', 'US$80/mes', ['Videos animados con voz, como los nuestros', 'Hechos para tu rubro y tus precios', 'Listos para Instagram y TikTok'], 'https://tiktok.com/@negociosmasia', 0),
+     ('kit', 'Kit WhatsApp listo para pegar', 'US$30', ['Bienvenida y ausencia con tus datos', '20 respuestas rápidas con tus precios', 'Guía paso a paso para cargarlo en 5 minutos'], '/ejemplos/kit-whatsapp/', 0),
+     ('disenos', 'Pack de diseños', 'US$40', ['10 historias o posts de promo', 'Cartel con QR para pedir reseñas', 'Lista de precios para imprimir'], '/ejemplos/disenos/', 0),
+     ('link', 'Link de biografía', 'US$25', ['Todos tus links en una sola página', 'WhatsApp, ubicación, precios y reseñas', 'Para tu Instagram y TikTok'], '/ejemplos/link/', 0)]
+svcs = ''.join(f'<div class="svc{" best" if t else ""}">{"<span class=stk2>El más pedido</span>" if t else ""}<div class="hd"><h3>{n}</h3><span class="tag">{p}</span></div><ul>{"".join(f"<li>{x}</li>" for x in l)}</ul><div class="acts"><a class="btn" href="/pedido/?p={i}">Lo quiero</a><a class="ver" href="{e}">Ver ejemplo →</a></div></div>' for i, n, p, l, e, t in S)
 page = open(os.path.join(D, 'plantilla.html'), encoding='utf-8').read()
 page = page.replace('{{SVCS}}', svcs).replace('{{CHIPS}}', chips).replace('{{GUIAS}}', arts).replace('{{DM}}', DM)
 open(os.path.join(D, 'index.html'), 'w', encoding='utf-8').write(page)
