@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Negocios + IA · Webs, turnos y reels para tu negocio</title>
-<meta name="description" content="Webs con turnos por WhatsApp, WhatsApp Business, perfil de Google y reels para negocios de Rosario. Y las guías gratis de cada video.">
+<meta name="description" content="Webs con turnos por WhatsApp, WhatsApp Business, perfil de Google y reels para tu negocio. Y las guías gratis de cada video.">
 <meta property="og:title" content="Negocios + IA">
 <meta property="og:description" content="Webs, turnos y reels para tu negocio. Y las guías gratis de los videos.">
 <meta name="theme-color" content="#075E54">
@@ -26,6 +26,7 @@ p{margin:0 0 10px}
 .top{background:var(--dk);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:12px;margin-top:calc(-1*env(safe-area-inset-top,0px))}
 .top .in{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .top b{font-size:17px}
+.logo{display:flex;align-items:center;gap:8px}.logo i{width:14px;height:14px;border-radius:50%;background:var(--g);box-shadow:0 0 0 3px #ffffff33}
 .top nav{display:flex;gap:16px;align-items:center}
 .top nav a{text-decoration:none;font-weight:700;font-size:15px;opacity:.9}
 .top nav a.cta{background:var(--g);color:var(--ink);opacity:1;padding:6px 14px;border-radius:20px;font-weight:800}
@@ -42,6 +43,7 @@ p{margin:0 0 10px}
 .two a{display:block;text-align:center;text-decoration:none;padding:15px 8px;border-radius:14px;font-weight:800;font-size:17px;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);background:var(--g);color:var(--ink)}
 .two a+a{background:var(--bub)}
 .two a:active,.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+.hero .stats{grid-column:1/-1}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:26px;border-top:2px solid #ffffff33;padding-top:16px}
 .stats div{font-size:14px;color:#D5EDE6;line-height:1.3}
 .stats .num{display:block;font-size:26px;color:#fff;line-height:1.1}
@@ -62,15 +64,16 @@ p{margin:0 0 10px}
 .svc.best .tag{background:var(--g)}
 .svc ul{margin:10px 0 14px;padding-left:20px;color:var(--soft)}
 .svc .btn{margin-top:auto}
+.svc:not(.best) .btn{background:#fff}
 .stk2{position:absolute;top:-16px;left:18px;background:var(--ink);color:#fff;font-weight:800;font-size:13px;padding:4px 10px;transform:rotate(-3deg)}
 .note{color:var(--soft);font-size:15px;margin-top:16px}
 .btn{display:inline-block;text-align:center;text-decoration:none;font-weight:800;font-size:17px;padding:13px 20px;background:var(--g);color:var(--ink);border:3px solid var(--line);border-radius:30px;box-shadow:4px 4px 0 var(--line);cursor:pointer;font-family:inherit}
 .btn.sm{font-size:15px;padding:9px 14px;box-shadow:3px 3px 0 var(--line)}
 .ejs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
-.ej{text-decoration:none;text-align:center;padding:22px 10px}
-.ej .ic{font-size:46px;display:block}
-.ej b{display:block;font-size:17px}
-.ej span{color:var(--gd);font-weight:800;font-size:15px}
+.ej{text-decoration:none;padding:0;overflow:hidden;display:flex;flex-direction:column}
+.ej img{display:block;width:100%;height:auto;aspect-ratio:390/480;object-fit:cover;object-position:top;border-bottom:3px solid var(--line)}
+.ej b{display:block;font-size:17px;padding:12px 14px 0}
+.ej span{color:var(--gd);font-weight:800;font-size:14px;padding:2px 14px 14px}
 .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 .how ol{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 .how li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start}
@@ -129,41 +132,31 @@ details p{color:var(--soft);margin:8px 0 0}
  .top nav a:not(.cta){display:none}
  .hero .in,.how,.fin .in{grid-template-columns:1fr}
  .free,.svcs{grid-template-columns:1fr}
- .ejs{gap:10px}.ej{padding:16px 6px}.ej .ic{font-size:38px}.ej b{font-size:15px}
+ .ejs{grid-template-columns:1fr 1fr;gap:12px}.ejs .ej:last-child{grid-column:1/-1}.ejs .ej:last-child img{aspect-ratio:390/260}.ej b{font-size:16px}
 }
-@media (max-width:380px){.two a{font-size:15px}.stats .num{font-size:22px}}
+@media (max-width:520px){.stats{gap:8px}.stats .num{font-size:21px}.stats div{font-size:13px}}
+@media (max-width:380px){.two a{font-size:15px}}
 </style>
 </head>
 <body>
-<header class="top band" style="padding-block:12px"><div class="in"><b>🟢 Negocios + IA</b><nav><a href="#servicios">Servicios</a><a href="#ejemplos">Ejemplos</a><a href="#guias">Guías</a><a class="cta" href="{{DM}}">Escribinos</a></nav></div></header>
+<header class="top band" style="padding-block:12px"><div class="in"><b class="logo"><i></i>Negocios + IA</b><nav><a href="#servicios">Servicios</a><a href="#ejemplos">Ejemplos</a><a href="#guias">Guías</a><a class="cta" href="{{DM}}">Escribinos</a></nav></div></header>
 
 <section class="hero band" style="padding-top:18px"><div class="in">
   <div>
-    <span class="stk">Rosario 📍</span>
     <h1>Webs, turnos y reels para <span>tu negocio.</span></h1>
-    <p class="sub">Te armamos la web, el WhatsApp Business y los videos para que vendas más. Y cada semana, guías gratis en los videos.</p>
+    <p class="sub">Te armamos la web, el WhatsApp Business y los reels para que vendas más, sin que tengas que saber de tecnología.</p>
   </div>
   <div>
     <div class="nego"><img src="img/nego-senala.png" alt="Nego, la mascota de Negocios + IA" width="110" height="127"><div class="say">¡Hola! Soy <b>Nego</b> 👋 ¿Buscás una guía gratis o que te armemos algo?</div></div>
     <div class="two"><a href="#guias">📚 Guías gratis</a><a href="#servicios">🛠️ Que me lo armen</a></div>
   </div>
 </div>
-<div class="in"><div class="stats"><div><span class="num">30.800</span>vistas en YouTube en 28 días</div><div><span class="num">3</span>webs de ejemplo para probar</div><div><span class="num">US$40</span>para empezar</div></div></div>
+<div class="in"><div class="stats"><div><span class="num">+39.000</span>vistas en YouTube</div><div><span class="num">20</span>guías gratis para copiar</div><div><span class="num">US$40</span>para empezar</div></div></div>
 </section>
 
-<section class="band" id="gratis"><div class="in">
-  <h2>Gratis para tu negocio</h2>
-  <p class="lead">Sin registrarte. Abrís, copiás y usás.</p>
-  <div class="free">
-    <a class="card" href="#respuestas"><span class="ic">💬</span><h3>20 respuestas para WhatsApp</h3><p>Precio, envíos, "lo pienso", "está caro" y más.</p><span class="go">Copiar gratis →</span></a>
-    <a class="card" href="#guias"><span class="ic">📚</span><h3>Las guías de los videos</h3><p>¿Comentaste una palabra? Acá está su guía completa.</p><span class="go">Elegir palabra →</span></a>
-    <a class="card" href="https://youtube.com/playlist?list=PLIUe0dljOltc"><span class="ic">🧠</span><h3>Serie "Tu cerebro cae"</h3><p>Trucos de precio que podés copiar, en 9 partes.</p><span class="go">Ver en YouTube →</span></a>
-  </div>
-</div></section>
-
-<section class="band" id="servicios" style="padding-top:0"><div class="in">
+<section class="band" id="servicios"><div class="in">
   <h2>Te lo dejamos armado</h2>
-  <p class="lead">Pago único, en dólares o su equivalente en pesos al cambio del día. Tocá "Lo quiero" y nos escribís por Instagram.</p>
+  <p class="lead">Precios en dólares o su equivalente en pesos al cambio del día. Tocá "Lo quiero" y nos escribís por Instagram.</p>
   <div class="svcs">{{SVCS}}</div>
   <p class="note">Mantenimiento de la web opcional: <b>US$15 por mes</b> (cambios de precios, fotos y horarios). Pagás 50% al empezar y 50% cuando está listo.</p>
 </div></section>
@@ -171,11 +164,7 @@ details p{color:var(--soft);margin:8px 0 0}
 <section class="band" id="ejemplos" style="padding-top:0"><div class="in">
   <h2>Webs de ejemplo</h2>
   <p class="lead">Entrá como si fueras cliente: pedí un turno o armá un pedido.</p>
-  <div class="ejs">
-    <a class="card ej" href="/ejemplos/barberia/"><span class="ic">💈</span><b>Barbería</b><span>Abrir →</span></a>
-    <a class="card ej" href="/ejemplos/unas/"><span class="ic">💅</span><b>Uñas</b><span>Abrir →</span></a>
-    <a class="card ej" href="/ejemplos/burger/"><span class="ic">🍔</span><b>Burgers</b><span>Abrir →</span></a>
-  </div>
+  <div class="ejs"><a class="card ej" href="/ejemplos/barberia/"><img src="img/ej-barberia.jpg" alt="Web de ejemplo: Barbería" loading="lazy" width="585" height="1050"><b>Barbería</b><span>Ver web →</span></a><a class="card ej" href="/ejemplos/unas/"><img src="img/ej-unas.jpg" alt="Web de ejemplo: Uñas" loading="lazy" width="585" height="1050"><b>Uñas</b><span>Ver web →</span></a><a class="card ej" href="/ejemplos/burger/"><img src="img/ej-burger.jpg" alt="Web de ejemplo: Burgers" loading="lazy" width="585" height="1050"><b>Burgers</b><span>Ver web →</span></a></div>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="in how">
@@ -188,7 +177,17 @@ details p{color:var(--soft);margin:8px 0 0}
     <details><summary>¿Necesito saber de tecnología?</summary><p>No. Nos pasás fotos, precios y horarios, y hacemos todo. Te explicamos cómo usarlo en 10 minutos.</p></details>
     <details><summary>¿Cuánto tarda?</summary><p>Una web de una página está lista en 5 días desde que tenemos tus datos. WhatsApp Business y Google, en 1 o 2 días.</p></details>
     <details><summary>¿Tengo que pagar todos los meses?</summary><p>No. La web y la configuración se pagan una vez. El mantenimiento y los reels son mensuales y opcionales.</p></details>
-    <details><summary>¿Atienden fuera de Rosario?</summary><p>Sí, trabajamos todo a distancia, para cualquier país de habla hispana.</p></details>
+    <details><summary>¿Trabajan con negocios de cualquier lugar?</summary><p>Sí. Todo es online: trabajamos con negocios de cualquier país de habla hispana.</p></details>
+  </div>
+</div></section>
+
+<section class="band" id="gratis" style="padding-top:0"><div class="in">
+  <h2>Gratis para tu negocio</h2>
+  <p class="lead">Lo que enseñamos en los videos, listo para copiar. Sin registrarte.</p>
+  <div class="free">
+    <a class="card" href="#respuestas"><span class="ic">💬</span><h3>20 respuestas para WhatsApp</h3><p>Precio, envíos, "lo pienso", "está caro" y más.</p><span class="go">Copiar gratis →</span></a>
+    <a class="card" href="#guias"><span class="ic">📚</span><h3>Las guías de los videos</h3><p>¿Comentaste una palabra? Acá está su guía completa.</p><span class="go">Elegir palabra →</span></a>
+    <a class="card" href="https://youtube.com/playlist?list=PLIUe0dljOltc"><span class="ic">🧠</span><h3>Serie "Tu cerebro cae"</h3><p>Trucos de precio que podés copiar, en 9 partes.</p><span class="go">Ver en YouTube →</span></a>
   </div>
 </div></section>
 
@@ -196,7 +195,7 @@ details p{color:var(--soft);margin:8px 0 0}
   <div><h2>¿No sabés qué te sirve?</h2><p>Contanos tu rubro y te decimos qué conviene, sin compromiso.</p></div>
   <div><a class="btn" href="{{DM}}" style="display:block">Escribinos por Instagram</a>
   <div class="soc"><a href="https://instagram.com/negociomasia">Instagram</a><a href="https://tiktok.com/@negociosmasia">TikTok</a><a href="https://youtube.com/playlist?list=PLIUe0dljOltc">YouTube</a></div></div>
-</div><p class="in small">Las webs de ejemplo usan datos de muestra.</p></section>
+</div><p class="in small">Instagram: @negociomasia · Las webs de ejemplo usan datos de muestra.</p></section>
 
 <button class="dock" id="dock" type="button">🔑 ¿Venís de un video? <b>Elegí tu palabra ▴</b></button>
 <div class="veil" id="veil" hidden></div>
