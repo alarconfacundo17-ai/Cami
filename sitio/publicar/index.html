@@ -138,23 +138,36 @@ details p{color:var(--soft);margin:8px 0 0}
 }
 @media (max-width:520px){.stats{gap:8px}.stats .num{font-size:21px}.stats div{font-size:13px}}
 @media (max-width:380px){.two a{font-size:15px}}
+/* inicio: chat de Nego */
+.hero h1.t{font-size:clamp(40px,10.5vw,76px);margin:0 0 20px}
+.line{font-size:13px;color:#B9D8CF;margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}.line b{color:#fff}
+.bt5{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.bt5 a{display:flex;justify-content:center;align-items:center;text-decoration:none;padding:14px 8px;border-radius:30px;font-weight:800;font-size:16px;border:3px solid var(--line);box-shadow:4px 4px 0 var(--line);background:var(--g);color:var(--ink);white-space:nowrap}
+.bt5 a+a{background:transparent;color:#fff;border-color:#fff;box-shadow:none}
+.av{position:relative;flex:none;width:52px;height:52px}.av img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 6%;background:var(--bub);border:2px solid #fff;display:block}
+.av i{position:absolute;right:1px;bottom:1px;width:13px;height:13px;border-radius:50%;background:var(--g);border:2px solid var(--dk)}
+.bb{position:relative;background:#fff;color:var(--ink);border-radius:4px 16px 16px 16px;padding:9px 12px 7px;font-size:16px;line-height:1.35;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.bb::before{content:"";position:absolute;left:-8px;top:0;border-top:10px solid #fff;border-left:10px solid transparent}
+.bb .nm{display:block;font-size:13px;font-weight:800;color:var(--gd);margin-bottom:1px}
+.bb .tm{float:right;margin:6px 0 -2px 10px;font-size:11px;color:#667781}.bb .tm b{color:#53BDEB;font-weight:700}
+.bb.gr{background:var(--bub)}.bb.gr::before{border-top-color:var(--bub)}
+.m2{background:#EFEAE2;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px var(--line),5px 5px 0 3px var(--line)}
+.m2 .hd{display:flex;align-items:center;gap:10px;background:#0B4F47;color:#fff;padding:8px 12px}.m2 .hd .av,.m2 .hd .av img{width:38px;height:38px}.m2 .hd .av i{width:11px;height:11px}.m2 .hd b{display:block;font-size:15px;line-height:1.1}.m2 .hd small{font-size:12px;color:#B9D8CF}
+.m2 .bd{padding:12px 14px 14px 22px}.m2 .bb{max-width:290px}
+.hero2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+@media (max-width:760px){.hero2{grid-template-columns:1fr;gap:0}}
 </style>
 </head>
 <body>
 <header class="top band" style="padding-block:12px"><div class="in"><b class="logo"><i></i>Negocios + IA</b><nav><a href="#servicios">Servicios</a><a href="#ejemplos">Ejemplos</a><a href="#guias">Guías</a><a class="cta" href="/pedido/">Pedí tu trabajo</a></nav></div></header>
 
-<section class="hero band" style="padding-top:18px"><div class="in">
+<section class="hero band" style="padding-top:22px;padding-bottom:30px"><div class="in hero2">
+  <h1 class="t">Webs, menús y reels para <span>tu negocio.</span></h1>
   <div>
-    <h1>Webs, menús y reels para <span>tu negocio.</span></h1>
-    <p class="sub">Te armamos todo online y te lo entregamos listo para usar en 2 o 3 días. Sin contraseñas y sin que tengas que saber de tecnología.</p>
+    <div class="m2"><div class="hd"><span class="av"><img src="img/nego-senala.png" alt="Nego, la mascota de Negocios + IA"><i></i></span><div><b>Nego · Negocios + IA</b><small>en línea</small></div></div><div class="bd"><div class="bb">Te lo armamos en <b>3 días</b>, sin pedirte contraseñas 👌<span class="tm">10:24 <b>✓✓</b></span></div></div></div>
+    <div class="bt5"><a href="#servicios">Ver precios</a><a href="#guias">Guías gratis</a></div>
+    <div class="line"><span><b>+39.000</b> vistas</span>·<span><b>20</b> guías gratis</span>·<span>desde <b>US$25</b></span></div>
   </div>
-  <div>
-    <div class="nego"><img src="img/nego-senala.png" alt="Nego, la mascota de Negocios + IA" width="110" height="127"><div class="say">¡Hola! Soy <b>Nego</b> 👋 ¿Buscás una guía gratis o que te armemos algo?</div></div>
-    <div class="two"><a href="#guias">📚 Guías gratis</a><a href="#servicios">🛠️ Que me lo armen</a></div>
-  </div>
-</div>
-<div class="in"><div class="stats"><div><span class="num">+39.000</span>vistas en YouTube</div><div><span class="num">20</span>guías gratis para copiar</div><div><span class="num">US$25</span>para empezar</div></div></div>
-</section>
+</div></section>
 
 <section class="band" id="servicios"><div class="in">
   <h2>Te lo dejamos armado</h2>
