@@ -1,0 +1,130 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Formato "diálogo": Nego y el dueño de un negocio hablan; plano y contraplano con cortes en cada frase.
+     La voz viene de tts-dialogo.py (words.json = [palabra, tiempo, personaje, línea]). Cada video arma sus planos en data.js (window.SCENE(api)). -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1080px; height:1920px; overflow:hidden; font-family:Inter, sans-serif; background:#120E1C; }
+  .abs { position:absolute; }
+  #world { position:absolute; inset:0; transform-origin:540px 900px; }
+  .layer { position:absolute; inset:0; opacity:0; overflow:hidden; }
+  .cam { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:540px 960px; }
+  #cap { position:absolute; left:60px; right:60px; top:250px; text-align:center; font-weight:900; font-size:84px; line-height:1.08; color:#fff; letter-spacing:-1.5px;
+         -webkit-text-stroke:16px #14101E; paint-order:stroke fill; text-shadow:0 10px 24px rgba(0,0,0,.5); z-index:6; }
+  #cap b { color:#3DDC84; }
+  #wm { position:absolute; left:50px; top:58px; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:30px; letter-spacing:2px; color:#fff; opacity:.8; z-index:7; text-shadow:0 2px 8px #0008; }
+  #flash { position:absolute; inset:0; background:#fff; opacity:0; z-index:8; pointer-events:none; }
+  .card { position:absolute; background:#fff; color:#14121C; border-radius:34px; box-shadow:0 24px 50px rgba(0,0,0,.45); font-weight:800; }
+  .num { position:absolute; left:0; right:0; text-align:center; font-weight:900; color:#3DDC84; letter-spacing:-6px; text-shadow:0 10px 0 #0B3B22, 0 30px 60px rgba(0,0,0,.5); }
+  .lbl { position:absolute; left:0; right:0; text-align:center; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:40px; letter-spacing:6px; color:#fff; text-shadow:0 4px 12px #000a; }
+</style></head>
+<body>
+<div id="world"></div>
+<div id="cap"></div>
+<div id="flash"></div>
+<div id="wm">@negociosmasia</div>
+<script src="words.js"></script>
+<script src="amp.js"></script>
+<script>
+const W = window.WORDS, AMP = window.AMP || [];
+const clamp=x=>Math.max(0,Math.min(1,x));
+const eo=(t,a,d=0.35)=>{const x=clamp((t-a)/d); return 1-Math.pow(1-x,3);};
+const back=(t,a,d=0.45)=>{const x=clamp((t-a)/d); const c=1.6; return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);};
+const anim=[]; window.POPS=[]; window.WHOOSH=[]; window.SFX=[]; const PUNCH=[], FLASH=[];
+const INK='#1A1424';
+// líneas del diálogo: inicio, fin y personaje
+const L=[]; W.forEach(([w,t,who,i])=>{ if(!L[i]) L[i]={a:t,who,words:[]}; L[i].words.push([w,t]); });
+L.forEach((l,i)=>{ l.b = i+1<L.length ? L[i+1].a : W[W.length-1][1]+1.6; });
+const END = L[L.length-1].b + 0.8;
+function el(html,parent){ const d=document.createElement('div'); d.innerHTML=html.trim(); const e=d.firstElementChild; (parent||document.getElementById('world')).appendChild(e); return e; }
+function pop(e,a,sound=true,b){ const base=e.style.transform||''; anim.push(t=>{ const vis = t>=a && (!b || t<b); e.style.opacity=vis?clamp((t-a)/0.08):0; e.style.transform=base+` scale(${Math.max(0,back(t,a))})`; }); if(sound) POPS.push(a); return e; }
+function talking(t,who){ const i=Math.floor(t*30); if(i<0||i>=AMP.length) return false; const l=L.find(l=>t>=l.a&&t<l.b); if(!l||l.who!==who) return false;
+  const v=AMP[i]; return v>0.2 || (v>0.12 && (AMP[i-1]||0)>0.2); }
+// --- fondo: la barbería (de día o de noche) ---
+function shop(night){ const wall=night?'#1F2A44':'#2E7D74', wall2=night?'#18213A':'#27695F', floor=night?'#2A2230':'#4A3A35', light=night?'#FFE7A8':'#FFF6DC';
+  let tiles=''; for(let y=0;y<1100;y+=60) for(let x=-((y/60)%2)*50;x<1080;x+=100) tiles+=`<rect x="${x+3}" y="${y+3}" width="94" height="54" rx="6" fill="${wall2}"/>`;
+  return `<svg class="abs" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>
+   <radialGradient id="gl${night?1:0}" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="${light}" stop-opacity="${night?.25:.35}"/><stop offset="1" stop-color="${light}" stop-opacity="0"/></radialGradient>
+   <linearGradient id="fl${night?1:0}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${floor}"/><stop offset="1" stop-color="#120E1C"/></linearGradient></defs>
+   <rect width="1080" height="1300" fill="${wall}"/>${tiles}
+   <rect x="120" y="260" width="840" height="560" rx="40" fill="${night?'#2B3A5E':'#9FD8D2'}" stroke="#C9A25B" stroke-width="22"/>
+   <path d="M150 300 L420 300 L250 780 L150 780Z" fill="#fff" opacity=".12"/>
+   ${[...Array(7)].map((_,i)=>`<circle cx="${190+i*117}" cy="240" r="16" fill="${light}"/><circle cx="${190+i*117}" cy="240" r="36" fill="${light}" opacity=".25"/>`).join('')}
+   ${night?'<circle cx="760" cy="420" r="70" fill="#F3EFD8"/><circle cx="790" cy="400" r="62" fill="#2B3A5E"/>':''}
+   <g transform="translate(980 520)"><rect x="-26" y="0" width="52" height="300" rx="26" fill="#fff"/><path d="M-26 40 L26 0 M-26 110 L26 70 M-26 180 L26 140 M-26 250 L26 210" stroke="#E23B3B" stroke-width="18"/><path d="M-26 75 L26 35 M-26 145 L26 105 M-26 215 L26 175" stroke="#2D5BD8" stroke-width="18"/></g>
+   <rect y="1240" width="1080" height="680" fill="url(#fl${night?1:0})"/>
+   <rect x="0" y="1230" width="1080" height="70" fill="#C9A25B"/><rect x="0" y="1290" width="1080" height="20" fill="#000" opacity=".25"/>
+   <rect width="1080" height="1920" fill="url(#gl${night?1:0})"/></svg>`; }
+// --- el dueño (barbero): moods preocupado | sorpresa | curioso | feliz | serio ---
+function faceD(m,open){ const brow = { preocupado:`<path d="M-70 -62 Q-40 -82 -14 -60 M70 -62 Q40 -82 14 -60" />`, sorpresa:`<path d="M-72 -92 Q-42 -116 -12 -94 M72 -92 Q42 -116 12 -94"/>`,
+     curioso:`<path d="M-72 -70 Q-42 -76 -12 -70 M72 -96 Q42 -110 12 -88"/>`, feliz:`<path d="M-70 -78 Q-42 -94 -14 -78 M70 -78 Q42 -94 14 -78"/>`, serio:`<path d="M-70 -66 L-14 -60 M70 -66 L14 -60"/>` }[m];
+  const big = m==='sorpresa';
+  const eyes = m==='feliz' ? `<path d="M-60 -30 Q-40 -50 -20 -30 M20 -30 Q40 -50 60 -30" stroke="${INK}" stroke-width="10" fill="none" stroke-linecap="round"/>`
+    : `<ellipse cx="-40" cy="-30" rx="${big?24:20}" ry="${big?28:23}" fill="#fff" stroke="${INK}" stroke-width="6"/><ellipse cx="40" cy="-30" rx="${big?24:20}" ry="${big?28:23}" fill="#fff" stroke="${INK}" stroke-width="6"/>
+       <circle cx="${m==='curioso'?-34:-38}" cy="-27" r="${big?9:11}" fill="${INK}"/><circle cx="${m==='curioso'?46:42}" cy="-27" r="${big?9:11}" fill="${INK}"/><circle cx="-34" cy="-34" r="4" fill="#fff"/><circle cx="46" cy="-34" r="4" fill="#fff"/>`;
+  const mouth = open ? `<ellipse cx="0" cy="${big?70:62}" rx="${big?30:26}" ry="${big?34:20}" fill="#5A1E2A" stroke="${INK}" stroke-width="7"/><ellipse cx="0" cy="${big?86:72}" rx="14" ry="7" fill="#E8708A"/>`
+    : m==='feliz' ? `<path d="M-34 56 Q0 86 34 56" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>`
+    : m==='preocupado' ? `<path d="M-26 66 Q0 52 26 66" stroke="${INK}" stroke-width="9" fill="none" stroke-linecap="round"/>`
+    : `<path d="M-22 62 L22 62" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`;
+  return `<g stroke="${INK}" stroke-width="12" stroke-linecap="round" fill="none">${brow}</g>${eyes}${mouth}
+   <path d="M-62 34 Q-30 12 0 26 Q30 12 62 34 Q40 50 0 40 Q-40 50 -62 34Z" fill="#2A1A14" stroke="${INK}" stroke-width="5"/>
+   ${m==='sorpresa'||m==='preocupado'?`<path d="M100 -70 q10 22 0 32 q-10 -10 0 -32Z" fill="#8FD3FF" stroke="${INK}" stroke-width="4"/>`:''}`; }
+function duenio(parent,x,y,s,moods,phone=true){ const g=el(`<div class="abs" style="left:${x}px; top:${y}px; width:0; height:0"></div>`,parent);
+  g.innerHTML=`<svg class="abs" style="left:${-300*s}px; top:${-330*s}px; overflow:visible; filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))" width="${600*s}" height="${1000*s}" viewBox="-300 -330 600 1000">
+   <g class="bd"><path d="M-230 640 Q-240 300 -150 230 Q0 170 150 230 Q240 300 230 640Z" fill="#26222E" stroke="${INK}" stroke-width="10"/>
+   <path d="M-120 250 L120 250 L140 640 L-140 640Z" fill="#7A4A2C" stroke="${INK}" stroke-width="10"/><path d="M-120 250 Q-130 180 -60 170 M120 250 Q130 180 60 170" stroke="#5A341F" stroke-width="16" fill="none"/>
+   <rect x="-60" y="330" width="120" height="70" rx="14" fill="#5A341F" stroke="${INK}" stroke-width="7"/><path d="M-30 345 l-14 40 M0 345 v40 M30 345 l14 40" stroke="#C9A25B" stroke-width="7"/>
+   ${phone?`<g class="ph"><path d="M-200 420 Q-150 330 -60 330" stroke="#C98B5E" stroke-width="70" stroke-linecap="round" fill="none"/><path d="M-200 420 Q-150 330 -60 330" stroke="${INK}" stroke-width="84" stroke-linecap="round" fill="none" opacity="0"/>
+     <rect x="-110" y="200" width="120" height="210" rx="20" fill="#111" stroke="${INK}" stroke-width="8" transform="rotate(-12)"/><rect x="-98" y="214" width="96" height="176" rx="12" fill="#25D366" transform="rotate(-12)"/>
+     <circle cx="-58" cy="335" r="40" fill="#C98B5E" stroke="${INK}" stroke-width="8"/></g>`:''}</g>
+   <g class="hd"><rect x="-50" y="90" width="100" height="90" fill="#B97C50" stroke="${INK}" stroke-width="9"/>
+   <ellipse cx="-138" cy="0" rx="26" ry="38" fill="#C98B5E" stroke="${INK}" stroke-width="9"/><ellipse cx="138" cy="0" rx="26" ry="38" fill="#C98B5E" stroke="${INK}" stroke-width="9"/>
+   <path d="M-140 -10 Q-150 -170 0 -175 Q150 -170 140 -10 Q140 140 0 150 Q-140 140 -140 -10Z" fill="#C98B5E" stroke="${INK}" stroke-width="10"/>
+   <path d="M-110 60 Q-120 140 0 148 Q120 140 110 60 Q80 110 0 112 Q-80 110 -110 60Z" fill="#3A2A22" opacity=".35"/>
+   <path d="M-146 -40 Q-170 -190 -40 -230 Q60 -270 150 -190 Q190 -120 146 -40 Q130 -120 60 -140 Q-40 -110 -120 -130 Q-140 -90 -146 -40Z" fill="#1E1614" stroke="${INK}" stroke-width="10"/>
+   <path d="M-60 -200 Q20 -240 110 -180" stroke="#4A3A36" stroke-width="10" fill="none" stroke-linecap="round"/>
+   <g class="fc"></g><ellipse cx="-86" cy="30" rx="24" ry="12" fill="#E5735A" opacity=".35"/><ellipse cx="86" cy="30" rx="24" ry="12" fill="#E5735A" opacity=".35"/>
+   <path d="M-10 -10 Q-22 26 0 30" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/></g></svg>`;
+  const fc=g.querySelector('.fc'), hd=g.querySelector('.hd'); let cur='';
+  anim.push(t=>{ let m=moods[0][1]; for(const [a,mm] of moods) if(t>=a) m=mm; const op=talking(t,'D'); const k=m+op; if(k!==cur){ fc.innerHTML=faceD(m,op); cur=k; }
+    const sh = m==='sorpresa' ? Math.sin(t*50)*3 : 0; hd.setAttribute('transform',`translate(${sh} ${Math.sin(t*3.1)*4+(op?-3:0)}) rotate(${Math.sin(t*1.7)*3 + (m==='curioso'?-6:0)})`); });
+  return g; }
+// --- Nego (PNG con boca abierta/cerrada) ---
+const LIPS = { senala:['senala','senala-cerrada'], pulgar:['pulgar-abierta','pulgar-cerrada'], saluda:['saluda','saluda-cerrada'], sorpresa:['sorpresa','sorpresa-cerrada'] };
+function nego(parent,pose,x,y,h,flip=false){ const pair=LIPS[pose]; const src=p=>`../../../marca/mascota/${p}.png`;
+  const e=el(`<div class="abs" style="left:${x}px; top:${y}px; height:${h}px; transform-origin:50% 100%; filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))"><div style="transform:${flip?'scaleX(-1)':'none'}; position:relative"><img class="o" src="${src(pair[0])}" style="height:${h}px; display:block"><img class="c" src="${src(pair[1])}" style="height:${h}px; display:block; position:absolute; left:0; top:0"></div></div>`,parent);
+  const op=e.querySelector('.o'), cl=e.querySelector('.c');
+  anim.push(t=>{ const sp=talking(t,'N'); cl.style.opacity=sp?0:1; op.style.opacity=sp?1:0; e.style.transform=`rotate(${Math.sin(t*2.3)*1.6}deg) translateY(${Math.sin(t*3.4)*5 + (sp?-4:0)}px)`; }); return e; }
+// --- plano: capa con fondo encuadrado (zoom/desplazamiento), entra con corte y empuje de cámara ---
+function shot(a,b,o={}){ o=Object.assign({zoom:1,x:0,y:0,night:false,push:0.06,tilt:0},o);
+  const Ly=el(`<div class="layer"></div>`); const cam=el(`<div class="cam"></div>`,Ly); cam.innerHTML=shop(o.night);
+  const vign=el(`<div class="abs" style="inset:0; background:radial-gradient(ellipse at 50% 55%, transparent 45%, rgba(0,0,0,.55))"></div>`,Ly);
+  anim.push(t=>{ const on=t>=a-0.001&&t<b; Ly.style.opacity=on?1:0; if(!on) return; const k=clamp((t-a)/Math.max(.5,b-a));
+    const kin = a<=0?1:eo(t,a,0.18);
+    cam.style.transform=`translate(${o.x}px,${o.y}px) scale(${o.zoom*(1+o.push*k)*(1.06-0.06*kin)}) rotate(${o.tilt}deg)`; });
+  if(a>0){ WHOOSH.push(a); } return {L:Ly, cam}; }
+function punch(a){ PUNCH.push(a); }
+function flash(a){ FLASH.push(a); }
+// número que sube
+function counter(parent,from,to,a,d,top,size,label,b){ const n=el(`<div class="num" style="top:${top}px; font-size:${size}px"></div>`,parent); const lb=label?el(`<div class="lbl" style="top:${top+size*1.02}px">${label}</div>`,parent):null;
+  let last=-1; anim.push(t=>{ const vis=t>=a&&(!b||t<b); n.style.opacity=vis?1:0; if(lb) lb.style.opacity=vis?eo(t,a+0.1,.2):0; const v=Math.round(from+(to-from)*eo(t,a,d)); n.textContent=v; n.style.transform=`scale(${back(t,a,.4)})`;
+    if(vis && v!==last){ last=v; } });
+  for(let k=0;k<12;k++) window.SFX.push([a+d*k/12*0.8,'tick']); return n; }
+function card(parent,html,x,y,w,a,rot=0,b,extra=''){ const c=el(`<div class="card" style="left:${x}px; top:${y}px; width:${w}px; transform:rotate(${rot}deg); ${extra}">${html}</div>`,parent); return pop(c,a,true,b); }
+// subtítulos por frase (cortes en puntuación o cada 4 palabras)
+function captions(){ const chunks=[]; L.forEach(l=>{ let c=[]; l.words.forEach((w,j)=>{ c.push(w); if(/[.,:;?!…]$/.test(w[0])||c.length>=4){ chunks.push(c); c=[]; } }); if(c.length) chunks.push(c); });
+  const C=document.getElementById('cap'); let curI=-1;
+  anim.push(t=>{ let i=-1; chunks.forEach((c,k)=>{ if(t>=c[0][1]-0.06) i=k; }); if(i<0||t>END-0.9){ C.innerHTML=''; curI=-1; return; }
+    if(i!==curI){ curI=i; C.innerHTML=chunks[i].map(w=>{ const s=w[0].replace(/[…]/g,'…'); return /^(KIT|cuarenta|siete|seis|gratis,?|nada\.?)$/i.test(s.replace(/[¿?¡!.,]/g,''))?`<b>${s}</b>`:s; }).join(' '); }
+    C.style.transform=`scale(${back(t,chunks[i][0][1]-0.06,.28)})`; }); }
+window.API = { L, el, pop, shot, duenio, nego, counter, card, punch, flash, anim, eo, back, clamp, INK, END };
+window.DURATION = END;
+anim.push(t=>{ let k=0; for(const p of PUNCH){ const d=t-p; if(d>=0&&d<0.4) k=Math.max(k,Math.exp(-d*8)); }
+  document.getElementById('world').style.transform=`scale(${1+0.05*k}) translate(${Math.sin(t*95)*10*k}px, ${Math.cos(t*83)*8*k}px)`;
+  let f=0; for(const p of FLASH){ const d=t-p; if(d>=0&&d<0.25) f=Math.max(f,0.7*(1-d/0.25)); } document.getElementById('flash').style.opacity=f; });
+window.render = t => anim.forEach(f=>f(t));
+</script>
+<script src="data.js"></script>
+<script>window.SCENE(window.API); captions(); window.render(0); window.READY = true;</script>
+</body></html>
