@@ -2,8 +2,8 @@
 Uso: ELEVEN_KEY_FILE=<clave> python3 tts-dialogo.py <carpeta>   (lee <carpeta>/dialogo.txt: "D: texto" o "N: texto")
 Escribe voz.mp3 (todas las líneas pegadas) y words.json: [palabra, tiempo, personaje, número de línea]."""
 import base64, json, os, sys, subprocess, urllib.request
-VOCES = {"N": "vgekQLm3GYiKMHUnPVvY",   # Agus (argentino, joven, rápido): Nego
-         "D": "5da4nOCHLuswM3TyAUSo"}   # Diego (argentino, adulto): el dueño
+VOCES = {"N": "QK4xDwo9ESPHA4JNUpX3",   # Tomás (rioplatense, joven): Nego
+         "D": "D09EpJbk4um1HKSpeTSc"}   # Agustín (porteño, enérgico): el dueño
 GAP = float(os.environ.get("GAP", "0.12"))
 d = os.path.abspath(sys.argv[1]); key = open(os.environ["ELEVEN_KEY_FILE"]).read().strip()
 lines = [l.split(":", 1) for l in open(os.path.join(d, "dialogo.txt"), encoding="utf-8").read().splitlines() if l.strip() and not l.startswith("#")]
