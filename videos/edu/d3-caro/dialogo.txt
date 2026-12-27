@@ -1,0 +1,10 @@
+D: Me dijo "está caro". ¿Le hago descuento?
+N: ¡No! Si bajás el precio, le confirmás que estaba caro.
+D: ¿Y entonces qué le digo?
+N: "¿Caro comparado con qué?"
+D: ¿Así nomás?
+N: Así. Te dice con quién te compara, y ahí le mostrás la diferencia.
+D: ¿Y si es por plata?
+N: Le ofrecés algo más chico. No más barato.
+D: Pasame esas respuestas.
+N: Comentá CARO y te las mando, listas para pegar.
