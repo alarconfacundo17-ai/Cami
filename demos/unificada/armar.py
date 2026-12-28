@@ -29,9 +29,9 @@ def vos(h):
 UP = {'web': ('Página web con WhatsApp', 'US$120'), 'menu': ('Menú o catálogo online', 'US$80'), 'reels': ('Pack de 8 reels por mes', 'US$80/mes'),
       'kit': ('Kit WhatsApp listo para pegar', 'US$30'), 'disenos': ('Pack de diseños', 'US$40'), 'link': ('Link de biografía', 'US$25')}
 UPK = {'online':'web','valor':'web','cuotas':'menu','envio':'menu','combo':'menu','precio':'menu','perfil':'link','foto':'disenos','color':'disenos',
-       'navidad':'disenos','resenas':'disenos','carrera':'reels'}
+       'navidad':'disenos','resenas':'disenos','carrera':'reels','google':'disenos'}
 EMO = {'escalera':'🪜','perfil':'📱','carrera':'🏁','regalo':'🎁','respuestas':'💬','color':'🎨','cuotas':'💳','helado':'🍦','precio':'🏷️','valor':'💎','combo':'🍔',
- 'envio':'🛵','resenas':'⭐','foto':'📸','navidad':'🎄','ganancia':'💰','clientes':'🤝','cambios':'🔁','online':'🛒','detalles':'🔍'}
+ 'envio':'🛵','resenas':'⭐','foto':'📸','navidad':'🎄','ganancia':'💰','clientes':'🤝','cambios':'🔁','online':'🛒','detalles':'🔍','vuelve':'🔁','google':'⭐','pienso':'🤔','caro':'💸','visto':'👀','kit':'📲'}
 G = []
 for m in re.finditer(r'<section id="([a-z]+)" class="band"><div class="wrap">\s*<span class="kw">([^<]+)</span>\s*<h2>(.*?)</h2>(.*?)</div></section>', src, re.S):
     gid, kw, title, body = m.groups()
@@ -50,6 +50,46 @@ for i, (ic, t, items) in enumerate(grp, 1):
     rb += '</div></div>'
 rb += '</div>\n<p class="tip">Pedí siempre una seña chica: el cliente que pagó algo vuelve.</p>'
 G = [(g, k, ('Las 20 respuestas para WhatsApp' if g == 'respuestas' else t), (rb if g == 'respuestas' else b)) for g, k, t, b in G]
+
+# --- guías de los videos de diálogo (Nego y el dueño). Las más nuevas primero en la sección "Lo de los videos".
+def st(n, h, inner): return f'<div class="step"><div class="n">{n}</div><div><h3>{h}</h3>{inner}</div></div>'
+def mg(t, b='Copiar'): return f'<div class="msg">{html.escape(t)}</div><button class="copy">{b}</button>'
+WA = '<p class="path">WhatsApp Business → Herramientas para la empresa → '
+NEW = [
+ ('vuelve', 'VUELVE', 'Que tus clientes vuelvan', '<p class="lead">El cliente que vino una vez y no volvió no está enojado: se olvidó. Un solo mensaje, con fecha, lo trae de vuelta.</p><div class="steps">'
+   + st(1, 'El mensaje, a los 20 días', mg('¡Hola [nombre]! ¿Ya toca el [servicio]? ✂️ Tengo lugar el [día] a las [hora] o el [día] a las [hora]. ¿Te lo reservo?'))
+   + st(2, 'Si no contesta, uno más (y listo)', mg('¡Hola! Te escribo por última vez para no molestar 😊 Si querés turno esta semana, avisame y te lo guardo.'))
+   + st(3, 'Etiquetas para acordarte', WA + 'Etiquetas → ➕ nueva: "Enero", "Febrero"…</p><p>Cuando alguien viene, ponele la etiqueta del mes. A los 20 días, abrí esa etiqueta y escribile a todos.</p>')
+   + '</div><p class="tip">Uno solo y con fecha. Las promos todos los días son las que cansan.</p>'),
+ ('google', 'GOOGLE', 'Más reseñas en Google', '<p class="lead">La mayoría deja la reseña si se la pedís en el momento justo: cuando te dice "¡quedó bárbaro!".</p><div class="steps">'
+   + st(1, 'Sacá tu link de reseñas', '<p>Buscá tu negocio en Google (con tu cuenta) → <b>Pedir reseñas</b> → Copiar link. Lo hacés una sola vez.</p><p>¿Todavía no tenés perfil? Crealo gratis en google.com/business.</p>')
+   + st(2, 'El mensaje', mg('¡Gracias [nombre]! 🙌 ¿Me dejás una reseña? Son 30 segundos y me ayuda un montón: [link]'))
+   + st(3, 'Guardalo como respuesta rápida', WA + 'Respuestas rápidas → ➕ → atajo /resena.</p>')
+   + '</div><p class="tip">Respondé cada reseña con su nombre: los que miran tu perfil lo ven.</p>'),
+ ('pienso', 'PIENSO', 'Cuando te dicen "lo pienso"', '<p class="lead">"Lo pienso" casi siempre es una duda que no te dijeron. Preguntala y dejá una fecha.</p><div class="steps">'
+   + st(1, 'La pregunta', mg('¡Dale! ¿Qué te hace dudar: el precio o el horario? Así te ayudo.'))
+   + st(2, 'Si es el precio', mg('Tengo una opción más simple: [servicio chico] por $[precio]. ¿Te sirve?'))
+   + st(3, 'Si es el horario', mg('Tengo lugar el [día] a las [hora] o el [día] a las [hora]. ¿Cuál te queda mejor?'))
+   + st(4, 'Si igual lo quiere pensar', mg('¡Perfecto! Te escribo el [día] para ver qué decidiste 👌') + '<p>Y ese día le escribís. Anotalo.</p>')
+   + '</div>'),
+ ('caro', 'CARO', 'Cuando te dicen "está caro"', '<p class="lead">Si bajás el precio, le confirmás que estaba caro. Mejor preguntá y mostrá la diferencia.</p><div class="steps">'
+   + st(1, 'La pregunta', mg('¿Caro comparado con qué? Así te explico la diferencia.'))
+   + st(2, 'Si te compara con otro', mg('Entiendo. Acá incluye [beneficio 1] y [beneficio 2], por eso el precio es ese.'))
+   + st(3, 'Si es por plata', mg('Si preferís, tengo una opción más simple: [servicio chico] por $[precio]. ¿Te sirve?'))
+   + '</div><p class="tip">Algo más chico, no más barato: así cuidás tu precio.</p>'),
+ ('visto', 'VISTO', 'Que no te claven el visto', '<p class="lead">El precio solo, sin nada más, es el mensaje que más visto recibe. Sumale qué incluye y una pregunta.</p><div class="steps">'
+   + st(1, 'Cuando pasás el precio', mg('Sale $[precio] e incluye [beneficio 1] y [beneficio 2]. ¿Te reservo el [día] o el [día]?'))
+   + st(2, 'A las 24 horas, si no contestó', mg('¡Hola! ¿Pudiste verlo? Me queda un lugar para esta semana 😊'))
+   + st(3, 'Si sigue sin responder', mg('Te dejo el lugar libre entonces. Cuando quieras, escribime y lo vemos 🙌'))
+   + '</div><p class="tip">Terminá con una pregunta de dos opciones: es más fácil contestar que no contestar.</p>'),
+ ('kit', 'KIT', 'Tu WhatsApp responde mientras dormís', '<p class="lead">Tres mensajes automáticos de WhatsApp Business, gratis. Cambiá lo que está entre corchetes por tus datos.</p><div class="steps">'
+   + st(1, 'Bienvenida', WA + 'Mensaje de bienvenida.</p>' + mg('¡Hola! Gracias por escribir a [negocio] 😊 Contanos qué necesitás y te respondemos enseguida. Precios y horarios: [link]'))
+   + st(2, 'Ausencia', WA + 'Mensaje de ausencia → Fuera del horario comercial.</p>' + mg('¡Hola! Ahora estamos cerrados, pero mañana a primera hora te respondemos. Si querés turno, dejanos día y horario 🙌'))
+   + st(3, 'Respuestas rápidas', WA + 'Respuestas rápidas → ➕</p><p class="when">/precio</p>' + mg('Sale $[precio] e incluye [beneficio]. ¿Te reservo para esta semana?') + '<p class="when">/turno</p>' + mg('Tengo lugar el [día] a las [hora] o el [día] a las [hora]. ¿Cuál te queda mejor?'))
+   + '</div><p class="tip">¿Querés 20 respuestas más? Están en "Las 20 respuestas para WhatsApp".</p>'),
+]
+for gid, kw, title, body in NEW: G.append((gid, kw, title, body))
+VIDS = [g for g, *_ in NEW]
 def fixlinks(b):
     b = re.sub(r'https://claude\.ai/artifact/AZEuKuFV6dqxoixgATYEbY', '#respuestas', b)
     b = re.sub(r'https://claude\.ai/artifact/VZwUYx4dkVRt7a2EXdXYrW', '#servicios', b)
@@ -68,6 +108,8 @@ S = [('web', 'Página web con WhatsApp', 'US$120', ['Servicios, precios, fotos y
      ('link', 'Link de biografía', 'US$25', ['Todos tus links en una sola página', 'WhatsApp, ubicación, precios y reseñas', 'Para tu Instagram y TikTok'], '/ejemplos/link/', 0)]
 svcs = ''.join(f'<div class="svc{" best" if t else ""}">{"<span class=stk2>El más pedido</span>" if t else ""}<div class="hd"><h3>{n}</h3><span class="tag">{p}</span></div><ul>{"".join(f"<li>{x}</li>" for x in l)}</ul><div class="acts"><a class="btn" href="/pedido/?p={i}">Lo quiero</a><a class="ver" href="{e}">Ver ejemplo →</a></div></div>' for i, n, p, l, e, t in S)
 page = open(os.path.join(D, 'plantilla.html'), encoding='utf-8').read()
+vids = ''.join(f'<a class="card" href="#{g}"><span class="ic">{EMO[g]}</span><h3>{t}</h3><span class="go">Ver y copiar →</span></a>' for g, k, t, _ in G if g in VIDS)
+page = page.replace('{{VIDS}}', vids).replace('{{NG}}', str(len(G)))
 page = page.replace('{{SVCS}}', svcs).replace('{{CHIPS}}', chips).replace('{{GUIAS}}', arts).replace('{{DM}}', DM)
 open(os.path.join(D, 'index.html'), 'w', encoding='utf-8').write(page)
 left = [w for _, _, t, b in G for w in re.findall(r'\b(puedes|tienes|quieres|Elige|Usa|Pide|Escribe)\b', re.sub('<[^>]+>', ' ', t + b))]

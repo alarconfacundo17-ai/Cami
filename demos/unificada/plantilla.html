@@ -53,6 +53,7 @@ p{margin:0 0 10px}
 .free a{text-decoration:none;display:flex;flex-direction:column;gap:6px}
 .free .ic{font-size:34px;line-height:1}
 .free p{color:var(--soft);font-size:15px;margin:0}
+.vids{grid-template-columns:repeat(3,minmax(0,1fr))}.vids a{flex-direction:row;align-items:center;gap:12px;padding:16px}.vids h3{margin:0;font-size:17px;flex:1}.vids .go{margin:0;padding:0;white-space:nowrap;font-size:14px}
 .free .go{margin-top:auto;padding-top:8px;font-weight:800;color:var(--gd)}
 .tag{display:inline-block;white-space:nowrap;background:var(--g);border:3px solid var(--line);padding:3px 10px;font-size:16px;transform:rotate(3deg);border-radius:4px;color:var(--ink)}
 .svcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px;margin-top:26px}
@@ -133,7 +134,7 @@ details p{color:var(--soft);margin:8px 0 0}
 @media (max-width:760px){
  .top nav a:not(.cta){display:none}
  .hero .in,.how,.fin .in{grid-template-columns:1fr}
- .free,.svcs{grid-template-columns:1fr}
+ .free,.svcs,.vids{grid-template-columns:1fr}
  .ejs{grid-template-columns:1fr 1fr;gap:12px}.ej b{font-size:16px}
 }
 @media (max-width:520px){.stats{gap:8px}.stats .num{font-size:21px}.stats div{font-size:13px}}
@@ -165,8 +166,15 @@ details p{color:var(--soft);margin:8px 0 0}
   <div>
     <div class="m2"><div class="hd"><span class="av"><img src="img/nego-senala.png" alt="Nego, la mascota de Negocios + IA"><i></i></span><div><b>Nego · Negocios + IA</b><small>en línea</small></div></div><div class="bd"><div class="bb">Te lo armamos en <b>3 días</b>, sin pedirte contraseñas 👌<span class="tm">10:24 <b>✓✓</b></span></div></div></div>
     <div class="bt5"><a href="#servicios">Ver precios</a><a href="#guias">Guías gratis</a></div>
-    <div class="line"><span><b>+39.000</b> vistas</span>·<span><b>20</b> guías gratis</span>·<span>desde <b>US$25</b></span></div>
+    <div class="line"><span><b>+39.000</b> vistas</span>·<span><b>{{NG}}</b> guías gratis</span>·<span>desde <b>US$25</b></span></div>
   </div>
+</div></section>
+
+<section class="band" id="videos" style="padding-top:8px"><div class="in">
+  <h2>¿Venís de un video?</h2>
+  <p class="lead">Acá está todo lo que mostramos, gratis y listo para copiar. Tocá el tema del video.</p>
+  <div class="free vids">{{VIDS}}</div>
+  <p class="note">¿No está tu tema? <a href="#guias">Mirá todas las guías</a>.</p>
 </div></section>
 
 <section class="band" id="servicios"><div class="in">
@@ -202,7 +210,7 @@ details p{color:var(--soft);margin:8px 0 0}
   <p class="lead">Lo que enseñamos en los videos, listo para copiar. Sin registrarte.</p>
   <div class="free">
     <a class="card" href="#respuestas"><span class="ic">💬</span><h3>20 respuestas para WhatsApp</h3><p>Precio, envíos, "lo pienso", "está caro" y más.</p><span class="go">Copiar gratis →</span></a>
-    <a class="card" href="#guias"><span class="ic">📚</span><h3>Las guías de los videos</h3><p>¿Comentaste una palabra? Acá está su guía completa.</p><span class="go">Elegir palabra →</span></a>
+    <a class="card" href="#guias"><span class="ic">📚</span><h3>Las guías de los videos</h3><p>Todo lo de los videos, por tema.</p><span class="go">Ver todas →</span></a>
     <a class="card" href="https://youtube.com/playlist?list=PLIUe0dljOltc"><span class="ic">🧠</span><h3>Serie "Tu cerebro cae"</h3><p>Trucos de precio que podés copiar, en 9 partes.</p><span class="go">Ver en YouTube →</span></a>
   </div>
 </div></section>
@@ -213,15 +221,15 @@ details p{color:var(--soft);margin:8px 0 0}
   <div class="soc"><a href="https://instagram.com/negociomasia">Instagram</a><a href="https://tiktok.com/@negociosmasia">TikTok</a><a href="https://youtube.com/playlist?list=PLIUe0dljOltc">YouTube</a></div></div>
 </div><p class="in small">Instagram: @negociomasia · Los ejemplos usan datos de muestra.</p></section>
 
-<button class="dock" id="dock" type="button">🔑 ¿Venís de un video? <b>Elegí tu palabra ▴</b></button>
+<button class="dock" id="dock" type="button">🔑 ¿Venís de un video? <b>Buscá el tema ▴</b></button>
 <div class="veil" id="veil" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht" hidden>
-  <div class="sh"><button class="ib" id="back" type="button" hidden>← Otras palabras</button><h3 id="sht">¿Qué palabra comentaste?</h3><button class="ib" id="close" type="button" aria-label="Cerrar">✕</button></div>
+  <div class="sh"><button class="ib" id="back" type="button" hidden>← Otros temas</button><h3 id="sht">¿De qué video venís?</h3><button class="ib" id="close" type="button" aria-label="Cerrar">✕</button></div>
   <div class="sb" id="sb">
     <div id="list">
       <label class="search">🔍<input id="q" type="search" placeholder="Buscar… ej: COLOR" autocomplete="off" enterkeyhint="search"></label>
       <div class="chips" id="chips">{{CHIPS}}</div>
-      <p class="none" id="none" hidden>No encontramos esa palabra. Escribinos por Instagram y te la pasamos.</p>
+      <p class="none" id="none" hidden>No encontramos ese tema. Escribinos por Instagram y te la pasamos.</p>
     </div>
 {{GUIAS}}
   </div>
@@ -233,7 +241,7 @@ const sheet=$('sheet'),veil=$('veil'),list=$('list'),back=$('back'),sht=$('sht')
 const arts=[...document.querySelectorAll('.guia')];
 const show=g=>{sheet.hidden=veil.hidden=false;document.body.style.overflow='hidden';
   arts.forEach(a=>a.hidden=a.id!=='g-'+g);const on=arts.find(a=>a.id==='g-'+g);
-  list.hidden=!!on;back.hidden=!on;sht.textContent=on?'':'¿Qué palabra comentaste?';sb.scrollTop=0;};
+  list.hidden=!!on;back.hidden=!on;sht.textContent=on?'':'¿De qué video venís?';sb.scrollTop=0;};
 const hide=()=>{sheet.hidden=veil.hidden=true;document.body.style.overflow='';};
 const route=()=>{const h=decodeURIComponent(location.hash.slice(1)).toLowerCase();
   if(h==='guias'||h==='palabras')show('');else if(arts.some(a=>a.id==='g-'+h))show(h);else hide();};
