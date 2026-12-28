@@ -1,0 +1,3 @@
+// Historia de chat · objeción (tanda objeciones)
+window.SPEC = {"fmt": "historia", "last": 55, "name": "Cliente", "hookUntil": 4, "hook": "<span style=\"color:#FF5A3C\">\"En otro lado está más barato\"</span><br>no bajes el precio 🛑", "msgs": [["in", "En otro lado lo vi más barato 🤨", 1], ["out", "¡Puede ser! El nuestro incluye envío y cambio sin vueltas 📦", 18], ["out", "¿El otro también? 🙂", 30], ["in", "Mmm no… ¡te lo compro a vos! 🙌", 45]], "stamps": [["BAJAR EL PRECIO = ❌", "#FF5A3C", 10, 200, 560], ["VENDISTE ✅", "#3DDC84", 45, 200, 560]], "cta": {"type": "kw", "at": 47, "q": "¿Querés las 20?", "kw": "RESPUESTAS", "gift": "Te las mando por privado", "giftAt": 50}, "keys": ["barato", "envío", "vale", "igual", "respuestas"]};
+window.SCENE = FMT.run;

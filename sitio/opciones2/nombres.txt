@@ -1,0 +1,5 @@
+A · Botón desplegable
+B · Buscador
+C · Por temas
+D · Charla con Nego
+E · Barra fija abajo

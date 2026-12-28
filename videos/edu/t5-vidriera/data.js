@@ -1,0 +1,4 @@
+// Tanda 5 · A · Reto · Qué vidriera vende más
+const TG=s=>`<span style="background:#1E7B55;color:#fff;padding:0 .18em;border-radius:.12em">${s}</span>`;
+window.SPEC = { fmt:'reto', last:46, q:'¿Qué vidriera vende más? 🛍️', A:{k:'A', html:'<span style="font-size:56px; letter-spacing:-6px">👜👟📦🧸🎒👠📦🧦🎁</span><br>Llena de cosas', at:-1, size:44}, B:{k:'B', html:'<span style="font-size:70px; letter-spacing:30px">👜 👟 ⌚</span><br>Pocas cosas, bien iluminadas', at:-1, size:44}, timer:16, win:'B', reveal:['GANA',19,'#1E7B55'], explain:{at:21, rows:[['👀','Si hay demasiado, el ojo no sabe dónde mirar',21],['✨','Pocas cosas, bien puestas',34],['💲','Y con precio',39]]}, ask:{at:41, q:'¿Tu vidriera es A o B?', opts:['A · Llena','B · Ordenada']}, keys:['vidriera','vende','ojo','pocas','precio'] };
+window.SCENE = FMT.run;

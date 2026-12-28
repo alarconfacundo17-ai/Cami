@@ -1,0 +1,5 @@
+[curious] La gente falta a los turnos porque se olvida. Copia este recordatorio:
+[confident] "¡Hola! Te espero mañana a las cinco. Si no puedes venir, avísame y le doy el lugar a otra persona".
+Mándalo el día anterior. Ese "le doy el lugar a otra persona" hace que avisen.
+[excited] Las veinte respuestas para WhatsApp están gratis, en el link de mi perfil.
+[curious] ¿Te faltan mucho? Sí o no.

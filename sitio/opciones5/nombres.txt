@@ -1,0 +1,3 @@
+M1 · Mensaje con nombre
+M2 · Ventanita de chat
+M3 · Dos mensajes

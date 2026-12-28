@@ -1,0 +1,114 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Simula una grabación de pantalla real de WhatsApp en un celular (prueba A para TikTok/Instagram).
+     Sin narrador ni mascota: texto arriba estilo TikTok, teclado que escribe, toque visible y sonidos de teclas. -->
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { width:1080px; height:1920px; overflow:hidden; background:#EFEAE2; font-family:-apple-system, "SF Pro Text", "Helvetica Neue", Inter, Arial, sans-serif; }
+  #wall { position:absolute; inset:0; background:#EFEAE2; background-image:radial-gradient(rgba(0,0,0,.035) 2px, transparent 2px); background-size:46px 46px; }
+  #status { position:absolute; left:0; top:0; width:1080px; height:110px; display:flex; align-items:flex-end; justify-content:space-between; padding:0 70px 14px 90px; font-weight:600; font-size:40px; color:#000; background:#F6F6F6; }
+  #hdr { position:absolute; left:0; top:110px; width:1080px; height:150px; background:#F6F6F6; border-bottom:1px solid #DADADA; display:flex; align-items:center; gap:22px; padding:0 30px; }
+  #hdr .back { color:#007AFF; font-size:70px; font-weight:300; width:40px; }
+  #hdr .av { width:92px; height:92px; border-radius:50%; background:linear-gradient(135deg,#B7C7D6,#8EA3B6); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:44px; }
+  #hdr .nm { font-weight:600; font-size:42px; color:#000; }
+  #hdr .st { font-size:30px; color:#8A8A8A; margin-top:2px; }
+  #hdr .ic { margin-left:auto; display:flex; gap:44px; color:#007AFF; font-size:50px; }
+  #msgs { position:absolute; left:0; right:0; top:470px; padding:0 34px; display:flex; flex-direction:column; gap:16px; }
+  .m { max-width:80%; padding:18px 24px 12px; border-radius:22px; font-size:44px; line-height:1.28; color:#111; box-shadow:0 1px 1px rgba(0,0,0,.12); }
+  .m.in { align-self:flex-start; background:#fff; border-top-left-radius:6px; }
+  .m.out { align-self:flex-end; background:#D9FDD3; border-top-right-radius:6px; }
+  .m .tm { display:block; text-align:right; font-size:24px; color:#8A8A8A; margin-top:4px; }
+  .m.out .tm::after { content:" ✓✓"; color:#53BDEB; }
+  #bar { position:absolute; left:0; width:1080px; height:130px; background:#F6F6F6; border-top:1px solid #DADADA; display:flex; align-items:center; gap:22px; padding:0 26px; }
+  #bar .plus { color:#007AFF; font-size:64px; }
+  #inp { flex:1; min-height:84px; border-radius:42px; background:#fff; border:1px solid #D8D8D8; font-size:42px; padding:16px 30px; color:#111; white-space:pre-wrap; overflow:hidden; max-height:84px; }
+  #inp .cur { display:inline-block; width:3px; height:46px; background:#007AFF; vertical-align:-8px; }
+  #send { width:84px; height:84px; border-radius:50%; background:#25D366; color:#fff; font-size:44px; display:flex; align-items:center; justify-content:center; }
+  #kb { position:absolute; left:0; bottom:0; width:1080px; height:720px; background:#D1D4DA; padding:24px 8px 0; }
+  .row { display:flex; justify-content:center; gap:14px; margin-bottom:22px; }
+  .k { width:92px; height:118px; border-radius:12px; background:#fff; box-shadow:0 2px 0 #898A8D; display:flex; align-items:center; justify-content:center; font-size:50px; color:#000; }
+  .k.w { width:520px; font-size:36px; color:#555; } .k.g { background:#ABB0BA; width:140px; font-size:36px; }
+  .k.on { background:#AEB3BB; }
+  #tap { position:absolute; width:110px; height:110px; border-radius:50%; background:rgba(120,120,120,.45); border:3px solid rgba(255,255,255,.8); pointer-events:none; opacity:0; }
+  #title { position:absolute; left:60px; width:960px; top:150px; text-align:center; z-index:5; }
+  #title span { display:inline; background:#fff; color:#000; font-weight:800; font-size:54px; line-height:1.5; padding:8px 18px; border-radius:14px; box-decoration-break:clone; -webkit-box-decoration-break:clone; box-shadow:0 8px 24px rgba(0,0,0,.18); }
+  #notif { position:absolute; left:30px; width:1020px; top:-260px; background:rgba(245,245,245,.97); border-radius:40px; padding:30px 36px; box-shadow:0 20px 50px rgba(0,0,0,.25); display:flex; gap:26px; align-items:center; z-index:6; }
+  #notif .ap { width:96px; height:96px; border-radius:22px; background:#25D366; display:flex; align-items:center; justify-content:center; font-size:56px; color:#fff; }
+</style></head><body>
+<div id="wall"></div>
+<div id="status"><span id="clock">9:41</span><span>▂▄▆ ᯤ 🔋</span></div>
+<div id="hdr"><div class="back">‹</div><div class="av"></div><div><div class="nm"></div><div class="st">en línea</div></div><div class="ic"><span>📹</span><span>📞</span></div></div>
+<div id="msgs"></div>
+<div id="veil" style="position:absolute; left:0; top:261px; width:1080px; height:215px; background:linear-gradient(180deg,#EFEAE2 82%,rgba(239,234,226,0)); z-index:2"></div>
+<div id="bar"><div class="plus">+</div><div id="inp"></div><div id="send">➤</div></div>
+<div id="kb"></div>
+<div id="tap"></div>
+<div id="title"></div>
+<div id="notif"><div class="ap">✆</div><div><div style="font-weight:700; font-size:36px">WhatsApp</div><div class="tx" style="font-size:38px; margin-top:4px"></div></div></div>
+<script src="words.js"></script>
+<script src="amp.js"></script>
+<script>
+window.POPS = []; window.WHOOSH = []; window.SFX = [];
+const $ = s => document.querySelector(s);
+const ROWS = ['qwertyuiop', 'asdfghjklñ', 'zxcvbnm'];
+const kb = $('#kb'); const keyEl = {};
+ROWS.forEach((r, i) => { const d = document.createElement('div'); d.className = 'row';
+  if (i === 2) d.insertAdjacentHTML('beforeend', '<div class="k g">⇧</div>');
+  [...r].forEach(c => { const k = document.createElement('div'); k.className = 'k'; k.textContent = c; d.appendChild(k); keyEl[c] = k; });
+  if (i === 2) d.insertAdjacentHTML('beforeend', '<div class="k g">⌫</div>');
+  kb.appendChild(d); });
+kb.insertAdjacentHTML('beforeend', '<div class="row"><div class="k g">123</div><div class="k g">😊</div><div class="k w" id="space">espacio</div><div class="k g">↵</div></div>');
+keyEl[' '] = $('#space');
+</script>
+<script src="data.js"></script>
+<script>
+// Línea de tiempo: los mensajes del cliente llegan; los tuyos se tipean en el teclado y se envían.
+const S = window.CELU;
+$('#hdr .nm').textContent = S.name; $('#hdr .av').textContent = S.name[0];
+const CPS = S.cps || 16;  // letras por segundo al tipear
+let t = S.start || 0.6; const ev = [];
+S.msgs.forEach(([who, text, pause]) => {
+  t += pause ?? 1.2;
+  if (who === 'in') { ev.push({ who, text, at: t }); window.POPS.push(t); t += 0.3; }
+  else { const plain = text.replace(/<[^>]+>/g, ''); const dur = plain.length / CPS;
+    ev.push({ who, text, plain, from: t, at: t + dur + 0.35 });
+    for (let i = 0; i < plain.length; i += 2) window.SFX.push([t + i / CPS, 'tick']);
+    window.WHOOSH.push(t + dur + 0.35); t += dur + 0.35; }
+});
+window.DURATION = t + (S.tail || 3.2);
+const box = $('#msgs'); const els = ev.map(e => { const m = document.createElement('div'); m.className = 'm ' + e.who; m.innerHTML = e.text + `<span class="tm">${S.time || '21:47'}</span>`; m.style.display = 'none'; box.appendChild(m); return m; });
+$('#title').innerHTML = `<span>${S.title}</span>`;
+if (S.notif) { $('#notif .tx').innerHTML = S.notif; window.POPS.push(0.25); }
+if (S.end) window.POPS.push(ev[ev.length - 1].at + 0.6);
+const eo = (x) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
+window.render = function (T) {
+  // teclado visible mientras tipeás; si no, se baja
+  const typing = ev.find(e => e.who === 'out' && T >= e.from - 0.25 && T < e.at + 0.2);
+  const kbH = 720, kbY = typing ? 0 : kbH;
+  $('#kb').style.transform = `translateY(${kbY}px)`;
+  $('#bar').style.top = (typing ? 1920 - kbH - 130 : 1920 - 130 - 40) + 'px';
+  // input y teclas
+  Object.values(keyEl).forEach(k => k.classList.remove('on'));
+  $('#tap').style.opacity = 0;
+  if (typing && T >= typing.from) { const n = Math.min(typing.plain.length, Math.floor((T - typing.from) * CPS));
+    const shown = typing.plain.slice(Math.max(0, n - 26), n);
+    $('#inp').innerHTML = (n > 26 ? '…' : '') + shown.replace(/</g, '&lt;') + '<span class="cur"></span>';
+    const c = typing.plain[n - 1]; const key = c && keyEl[c.toLowerCase()] || null;
+    if (T < typing.at - 0.35 && key) { key.classList.add('on'); const r = key.getBoundingClientRect(); const tp = $('#tap');
+      tp.style.left = (r.left + r.width / 2 - 55) + 'px'; tp.style.top = (r.top + r.height / 2 - 55) + 'px'; tp.style.opacity = 1; }
+    if (T >= typing.at - 0.35) { const r = $('#send').getBoundingClientRect(); const tp = $('#tap'); tp.style.left = (r.left - 13) + 'px'; tp.style.top = (r.top - 13) + 'px'; tp.style.opacity = 1; }
+  } else $('#inp').innerHTML = typing ? '<span class="cur"></span>' : '<span style="color:#AAA">Mensaje</span>';
+  $('#hdr .st').textContent = ev.some(e => e.who === 'in' && e.at > T && e.at - T < 1.3) ? 'escribiendo…' : 'en línea';
+  // mensajes visibles y scroll al último
+  ev.forEach((e, i) => { const on = T >= e.at; els[i].style.display = on ? 'block' : 'none'; const k = eo((T - e.at) / 0.2); els[i].style.opacity = on ? k : 0; els[i].style.transform = `translateY(${(1 - k) * 20}px)`; });
+  const barTop = parseFloat($('#bar').style.top); const room = barTop - 470 - 20; box.style.transform = `translateY(${Math.min(0, room - box.scrollHeight)}px)`;
+  // título fijo arriba; se corre si el chat crece debajo
+  $('#title').style.opacity = T < (S.titleUntil ?? 999) ? 1 : 0;
+  // notificación de entrada (primer segundo)
+  if (S.notif) { const k = T < 1.8 ? eo(T / 0.35) : 1 - eo((T - 1.8) / 0.3); $('#notif').style.top = (-260 + 330 * k) + 'px'; }
+  // sello final
+  if (S.end) { const e = $('#endc') || (() => { const d = document.createElement('div'); d.id = 'endc'; d.style.cssText = 'position:absolute; left:70px; width:940px; top:560px; text-align:center; z-index:7'; d.innerHTML = `<span style="display:inline; background:#25D366; color:#fff; font-weight:900; font-size:66px; line-height:1.5; padding:8px 20px; border-radius:14px; box-decoration-break:clone; -webkit-box-decoration-break:clone">${S.end}</span>`; document.body.appendChild(d); return d; })();
+    const a = ev[ev.length - 1].at + 0.6; const k = eo((T - a) / 0.3); e.style.opacity = T >= a ? k : 0; e.style.transform = `scale(${0.7 + 0.3 * k}) rotate(-3deg)`; }
+};
+window.READY = Promise.resolve();
+</script></body></html>

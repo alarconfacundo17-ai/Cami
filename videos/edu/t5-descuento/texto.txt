@@ -1,0 +1,5 @@
+[curious] "¿Me haces descuento?"
+[serious] Si dices que sí, le enseñas que tus precios no son reales.
+[confident] Mejor: "El precio es ese, pero si reservas hoy te sumo el lavado sin cargo". No bajas el precio: le das un motivo para decidir ya.
+[excited] Suscríbete: mañana, el mensaje de bienvenida que vende solo.
+[curious] ¿Tú haces descuento? Sí o no.

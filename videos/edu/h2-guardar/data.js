@@ -1,0 +1,3 @@
+// Tanda 9 · Historia · objeción guardar
+window.SPEC = {"fmt": "historia", "last": 55, "name": "Clienta", "hookUntil": 4, "hook": "<span style=\"color:#FF5A3C\">\"¿Me lo guardás?\"</span><br>pedí una seña 🔒", "msgs": [["in", "¿Me lo guardás hasta el viernes? 🙏", 1], ["out", "¡Claro! Con una seña de $5.000 te lo separo hasta el viernes 🔒", 19], ["in", "Listo, te transfiero ya 💸", 35], ["in", "¡Ya estoy en el local! 🛍️", 44]], "stamps": [["\"No hay problema\" = ❌", "#FF5A3C", 18, 200, 560], ["SEÑADO ✅", "#3DDC84", 40, 300, 800]], "cta": {"type": "kw", "at": 47, "q": "¿Querés las 20?", "kw": "RESPUESTAS", "gift": "Te las mando por privado", "giftAt": 50}, "keys": ["guardas", "viernes", "seña", "comprometió", "respuestas"]};
+window.SCENE = FMT.run;

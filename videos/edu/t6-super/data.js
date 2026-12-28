@@ -1,0 +1,3 @@
+// Tanda 6 · Lista · Marca famosa: la leche al fondo del súper
+window.SPEC = { fmt:'lista', last:71, hook:'¿Por qué la leche está<br>siempre <span style="color:#3DDC84">al fondo</span>? 🥛', hookSize:100, hookNego:'sorpresa', title:'El truco del súper', items:[['🚶','Caminas todo el local',13],['🛒','Y compras lo que no ibas a comprar',19],['🍬','En la caja: compras de impulso',29],['✅','Tú: algo chico y barato al lado de la caja',45]], cta:{type:'sub', at:55, text:'Cada semana 👉 <span style="color:#3DDC84">un truco de una marca famosa</span>'}, ask:{at:64, q:'¿Qué hay junto a tu caja?', opts:['A · Algo a la venta','B · Nada']}, keys:['leche','fondo','comprar','caja','impulso','barato','suscríbete'] };
+window.SCENE = FMT.run;

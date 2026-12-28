@@ -1,0 +1,3 @@
+// Tanda 8 · Lista IA · t8-ia-resenas
+window.SPEC = {"fmt": "lista", "last": 63, "hook": "Tus reseñas te dicen<br>qué arreglar… <span style=\"color:#3DDC84\">la IA te lo resume</span> 🤖", "hookSize": 92, "title": "Con ChatGPT 👇", "items": [["📋", "Copia tus últimas 20 reseñas", 18], ["🔍", "\"¿Qué se repite en las quejas?\"", 24], ["💬", "Una respuesta amable para cada una", 36], ["✅", "3 cosas para mejorar esta semana", 44]], "cta": {"type": "kw", "at": 52, "q": "El mensaje exacto 👇", "kw": "RESEÑAS", "gift": "Te mando el mensaje exacto para copiar", "giftAt": 55}, "keys": ["reseñas", "google", "chatgpt", "quejas", "respuesta", "mejorar", "comenta"]};
+window.SCENE = FMT.run;

@@ -1,0 +1,4 @@
+// Tanda 5 · B · Reto · Cerebro parte 2 (precio tachado)
+const TG=s=>`<span style="background:#1E7B55;color:#fff;padding:0 .18em;border-radius:.12em">${s}</span>`;
+window.SPEC = { fmt:'reto', last:65, q:'<span style="color:#3DDC84">PARTE 2</span> · ¿Qué es más barato? 🧠', A:{k:'A', html:'<span style="font-size:96px; font-weight:900">$10.000</span>', at:-1}, B:{k:'B', html:'<s style="color:#FF5A3C; font-size:60px">$12.000</s> <span style="font-size:96px; font-weight:900">$10.000</span>', at:-1}, timer:23, win:'B', reveal:['CAÍSTE',28], explain:{at:29, rows:[['🟰','Es el mismo precio',29],['⚖️','El tachado te hace comparar',33],['✅','En tu negocio: solo si es real',45]]}, cta:{type:'sub', at:56, text:'Mañana 👉 <span style="color:#3DDC84">parte 3: "solo hasta el domingo"</span>'}, ask:{at:62, q:'¿Caíste?', opts:['A · Sí 😅','B · No']}, keys:['cerebro','barato','caíste','tachado','comparar','real','suscríbete'] };
+window.SCENE = FMT.run;

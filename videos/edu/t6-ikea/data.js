@@ -1,0 +1,3 @@
+// Tanda 6 · Lista · Marca famosa: efecto IKEA
+window.SPEC = { fmt:'lista', last:70, hook:'El <span style="color:#3DDC84">efecto IKEA</span> 🪑<br>(y cómo usarlo)', hookSize:100, title:'Elegir = querer más', items:[['🔨','Si pones esfuerzo, lo valoras más',15],['🎨','Deja que elija: color, sabor…',39],['🍔','Que arme su propio combo',44]], cta:{type:'sub', at:54, text:'Cada semana 👉 <span style="color:#3DDC84">un truco de una marca famosa</span>'}, ask:{at:63, q:'¿Tus clientes pueden elegir algo?', opts:['A · Sí','B · No, todavía']}, keys:['ikea','esfuerzo','valoras','elija','combo','suscríbete'] };
+window.SCENE = FMT.run;

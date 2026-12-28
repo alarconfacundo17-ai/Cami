@@ -1,0 +1,3 @@
+// Tanda 6 · Lista · Marca famosa: la pregunta del combo
+window.SPEC = { fmt:'lista', last:73, hook:'1 pregunta que hace<br><span style="color:#3DDC84">ganar millones</span> 🍟', hookNego:'plata', title:'El truco del combo', items:[['🍟','"¿Le agrego papas y bebida?"',7],['🔁','La hacen en cada pedido',17],['🛍️','Le venden más al que ya compra',26],['✅','En tu negocio: ofrece un extra chico',44]], cta:{type:'sub', at:56, text:'Cada semana 👉 <span style="color:#3DDC84">un truco de una marca famosa</span>'}, ask:{at:65, q:'¿Ofreces algo extra al cobrar?', opts:['A · Sí','B · No, todavía']}, keys:['millones','papas','pedido','comprando','extra','suscríbete'] };
+window.SCENE = FMT.run;

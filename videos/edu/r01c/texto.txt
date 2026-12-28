@@ -1,0 +1,6 @@
+[curious] Respuesta del día, número uno. Te escriben: "¿Hacen envíos?".
+[serious] Si respondes solo "sí", la conversación se muere ahí.
+[excited] Suscríbete: hay una respuesta nueva todos los días.
+[confident] Responde así: "¡Sí! Te llega mañana. ¿A qué zona te lo envío?".
+[excited] Y te dice: "Al centro. ¿Cómo te pago?". Ya está comprando.
+[curious] Mañana, respuesta número dos: qué contestar cuando te piden una foto.

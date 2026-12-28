@@ -1,0 +1,13 @@
+*.png
+*.mp3
+*.mp4
+*.wav
+edu/*/index.html
+edu/*/words.js
+largo-gta/index.html
+largo-gta/words.js
+largo-gta/clips/*/
+cerebro/index.html
+cerebro/words.js
+edu/*/amp.js
+!musica/*.wav

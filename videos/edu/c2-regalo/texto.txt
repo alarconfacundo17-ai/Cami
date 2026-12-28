@@ -1,0 +1,6 @@
+[curious] Tres tiendas reciben el mismo mensaje el veintitrés de diciembre: "¿Tienen algo para regalo?".
+[confident] El negocio A responde al toque: tres opciones con precio, y envío mañana.
+El negocio B responde: "Sí, tenemos muchas cosas, pasa por el local".
+El negocio C responde el veintiséis.
+[excited] ¿Quién vendió? A. Vendió en dos minutos. B lo dejó pensando. Y C llegó tarde a la Navidad.
+[confident] ¿Cuál de los tres eres tú? Comenta REGALO y te mando la respuesta del negocio A, lista para copiar.

@@ -1,0 +1,3 @@
+// Tanda 6 · Lista · 5 herramientas gratis de IA (parte 2 del más visto en TikTok)
+window.SPEC = { fmt:'lista', last:62, hook:'5 herramientas de IA<br><span style="color:#3DDC84">GRATIS</span> para tu negocio 🤖', hookSize:100, title:'Guárdalo 📌', items:[['🤖','ChatGPT · respuestas y textos',10],['🎨','Canva · diseños en minutos',17],['🎬','CapCut · subtítulos solos',23],['📍','Perfil de Google · el mapa',30],['📅','Meta Business Suite · programar',41]], ask:{at:58, q:'¿Cuántas usas?', opts:['A · 0 a 2','B · 3 a 5']}, keys:['gratis','chatgpt','canva','capcut','google','meta','guárdalo'] };
+window.SCENE = FMT.run;

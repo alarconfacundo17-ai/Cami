@@ -1,0 +1,5 @@
+[confident] Si abriera una veterinaria hoy, haría estas tres cosas para que los clientes vuelvan solos.
+[excited] Uno: recordatorio de vacunas. Un mensaje automático cuando toca la vacuna. El dueño ni se tiene que acordar.
+[confident] Dos: el cumple de la mascota. Anotas el cumpleaños, y ese día le mandas un saludo con un regalito en la tienda.
+[excited] Tres: alimento a domicilio. Calculas cuándo se termina la bolsa, y le escribes antes: "¿te mando la próxima?".
+[curious] Sígueme: mañana, si abriera una tienda de ropa.

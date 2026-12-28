@@ -1,0 +1,4 @@
+// Tanda 5 · B · Chat · Recordatorio (lead)
+const TG=s=>`<span style="background:#1E7B55;color:#fff;padding:0 .18em;border-radius:.12em">${s}</span>`;
+window.SPEC = { fmt:'chat', last:65, hook:'Se olvidan… y faltan 😤', pre:[['out','Te anoté para el viernes 17 h ✅'],['in','¡Genial, gracias!']], good:{at:9, head:'Copiá '+TG('este recordatorio'), msgs:[['out','¡Hola! Te espero mañana a las 17 h 🙌',12],['out','Si no podés venir, avisame y le doy el lugar a otra persona 🙏',19],['in','¡Ahí estaré! 👍',29]]}, tip:{at:32, rows:[['📅','Mandalo el día anterior',32],['🔁','"Le doy el lugar a otra persona": avisan',36]]}, cta:{type:'lead', at:47}, ask:{at:60, q:'¿Te faltan mucho?', opts:['A · Sí 😩','B · No']}, keys:['falta','olvida','recordatorio','anterior','avisen','gratis','perfil'] };
+window.SCENE = FMT.run;

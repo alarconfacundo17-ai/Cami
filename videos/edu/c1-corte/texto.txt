@@ -1,0 +1,6 @@
+[curious] Tres barberías reciben el mismo mensaje a las nueve de la noche: "¿Cuánto sale un corte?".
+[confident] El negocio A responde en un minuto: el precio, y el link para reservar.
+El negocio B responde a la hora: "Hola, ¿qué necesitas?".
+El negocio C responde al otro día.
+[excited] ¿Quién se queda con el cliente? A. Reservó en un minuto. B lo perdió en el visto. Y C ni se enteró.
+[confident] ¿Cuál de los tres eres tú? Comenta CARRERA y te mando la respuesta del negocio A, lista para copiar.

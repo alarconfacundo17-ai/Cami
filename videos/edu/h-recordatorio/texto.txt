@@ -1,0 +1,4 @@
+[curious] Mañana tienes un turno a las cinco. Hoy le mandas: "¡Hola! Te espero mañana a las cinco. Si no puedes venir, avísame y le doy el lugar a otra persona".
+[surprised] Y te contesta: "Uy, justo no puedo. ¿Me pasas al lunes?".
+[confident] Sin ese mensaje, te hubiera dejado plantado.
+[excited] Las veinte respuestas para WhatsApp están gratis, en el link de mi perfil.
