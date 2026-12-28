@@ -116,16 +116,16 @@ function card(parent,html,x,y,w,a,rot=0,b,extra=''){ const c=el(`<div class="car
 function captions(){ const chunks=[]; L.forEach(l=>{ let c=[]; l.words.forEach((w,j)=>{ c.push(w); if(/[.,:;?!…]$/.test(w[0])||c.length>=4){ chunks.push(c); c=[]; } }); if(c.length) chunks.push(c); });
   const C=document.getElementById('cap'); let curI=-1;
   anim.push(t=>{ let i=-1; chunks.forEach((c,k)=>{ if(t>=c[0][1]-0.06) i=k; }); if(i<0||t>END-0.9){ C.innerHTML=''; curI=-1; return; }
-    if(i!==curI){ curI=i; C.innerHTML=chunks[i].map(w=>{ const s=w[0].replace(/["“”]/g,''); const c=s.replace(/[¿?¡!.,"“”]/g,''); return (/^(cuarenta|siete|seis|gratis|nada|veinticuatro|horas|caro)$/i.test(c) || (c.length>=3 && c===c.toUpperCase() && /[A-Z]/.test(c)))?`<b>${s}</b>`:s; }).join(' '); }
+    if(i!==curI){ curI=i; C.innerHTML=chunks[i].map(w=>{ const s=w[0].replace(/["“”]/g,''); const c=s.replace(/[¿?¡!.,"“”]/g,''); return (/^(cuarenta|siete|seis|gratis|nada|veinticuatro|horas|caro|veinte|ciento|ninguna|jueves|precio|horario)$/i.test(c) || (c.length>=3 && c===c.toUpperCase() && /[A-Z]/.test(c)))?`<b>${s}</b>`:s; }).join(' '); }
     C.style.transform=`scale(${back(t,chunks[i][0][1]-0.06,.28)})`; }); }
 // burbuja de WhatsApp (mine = verde, a la derecha)
 function wa(parent,html,x,y,w,a,mine,b,rot=0){ const c=el(`<div class="abs" style="left:${x}px; top:${y}px; max-width:${w}px; transform:rotate(${rot}deg); background:${mine?'#D9FDD3':'#fff'}; color:#111B21; border-radius:${mine?'34px 34px 8px 34px':'34px 34px 34px 8px'}; padding:24px 32px; font-size:50px; font-weight:700; line-height:1.15; box-shadow:0 20px 40px rgba(0,0,0,.4)">${html}</div>`,parent); return pop(c,a,true,b); }
 // palabra de la línea i que coincide con re → su tiempo
 function wt(i,re){ const w=L[i].words.find(w=>re.test(w[0])); return w?w[1]:L[i].a; }
 // cierre: Nego con pulgar y el comentario que se escribe solo
-function closing(i,word){ const s=shot(L[i].a,END,{zoom:1.05}); nego(s.L,'pulgar',250,1050,1000);
+function closing(i,word,re){ const s=shot(L[i].a,END,{zoom:1.05}); nego(s.L,'pulgar',250,1050,1000);
   const box=el(`<div class="abs" style="left:70px; right:70px; top:620px; background:#fff; border-radius:60px; padding:30px 40px; display:flex; align-items:center; gap:24px; box-shadow:0 30px 60px rgba(0,0,0,.45); font-size:58px; font-weight:800; color:#14121C"><span style="width:76px;height:76px;border-radius:50%;background:#3DDC84;flex:none"></span><span class="tx" style="flex:1"></span><span style="color:#2D7BF0;font-size:44px">Publicar</span></div>`,s.L);
-  const kw=wt(i,new RegExp(word)); pop(box,L[i].a+0.05); const tx=box.querySelector('.tx'); const n0=word.length;
+  const kw=wt(i,re||new RegExp(word)); pop(box,L[i].a+0.05); const tx=box.querySelector('.tx'); const n0=word.length;
   anim.push(t=>{ const n=Math.floor(clamp((t-kw)/0.5)*n0); tx.innerHTML=n?word.slice(0,n)+(n<n0?'|':''):'<span style="color:#999">Comentá…</span>'; });
   for(let k=0;k<n0;k++) window.SFX.push([kw+k*0.5/n0,'tick']); punch(kw+0.55); flash(kw+0.5); return s; }
 window.API = { L, el, pop, wa, wt, closing, shot, duenio, nego, counter, card, punch, flash, anim, eo, back, clamp, INK, END };
