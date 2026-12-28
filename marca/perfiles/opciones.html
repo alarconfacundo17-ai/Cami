@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1290px;background:#E9E6DF;font-family:Archivo,sans-serif;padding:30px;display:flex;gap:30px}
+.col{width:390px}
+.tag{font:900 34px 'Archivo Black';margin:0 0 14px 6px;color:#0E1A15}
+.tag small{font:600 17px Archivo;color:#4D5E55;display:block}
+.ph{background:#fff;border-radius:36px;overflow:hidden;border:3px solid #0E1A15}
+.top{padding:18px 16px 10px}
+.u{font-weight:800;font-size:18px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:18px}
+.av{width:92px;height:92px;border-radius:50%;flex:none;overflow:hidden;position:relative;display:grid;place-items:center}
+.av img{height:118%;position:absolute;bottom:-26%;left:50%;transform:translateX(-50%)}
+.st{display:flex;flex:1;justify-content:space-around;text-align:center;font-size:13px}.st b{display:block;font-size:17px}
+.nm{font-weight:800;font-size:15px;margin-top:10px}
+.bio{font-size:14px;line-height:1.38;margin-top:2px;color:#111}
+.lk{color:#00376B;font-weight:700;font-size:14px}
+.btns{display:flex;gap:6px;margin-top:10px}.btns span{flex:1;background:#EFEFEF;border-radius:8px;text-align:center;font-weight:700;font-size:14px;padding:7px}
+.hl{display:flex;gap:14px;padding:14px 16px 12px}
+.h{text-align:center;font-size:12px;width:62px}.h i{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;font-size:26px;font-style:normal;margin-bottom:4px;border:2px solid #DBDBDB;outline:3px solid #fff;outline-offset:-5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.c{aspect-ratio:3/4;position:relative;overflow:hidden}
+.c img{position:absolute;bottom:-4%;height:62%;left:50%;transform:translateX(-50%)}
+.c p{position:absolute;left:7px;right:7px;top:9px;font:900 15.5px/1.02 'Archivo Black';text-align:center;letter-spacing:-.3px}
+/* A */
+.A .av{background:#25D366}.A .h i{background:#0E1A15;color:#25D366}
+.A .c{background:#075E54}.A .c p{color:#fff}.A .c p b{color:#25D366}
+/* B */
+.B .av{background:#DCF8C6;border:3px solid #075E54}.B .h i{background:#DCF8C6}
+.B .c{background:#EFEAE2}.B .c p{background:#fff;color:#0E1A15;border-radius:12px 12px 12px 3px;padding:7px 6px;box-shadow:0 2px 0 #0002;font-size:14px}.B .c p b{color:#0E8A43}
+.B .c:nth-child(even) p{background:#DCF8C6;border-radius:12px 12px 3px 12px}
+/* C */
+.C .av{background:#0E1A15}.C .h i{background:#0E1A15;color:#fff}
+.C .c{background:#0E1A15}.C .c:nth-child(3n+2){background:#25D366}.C .c p{color:#fff;font-size:17px;text-transform:uppercase}.C .c p b{color:#25D366}.C .c:nth-child(3n+2) p{color:#0E1A15}.C .c:nth-child(3n+2) p b{color:#fff}
+</style></head><body>
+<script>
+const R='../mascota/';
+const covers=[['¿Me hacés <b>descuento?</b>','plata'],['Me clavó el <b>visto</b> 👀','sorpresa'],['Respondió <b>47</b> mensajes dormido','senala'],
+ ['Me dijo <b>"lo pienso"</b>','sorpresa'],['<b>120</b> reseñas vs 3','festeja'],['Clientes que <b>no vuelven</b>','pulgar'],
+ ['<b>Está caro</b>','plata'],['Tu web <b>espanta</b> clientes','senala'],['<b>3</b> barberías, 1 vendió','cartel']];
+const opts=[['A','Verde WhatsApp','Nego sobre verde, tapas oscuras'],['B','Chat','Cada tapa es un mensaje de WhatsApp'],['C','Contraste','Negro y verde, títulos grandes']];
+for(const [k,n,d] of opts){ document.body.insertAdjacentHTML('beforeend',`<div class="col ${k}"><div class="tag">${k} · ${n}<small>${d}</small></div><div class="ph">
+<div class="top"><div class="u">negociomasia ⌄</div><div class="row"><div class="av"><img src="${R}saluda.png"></div><div class="st"><div><b>34</b>publicaciones</div><div><b>210</b>seguidores</div><div><b>60</b>seguidos</div></div></div>
+<div class="nm">Negocios + IA · Nego 🤖</div>
+<div class="bio">Te enseño a vender más por WhatsApp e Instagram 📲<br>🎁 Lo de cada video, gratis 👇<br>🛠️ Webs, menús y reels desde US$25</div>
+<div class="lk">🔗 negociosmasia.netlify.app</div><div class="btns"><span>Seguir</span><span>Mensaje</span></div></div>
+<div class="hl">${[['🎁','Gratis'],['💲','Precios'],['👀','Ejemplos'],['❓','Cómo es'],['📩','Pedidos']].map(([i,t])=>`<div class="h"><i>${i}</i>${t}</div>`).join('')}</div>
+<div class="grid">${covers.map(([t,p])=>`<div class="c"><p>${t}</p><img src="${R}${p}.png"></div>`).join('')}</div></div></div>`); }
+</script></body></html>
