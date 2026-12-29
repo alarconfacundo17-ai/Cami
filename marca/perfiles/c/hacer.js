@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');
+const J=[['perfil.png','k=perfil&w=1080&h=1080'],['banner-youtube.png','k=banner&w=2560&h=1440'],
+ ['dest-gratis.png','k=hl&i=🎁&t=Gratis&w=1080&h=1920'],['dest-precios.png','k=hl&i=💲&t=Precios&w=1080&h=1920'],['dest-ejemplos.png','k=hl&i=👀&t=Ejemplos&w=1080&h=1920'],
+ ['dest-como-es.png','k=hl&i=❓&t=Cómo es&w=1080&h=1920'],['dest-pedidos.png','k=hl&i=📩&t=Pedidos&w=1080&h=1920'],
+ ['tapa-d2-visto.jpg','k=tapa&t=Me clavó el <b>visto</b>&p=sorpresa&g=1'],['tapa-d3-caro.jpg','k=tapa&t=Me dijo <b>"está caro"</b>&p=plata'],
+ ['tapa-d4-pienso.jpg','k=tapa&t=Me dijo <b>"lo pienso"</b>&p=sorpresa&g=1'],['tapa-d5-google.jpg','k=tapa&t=<b>120</b> reseñas contra <b>3</b>&p=festeja'],
+ ['tapa-d6-vuelve.jpg','k=tapa&t=Clientes que <b>no vuelven</b>&p=pulgar&g=1']];
+(async()=>{const b=await chromium.launch();
+for(const [f,qs] of J){ const w=+(qs.match(/w=(\d+)/)||[0,1080])[1],h=+(qs.match(/h=(\d+)/)||[0,1920])[1];
+ const p=await b.newPage({viewport:{width:w,height:h}}); await p.goto('file://'+__dirname+'/arte.html?'+encodeURI(qs)+(qs.includes('w=')?'':'&w=1080&h=1920'));
+ await p.evaluate(()=>document.fonts.ready); await p.waitForTimeout(500);
+ await p.screenshot({path:__dirname+'/'+f, type:f.endsWith('jpg')?'jpeg':'png', quality:f.endsWith('jpg')?92:undefined}); await p.close(); console.log(f);}
+await b.close();})();

@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;800&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{overflow:hidden;font-family:Archivo,sans-serif}
+.k{position:absolute;inset:0;overflow:hidden}
+.t{font-family:'Archivo Black';text-transform:uppercase;letter-spacing:-2px;line-height:.98;text-align:center;color:#fff}
+.t b{color:#25D366;font-weight:400}.g .t{color:#0E1A15}.g .t b{color:#fff}
+img{position:absolute}
+</style></head><body><div id="r"></div>
+<script>
+const M='../../mascota/', q=new URLSearchParams(location.search), kind=q.get('k'), r=document.getElementById('r');
+const W=+q.get('w'),H=+q.get('h'); document.body.style.cssText+=`width:${W}px;height:${H}px`;
+if(kind==='perfil'){ r.innerHTML=`<div class="k" style="background:#0E1A15"><div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#1d3a2b 0,#0E1A15 62%)"></div>
+ <img src="${M}saluda.png" style="height:1000px;left:50%;bottom:-210px;transform:translateX(-50%)"></div>`; }
+if(kind==='hl'){ const [ic,tx]=[q.get('i'),q.get('t')]; r.innerHTML=`<div class="k" style="background:#0E1A15;display:grid;place-items:center">
+ <div style="width:760px;height:760px;border-radius:50%;background:#25D366;display:grid;place-items:center;font-size:360px">${ic}</div></div>`; }
+if(kind==='banner'){ r.innerHTML=`<div class="k" style="background:#0E1A15">
+ ${[...Array(14)].map((_,i)=>`<div style="position:absolute;top:0;bottom:0;left:${i*190}px;width:95px;background:#25D366;opacity:.06"></div>`).join('')}
+ <div style="position:absolute;left:567px;top:508px;width:1446px;height:423px;display:flex;align-items:center;gap:40px">
+  <div style="flex:1"><div class="t" style="text-align:left;font-size:104px">Negocios <b>+ IA</b></div>
+  <div style="color:#fff;font-weight:800;font-size:46px;margin-top:18px;opacity:.9">Vendé más por WhatsApp e Instagram</div>
+  <div style="display:inline-block;margin-top:22px;background:#25D366;color:#0E1A15;font-weight:800;font-size:36px;padding:10px 26px;border-radius:14px">Videos nuevos todas las semanas</div></div>
+  <div style="width:423px"></div></div>
+ <img src="${M}senala.png" style="height:410px;left:1660px;top:515px"></div>`; }
+if(kind==='tapa'){ const g=q.get('g')==='1', t=q.get('t'), p=q.get('p'), s=+(q.get('s')||128);
+ r.innerHTML=`<div class="k ${g?'g':''}" style="background:${g?'#25D366':'#0E1A15'}">
+ <div class="t" style="position:absolute;left:60px;right:60px;top:300px;font-size:${s}px">${t}</div>
+ <img src="${M}${p}.png" style="height:940px;left:50%;top:745px;transform:translateX(-50%)">
+ <div style="position:absolute;left:0;right:0;top:1730px;text-align:center;font-family:'Archivo Black';font-size:44px;color:${g?'#0E1A15':'#25D366'}">@negociosmasia</div></div>`; }
+</script></body></html>
