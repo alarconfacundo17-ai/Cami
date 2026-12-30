@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');
-const J=[['perfil.png','k=perfil&w=1080&h=1080'],['banner-youtube.png','k=banner&w=2560&h=1440'],
+const J=[['tapa-d7-mirando.jpg','k=tapa&t=Me dijo <b>"solo estoy mirando"</b>&p=sorpresa&s=118'],['tapa-d8-escribo.jpg','k=tapa&t=Me dijo <b>"después te escribo"</b>&p=senala&g=1&s=112'],['tapa-d9-barato.jpg','k=tapa&t=¿No tenés algo <b>más barato?</b>&p=plata'],['perfil.png','k=perfil&w=1080&h=1080'],['banner-youtube.png','k=banner&w=2560&h=1440'],
  ['dest-gratis.png','k=hl&i=🎁&t=Gratis&w=1080&h=1920'],['dest-precios.png','k=hl&i=💲&t=Precios&w=1080&h=1920'],['dest-ejemplos.png','k=hl&i=👀&t=Ejemplos&w=1080&h=1920'],
  ['dest-como-es.png','k=hl&i=❓&t=Cómo es&w=1080&h=1920'],['dest-pedidos.png','k=hl&i=📩&t=Pedidos&w=1080&h=1920'],
  ['tapa-d2-visto.jpg','k=tapa&t=Me clavó el <b>visto</b>&p=sorpresa&g=1'],['tapa-d3-caro.jpg','k=tapa&t=Me dijo <b>"está caro"</b>&p=plata'],

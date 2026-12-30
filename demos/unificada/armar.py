@@ -31,7 +31,7 @@ UP = {'web': ('Página web con WhatsApp', 'US$120'), 'menu': ('Menú o catálogo
 UPK = {'online':'web','valor':'web','cuotas':'menu','envio':'menu','combo':'menu','precio':'menu','perfil':'link','foto':'disenos','color':'disenos',
        'navidad':'disenos','resenas':'disenos','carrera':'reels','google':'disenos'}
 EMO = {'escalera':'🪜','perfil':'📱','carrera':'🏁','regalo':'🎁','respuestas':'💬','color':'🎨','cuotas':'💳','helado':'🍦','precio':'🏷️','valor':'💎','combo':'🍔',
- 'envio':'🛵','resenas':'⭐','foto':'📸','navidad':'🎄','ganancia':'💰','clientes':'🤝','cambios':'🔁','online':'🛒','detalles':'🔍','vuelve':'🔁','google':'⭐','pienso':'🤔','caro':'💸','visto':'👀','kit':'📲'}
+ 'envio':'🛵','resenas':'⭐','foto':'📸','navidad':'🎄','ganancia':'💰','clientes':'🤝','cambios':'🔁','online':'🛒','detalles':'🔍','vuelve':'🔁','google':'⭐','pienso':'🤔','caro':'💸','visto':'✔️','kit':'📲','barato':'🏷️','escribo':'⏳','mirando':'👀'}
 G = []
 for m in re.finditer(r'<section id="([a-z]+)" class="band"><div class="wrap">\s*<span class="kw">([^<]+)</span>\s*<h2>(.*?)</h2>(.*?)</div></section>', src, re.S):
     gid, kw, title, body = m.groups()
@@ -56,6 +56,21 @@ def st(n, h, inner): return f'<div class="step"><div class="n">{n}</div><div><h3
 def mg(t, b='Copiar'): return f'<div class="msg">{html.escape(t)}</div><button class="copy">{b}</button>'
 WA = '<p class="path">WhatsApp Business → Herramientas para la empresa → '
 NEW = [
+ ('barato', 'BARATO', 'Cuando te piden algo más barato', '<p class="lead">"Es lo que hay" cierra la charla. Dale a elegir entre dos opciones: elija la que elija, vendiste.</p><div class="steps">'
+   + st(1, 'Las dos opciones', mg('Tengo [opción simple] a $[precio] o [opción completa] a $[precio]. ¿Cuál preferís?'))
+   + st(2, 'Ejemplo en una barbería', mg('Tengo solo corte a $9.000 o corte y barba a $12.000. ¿Cuál preferís?'))
+   + st(3, 'Cómo armarlas', '<p>La opción simple es tu servicio con menos cosas, no el mismo con descuento. La completa suma algo que el cliente valora. Así cuidás tu precio.</p>')
+   + '</div>'),
+ ('escribo', 'ESCRIBO', 'Cuando te dicen "después te escribo"', '<p class="lead">"Quedo atento" no le da ningún motivo para volver. Dale uno: un lugar que se puede ocupar.</p><div class="steps">'
+   + st(1, 'La respuesta', mg('¡Dale! Tengo un solo lugar el [día] a las [hora]. ¿Te lo guardo hasta mañana?'))
+   + st(2, 'Al otro día, si no contestó', mg('¡Hola! Te guardé el lugar hasta hoy, ¿lo confirmo? 😊'))
+   + st(3, 'Y listo', '<p>Una sola vez. Si no responde, liberá el lugar sin rogar: el que insiste de más espanta.</p>')
+   + '</div>'),
+ ('mirando', 'MIRANDO', 'Cuando te dicen "solo estoy mirando"', '<p class="lead">"Cualquier cosa avisame" y no vuelve. Mejor una pregunta fácil, que se conteste sin pensar.</p><div class="steps">'
+   + st(1, 'La pregunta fácil', mg('¡Dale, mirá tranquilo! ¿Es para vos o para regalar?'))
+   + st(2, 'Cuando contesta, dos opciones', mg('Para eso tengo [opción 1] a $[precio] o [opción 2] a $[precio]. ¿Te muestro?'))
+   + st(3, 'Por WhatsApp también sirve', mg('¡Hola! ¿Lo buscás para vos o para regalar? Así te paso lo que mejor te sirve 😊'))
+   + '</div><p class="tip">Una pregunta de dos opciones es más fácil de contestar que una abierta.</p>'),
  ('vuelve', 'VUELVE', 'Que tus clientes vuelvan', '<p class="lead">El cliente que vino una vez y no volvió no está enojado: se olvidó. Un solo mensaje, con fecha, lo trae de vuelta.</p><div class="steps">'
    + st(1, 'El mensaje, a los 20 días', mg('¡Hola [nombre]! ¿Ya toca el [servicio]? ✂️ Tengo lugar el [día] a las [hora] o el [día] a las [hora]. ¿Te lo reservo?'))
    + st(2, 'Si no contesta, uno más (y listo)', mg('¡Hola! Te escribo por última vez para no molestar 😊 Si querés turno esta semana, avisame y te lo guardo.'))
