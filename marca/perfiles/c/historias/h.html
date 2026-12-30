@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600;700;800&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0E1A15;font-family:Archivo,sans-serif;color:#fff;position:relative}
+.k{position:absolute;left:80px;right:80px;top:170px}
+.ey{display:inline-block;background:#25D366;color:#0E1A15;font:900 40px 'Archivo Black';padding:10px 26px;border-radius:14px;text-transform:uppercase}
+h1{font:900 112px/1 'Archivo Black';text-transform:uppercase;letter-spacing:-3px;margin-top:34px}h1 b{color:#25D366;font-weight:400}
+.l{margin-top:50px;display:grid;gap:22px}
+.i{background:#fff;color:#0E1A15;border-radius:28px;padding:28px 32px;font-weight:800;font-size:46px;display:flex;align-items:center;gap:22px}
+.i small{display:block;font-weight:600;font-size:32px;color:#4D5E55}
+.i .p{margin-left:auto;background:#25D366;padding:6px 18px;border-radius:12px;font-size:40px;white-space:nowrap}
+.n{font:900 70px 'Archivo Black';color:#25D366;width:70px;flex:none}
+.url{position:absolute;left:80px;right:80px;bottom:150px;background:#25D366;color:#0E1A15;border-radius:30px;padding:30px;text-align:center;font:900 52px 'Archivo Black'}
+.url small{display:block;font:700 34px Archivo;margin-bottom:6px}
+.ego{position:absolute;right:40px;bottom:325px}
+.ejs{display:flex;gap:24px;margin-top:50px}.ejs div{flex:1;text-align:center;font-weight:800;font-size:38px}.ejs img{width:100%;border-radius:24px;border:6px solid #fff;margin-bottom:14px}
+</style></head><body><div id="r"></div>
+<script>
+const k=new URLSearchParams(location.search).get('k'),M='../../../mascota/',I='../../../../demos/unificada/img/',r=document.getElementById('r');
+const url=(s,u)=>`<div class="url"><small>${s}</small>${u}</div>`;
+const it=(a,b,p)=>`<div class="i"><div style="flex:1">${a}${b?`<small>${b}</small>`:''}</div>${p?`<span class="p">${p}</span>`:''}</div>`;
+const V={
+gratis:`<div class="k"><span class="ey">🎁 Gratis</span><h1>Todo lo de <b>los videos</b>, listo para copiar</h1><div class="l">
+ ${it('💬 20 respuestas para WhatsApp','Precio, envíos, "lo pienso"…')}${it('📲 Kit de mensajes automáticos','Bienvenida y ausencia')}${it('📚 26 guías de los videos','Buscá el tema del video')}</div></div>
+ <img class="ego" src="${M}festeja.png" style="height:380px">${url('Entrá desde el link de mi perfil','negociosmasia.netlify.app')}`,
+precios:`<div class="k"><span class="ey">💲 Precios</span><h1>Te lo dejamos <b>armado</b></h1><div class="l">
+ ${it('Página web con WhatsApp','',"US$120")}${it('Menú o catálogo online','',"US$80")}${it('Pack de 8 reels','por mes',"US$80")}${it('Pack de diseños','',"US$40")}${it('Kit WhatsApp','',"US$30")}${it('Link de biografía','',"US$25")}</div></div>
+ ${url('Pagás 50% al empezar y 50% cuando está listo','negociosmasia.netlify.app')}`,
+ejemplos:`<div class="k"><span class="ey">👀 Ejemplos</span><h1>Así recibe <b>cada cliente</b> su trabajo</h1><div class="ejs">
+ <div><img src="${I}ej-barberia.jpg">Página web</div><div><img src="${I}ej-burger.jpg">Menú online</div><div><img src="${I}ej-kit.jpg">Kit WhatsApp</div></div></div>
+ ${url('Probalos en el link de mi perfil','negociosmasia.netlify.app')}`,
+como:`<div class="k"><span class="ey">❓ Cómo es</span><h1>Listo en <b>3 días</b></h1><div class="l">
+ <div class="i"><span class="n">1</span><div>Completás el pedido<small>Tus datos, precios y fotos. 5 minutos.</small></div></div>
+ <div class="i"><span class="n">2</span><div>Pagás el 50% y lo armamos<small>Te escribimos por WhatsApp para confirmar.</small></div></div>
+ <div class="i"><span class="n">3</span><div>Te llega listo para usar<small>Lo revisás y pagás el resto.</small></div></div>
+ <div class="i" style="background:#DCF8C6">🔒<div>Nunca te pedimos contraseñas</div></div></div></div>
+ <img class="ego" src="${M}pulgar.png" style="height:400px">${url('Empezá desde el link de mi perfil','negociosmasia.netlify.app')}`,
+pedidos:`<div class="k"><span class="ey">📩 Pedidos</span><h1>¿Lo querés para <b>tu negocio?</b></h1><div class="l">
+ ${it('📝 Pedí tu trabajo','En la web → "Pedí tu trabajo"')}${it('🤔 ¿No sabés qué te sirve?','Pedí una recomendación, sin compromiso')}${it('💬 O escribinos por acá','Mandanos un mensaje directo')}</div></div>
+ <img class="ego" src="${M}senala.png" style="height:400px">${url('Link en mi perfil','negociosmasia.netlify.app')}`};
+r.innerHTML=V[k];
+</script></body></html>
