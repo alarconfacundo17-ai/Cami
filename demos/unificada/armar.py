@@ -31,7 +31,7 @@ UP = {'web': ('Página web con WhatsApp', 'US$120'), 'menu': ('Menú o catálogo
 UPK = {'online':'web','valor':'web','cuotas':'menu','envio':'menu','combo':'menu','precio':'menu','perfil':'link','foto':'disenos','color':'disenos',
        'navidad':'disenos','resenas':'disenos','carrera':'reels','google':'disenos'}
 EMO = {'escalera':'🪜','perfil':'📱','carrera':'🏁','regalo':'🎁','respuestas':'💬','color':'🎨','cuotas':'💳','helado':'🍦','precio':'🏷️','valor':'💎','combo':'🍔',
- 'envio':'🛵','resenas':'⭐','foto':'📸','navidad':'🎄','ganancia':'💰','clientes':'🤝','cambios':'🔁','online':'🛒','detalles':'🔍','vuelve':'🔁','google':'⭐','pienso':'🤔','caro':'💸','visto':'✔️','kit':'📲','barato':'🏷️','escribo':'⏳','mirando':'👀','estilos':'🎨'}
+ 'envio':'🛵','resenas':'⭐','foto':'📸','navidad':'🎄','ganancia':'💰','clientes':'🤝','cambios':'🔁','online':'🛒','detalles':'🔍','vuelve':'🔁','google':'⭐','pienso':'🤔','caro':'💸','visto':'✔️','kit':'📲','barato':'🏷️','escribo':'⏳','mirando':'👀','estilos':'🎨','ausencia':'🌙','precios':'📢','masfotos':'📸','fotos':'🪟','cuotas':'💳','hacenenvio':'📦'}
 G = []
 for m in re.finditer(r'<section id="([a-z]+)" class="band"><div class="wrap">\s*<span class="kw">([^<]+)</span>\s*<h2>(.*?)</h2>(.*?)</div></section>', src, re.S):
     gid, kw, title, body = m.groups()
@@ -56,6 +56,36 @@ def st(n, h, inner): return f'<div class="step"><div class="n">{n}</div><div><h3
 def mg(t, b='Copiar'): return f'<div class="msg">{html.escape(t)}</div><button class="copy">{b}</button>'
 WA = '<p class="path">WhatsApp Business → Herramientas para la empresa → '
 NEW = [
+ ('ausencia', 'AUSENCIA', 'El mensaje de ausencia que vende de noche', '<p class="lead">"Estamos cerrados" no vende. Que el mensaje automático conteste solo y ya deje los precios.</p><div class="steps">'
+   + st(1, 'Dónde se activa', '<p class="path">WhatsApp Business → Herramientas para la empresa → Mensaje de ausencia → Enviar fuera del horario comercial.</p>')
+   + st(2, 'El mensaje', mg('¡Hola! 🌙 Ahora estamos cerrados. Mañana a las [hora] te contesto. Mientras, acá tenés los precios 👇\n[servicio 1]: $[precio]\n[servicio 2]: $[precio]\nDecime cuál querés y a la mañana te lo confirmo 😊'))
+   + st(3, 'A la mañana', mg('¡Buen día! Vi tu mensaje 😊 ¿Te confirmo [lo que pidió] para hoy?'))
+   + '</div>'),
+ ('precios', 'PRECIOS', 'Cómo subir precios sin perder clientes', '<p class="lead">No se van por el precio: se van por la sorpresa. Avisá antes, con fecha, y dales un último turno al precio viejo.</p><div class="steps">'
+   + st(1, 'Una semana antes', mg('📢 ¡Hola! Te aviso con tiempo: desde el [día y fecha], [servicio] pasa a $[precio nuevo]. Esta semana todavía está a $[precio actual]: ¿te guardo un turno?'))
+   + st(2, 'El día del cambio', mg('¡Hola! Desde hoy [servicio] está a $[precio nuevo]. Gracias por seguir eligiéndonos 🙌 ¿Cuándo te viene bien venir?'))
+   + st(3, 'Si alguien se queja', mg('Te entiendo. Subieron [insumos/alquiler] y prefiero mantener la calidad antes que bajarla. Si querés, tenemos [opción más simple] a $[precio].'))
+   + '</div>'),
+ ('masfotos', 'MASFOTOS', 'Cuando te piden más fotos', '<p class="lead">Con veinte fotos el cliente se marea y no elige. Mandá tres y una pregunta.</p><div class="steps">'
+   + st(1, 'Las 3 fotos', '<p>📸 De frente · 📸 De cerca (el detalle) · 📸 En uso (puesto o funcionando).</p>')
+   + st(2, 'El mensaje', mg('¡Acá van! 📸 ¿Cuál te gusta más, [opción 1] o [opción 2]? Así te paso el precio y cuándo te llega.'))
+   + st(3, 'Si no contesta', mg('¡Hola! ¿Pudiste ver las fotos? Me queda [cantidad] de [opción 1], ¿te la separo?'))
+   + '</div>'),
+ ('fotos', 'FOTOS', 'Fotos de catálogo con el celular y la IA', '<p class="lead">No necesitás fotógrafo: luz de ventana, fondo blanco y la IA hace el resto.</p><div class="steps">'
+   + st(1, 'Cómo sacarla', '<p>🪟 Al lado de una ventana, de día, sin flash. 📄 Sobre una hoja o cartulina blanca. 📱 Celular a la altura del producto.</p>')
+   + st(2, 'El pedido para la IA', mg('Convertí esta foto en una foto de catálogo profesional: fondo blanco limpio, luz suave de estudio, sombra natural debajo del producto. No cambies el producto ni su color. Formato cuadrado.'))
+   + st(3, 'Dónde pegarlo', '<p>En ChatGPT o Gemini: adjuntá tu foto y pegá el pedido. Gratis, en segundos.</p>')
+   + '</div>'),
+ ('cuotas', 'CUOTAS', 'Cómo ofrecer cuotas sin perder plata', '<p class="lead">La cuota lleva un recargo chiquito. Mostrá las dos opciones y que el cliente elija: ganás en las dos.</p><div class="steps">'
+   + st(1, 'La cuenta', '<p>Precio en efectivo × 1,10 a 1,15 = total en cuotas (cubre la comisión de la tarjeta). Ejemplo: $40.000 → $45.000 en 6 cuotas de $7.500.</p>')
+   + st(2, 'El mensaje', mg('¡Sí! Tenés dos opciones:\n💵 Efectivo o transferencia: $[precio]\n💳 [cantidad] cuotas de $[cuota]\n¿Cuál te queda mejor?'))
+   + st(3, 'Consejo', '<p>Fijate en la app de tu cobro (Mercado Pago, tu banco) cuánto te cobran por cuotas antes de poner el recargo.</p>')
+   + '</div>'),
+ ('hacenenvio', 'ENVIO', 'Cuando te preguntan "¿hacen envío?"', '<p class="lead">Si contestás solo "sí", el cliente tiene que preguntar todo de nuevo. Y no pregunta: se va.</p><div class="steps">'
+   + st(1, 'El mensaje', mg('¡Sí! 📦 Llega [cuándo] y el envío sale $[precio]. ¿Te lo mando hoy?'))
+   + st(2, 'Si es gratis', mg('¡Sí, y el envío es gratis! 📦 Si lo pedís hoy te llega [cuándo]. ¿Te lo preparo?'))
+   + st(3, 'La regla', '<p>💲 Precio + 📅 cuándo llega + ❓ una pregunta al final. Siempre las tres.</p>')
+   + '</div>'),
  ('estilos', 'ESTILOS', 'La publicidad de tu negocio en 8 estilos con IA', '<p class="lead">Copiá un pedido, cambiá lo que está entre corchetes por tu negocio y pegalo en ChatGPT, Gemini o cualquier IA que haga imágenes. Gratis y en un minuto.</p><div class="steps">'
    + st(1, 'Dibujito', mg('Dibujo infantil hecho con crayones sobre papel blanco: [tu negocio, por ejemplo: una barbería de barrio] con [qué pasa, por ejemplo: el barbero cortándole el pelo a un cliente contento]. Líneas temblorosas, colores fuertes, un sol sonriente en una esquina. Formato vertical, sin texto.'))
    + st(2, 'Ciudad de juguete', mg('Estilo maqueta 3D de juguete: [tu negocio, por ejemplo: una barbería de barrio] con [qué pasa, por ejemplo: el barbero cortándole el pelo a un cliente contento], en una calle de juguete con autitos y árboles redondos. Colores pastel, materiales de plástico y plastilina, cámara desde arriba. Formato vertical, sin texto.'))
