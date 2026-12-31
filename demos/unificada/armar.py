@@ -31,7 +31,7 @@ UP = {'web': ('Página web con WhatsApp', 'US$120'), 'menu': ('Menú o catálogo
 UPK = {'online':'web','valor':'web','cuotas':'menu','envio':'menu','combo':'menu','precio':'menu','perfil':'link','foto':'disenos','color':'disenos',
        'navidad':'disenos','resenas':'disenos','carrera':'reels','google':'disenos'}
 EMO = {'escalera':'🪜','perfil':'📱','carrera':'🏁','regalo':'🎁','respuestas':'💬','color':'🎨','cuotas':'💳','helado':'🍦','precio':'🏷️','valor':'💎','combo':'🍔',
- 'envio':'🛵','resenas':'⭐','foto':'📸','navidad':'🎄','ganancia':'💰','clientes':'🤝','cambios':'🔁','online':'🛒','detalles':'🔍','vuelve':'🔁','google':'⭐','pienso':'🤔','caro':'💸','visto':'✔️','kit':'📲','barato':'🏷️','escribo':'⏳','mirando':'👀'}
+ 'envio':'🛵','resenas':'⭐','foto':'📸','navidad':'🎄','ganancia':'💰','clientes':'🤝','cambios':'🔁','online':'🛒','detalles':'🔍','vuelve':'🔁','google':'⭐','pienso':'🤔','caro':'💸','visto':'✔️','kit':'📲','barato':'🏷️','escribo':'⏳','mirando':'👀','estilos':'🎨'}
 G = []
 for m in re.finditer(r'<section id="([a-z]+)" class="band"><div class="wrap">\s*<span class="kw">([^<]+)</span>\s*<h2>(.*?)</h2>(.*?)</div></section>', src, re.S):
     gid, kw, title, body = m.groups()
@@ -56,6 +56,16 @@ def st(n, h, inner): return f'<div class="step"><div class="n">{n}</div><div><h3
 def mg(t, b='Copiar'): return f'<div class="msg">{html.escape(t)}</div><button class="copy">{b}</button>'
 WA = '<p class="path">WhatsApp Business → Herramientas para la empresa → '
 NEW = [
+ ('estilos', 'ESTILOS', 'La publicidad de tu negocio en 8 estilos con IA', '<p class="lead">Copiá un pedido, cambiá lo que está entre corchetes por tu negocio y pegalo en ChatGPT, Gemini o cualquier IA que haga imágenes. Gratis y en un minuto.</p><div class="steps">'
+   + st(1, 'Dibujito', mg('Dibujo infantil hecho con crayones sobre papel blanco: [tu negocio, por ejemplo: una barbería de barrio] con [qué pasa, por ejemplo: el barbero cortándole el pelo a un cliente contento]. Líneas temblorosas, colores fuertes, un sol sonriente en una esquina. Formato vertical, sin texto.'))
+   + st(2, 'Ciudad de juguete', mg('Estilo maqueta 3D de juguete: [tu negocio, por ejemplo: una barbería de barrio] con [qué pasa, por ejemplo: el barbero cortándole el pelo a un cliente contento], en una calle de juguete con autitos y árboles redondos. Colores pastel, materiales de plástico y plastilina, cámara desde arriba. Formato vertical, sin texto.'))
+   + st(3, 'Libreta', mg('Boceto con birome azul en una hoja de cuaderno rayada: [tu negocio, por ejemplo: una barbería de barrio] con [qué pasa, por ejemplo: el barbero cortándole el pelo a un cliente contento]. Trazos rápidos, la esquina de la hoja un poco doblada. Solo tinta azul. Formato vertical, sin texto.'))
+   + st(4, 'Cómic', mg('Estilo cómic retro: [tu negocio, por ejemplo: una barbería de barrio] con [qué pasa, por ejemplo: el barbero cortándole el pelo a un cliente contento], en pose de acción. Contornos negros gruesos, puntitos de imprenta, colores magenta, celeste y amarillo, líneas de velocidad. Formato vertical, sin texto ni globos.'))
+   + st(5, 'Anime', mg('Estilo película de anime japonesa: [tu negocio, por ejemplo: una barbería de barrio] con [qué pasa, por ejemplo: el barbero cortándole el pelo a un cliente contento], al atardecer, con luz entrando por la ventana y plantas. Colores cálidos, cinematográfico. Formato vertical, sin texto.'))
+   + st(6, 'Collage', mg('Collage con recortes de diario: [tu negocio, por ejemplo: una barbería de barrio] con [qué pasa, por ejemplo: el barbero cortándole el pelo a un cliente contento]. Papel rasgado, resaltador amarillo, flechas y círculos de marcador rojo, pedazos de cinta. Formato vertical, sin texto legible.'))
+   + st(7, 'Acuarela', mg('Pintura en acuarela: [tu negocio, por ejemplo: una barbería de barrio] con [qué pasa, por ejemplo: el barbero cortándole el pelo a un cliente contento], visto desde la vereda, con plantas en la puerta. Manchas suaves, textura de papel, tonos verdes, ocre y rojo suave. Formato vertical, sin texto.'))
+   + st(8, 'Videojuego', mg('Estilo videojuego retro en pixel art de 16 bits, vista de costado: [tu negocio, por ejemplo: una barbería de barrio] con [qué pasa, por ejemplo: el barbero cortándole el pelo a un cliente contento], con monedas flotando arriba. Colores vivos, píxeles nítidos. Formato vertical, sin texto.'))
+   + '</div><p class="tip">Si no te convence, pedile: "hacelo más colorido" o "agregá el nombre de mi negocio en un cartel".</p>'),
  ('barato', 'BARATO', 'Cuando te piden algo más barato', '<p class="lead">"Es lo que hay" cierra la charla. Dale a elegir entre dos opciones: elija la que elija, vendiste.</p><div class="steps">'
    + st(1, 'Las dos opciones', mg('Tengo [opción simple] a $[precio] o [opción completa] a $[precio]. ¿Cuál preferís?'))
    + st(2, 'Ejemplo en una barbería', mg('Tengo solo corte a $9.000 o corte y barba a $12.000. ¿Cuál preferís?'))
